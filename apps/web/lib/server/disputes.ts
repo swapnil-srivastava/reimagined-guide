@@ -1,4 +1,5 @@
 import type Stripe from "stripe";
+import { revokeOrderDownloads } from "./downloads";
 import { supaServerClient } from "../../supa-server-client";
 import type { Booking } from "../booking/types";
 import { customerEmail, orderNumber } from "../orders";
@@ -153,6 +154,14 @@ export async function recordDispute(input: DisputeInput): Promise<void> {
       );
     }
     if ((result.links_revoked ?? 0) > 0) lines.push("Their booking link is switched off.");
+    // A retried event returns early above, so a failure here is reported, not thrown
+    try {
+      const downloadsOff = await revokeOrderDownloads(order.id, "dispute");
+      if (downloadsOff > 0) lines.push(downloadsOff === 1 ? "Their download link is switched off." : `Their ${downloadsOff} download links are switched off.`);
+    } catch (revokeError) {
+      console.error(`Turning off downloads for order ${order.id} failed:`, revokeError);
+      lines.push("Turning off their download links FAILED: turn them off on the order page.");
+    }
   }
 
   await sendAdminOrderEmail({

@@ -19,6 +19,8 @@ interface PayPalCheckoutButtonProps {
   deliveryOptionId: string | null;
   /** A promo code checked on the checkout page; the server checks it again */
   promoCode?: string | null;
+  /** Ticked on the checkout page when the cart has a download */
+  withdrawalWaiver?: boolean;
   disabled: boolean;
   onSuccess: () => void;
   currency?: string;
@@ -29,6 +31,7 @@ const PayPalCheckoutButton: React.FC<PayPalCheckoutButtonProps> = ({
   cartItems,
   deliveryOptionId,
   promoCode = null,
+  withdrawalWaiver,
   disabled,
   onSuccess,
   currency = 'EUR',
@@ -47,6 +50,7 @@ const PayPalCheckoutButton: React.FC<PayPalCheckoutButtonProps> = ({
           items: cartItems.map((item) => ({ id: item.id, quantity: item.quantity })),
           deliveryOptionId,
           promoCode,
+          withdrawalWaiver,
         }),
       });
 

@@ -8,6 +8,7 @@ import { faBagShopping, faReceipt } from "@fortawesome/free-solid-svg-icons";
 import AuthCheck from "../components/AuthCheck";
 import Metatags from "../components/Metatags";
 import OrderItems from "../components/OrderItems";
+import MyDownloads from "../components/MyDownloads";
 import { supaClient } from "../supa-client";
 import { useAnonymousAuth } from "../lib/use-anonymous-auth";
 import {
@@ -67,6 +68,7 @@ const MyOrders: NextPage = () => {
           </div>
 
           <AuthCheck>
+            {user?.id && <MyDownloads userId={user.id} />}
             {authLoading || (user?.id && orders === null) ? (
               <OrdersSkeleton />
             ) : failed ? (

@@ -14,6 +14,8 @@ export const cartReducer = (state = initialStoreState, { type, product }) => {
 
         if (existingProduct) {
           // If product exists, add the new quantity to the existing quantity
+          // A download is bought once: it stays at quantity 1
+          if (existingProduct.kind === 'digital') return state;
           const quantityToAdd = product.quantity || 1;
           return {
             ...state,
@@ -23,7 +25,7 @@ export const cartReducer = (state = initialStoreState, { type, product }) => {
             };
         } else {
           // If product doesn't exist, use the specified quantity or default to 1
-          const quantity = product.quantity || 1;
+          const quantity = product.kind === 'digital' ? 1 : product.quantity || 1;
           return {
             ...state,
             cartItems: [...state.cartItems, { ...product, quantity }],
@@ -41,7 +43,7 @@ export const cartReducer = (state = initialStoreState, { type, product }) => {
         const newState = {
             ...state,
             cartItems: state.cartItems.map(item =>
-                item.id === product.id ? { ...item, quantity: item.quantity + PRODUCT_QUANTITY_INCREMENT } : item
+                item.id === product.id && item.kind !== 'digital' ? { ...item, quantity: item.quantity + PRODUCT_QUANTITY_INCREMENT } : item
               ),
         }
         return newState;

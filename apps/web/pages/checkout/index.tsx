@@ -77,6 +77,10 @@ function Checkout() {
   const totalCost = useSelector((state : RootState) => state.subtotal?.totalCost) || 0;
 
   const [isProcessing, setIsProcessing] = useState(false);
+  // EU rule for downloads: the buyer agrees delivery starts now and waives the 14-day withdrawal right
+  const [withdrawalWaiver, setWithdrawalWaiver] = useState(false);
+  const hasDigital = (cartItems || []).some((item) => item.kind === 'digital');
+  const waiverMissing = hasDigital && !withdrawalWaiver;
   const [promo, setPromo] = useState<AppliedPromo | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [showCaptcha, setShowCaptcha] = useState(false);
@@ -177,6 +181,7 @@ function Checkout() {
           items: cartRequestItems(),
           deliveryOptionId: selectedDeliveryId || null,
           promoCode: promo?.code || undefined,
+          withdrawalWaiver: hasDigital ? withdrawalWaiver : undefined,
         }),
       });
 
@@ -441,6 +446,25 @@ function Checkout() {
                   </div>
                 </div>
 
+                {/* Withdrawal waiver: only when the cart has a download */}
+                {hasDigital && (
+                  <label className="flex items-start gap-3 mb-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-inset)] p-4 text-sm text-[var(--text-primary)] font-poppins cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={withdrawalWaiver}
+                      onChange={(e) => setWithdrawalWaiver(e.target.checked)}
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--accent-ink)]"
+                    />
+                    <span>
+                      <FormattedMessage
+                        id="checkout-withdrawal-waiver"
+                        description="Checkbox the buyer must tick before buying a download (EU digital content rule)"
+                        defaultMessage="I want my download straight away. I agree that it starts before the 14-day withdrawal period ends, and I understand that I lose my right of withdrawal once it starts."
+                      />
+                    </span>
+                  </label>
+                )}
+
                 {/* Payment Buttons */}
                 <div className="space-y-4">
                   {/* hCaptcha Widget - shown only when needed for anonymous checkout */}
@@ -459,7 +483,7 @@ function Checkout() {
                   {/* Stripe Payment Button */}
                   <button
                     onClick={handleStripeCheckout}
-                    disabled={isProcessing || !cartItems || cartItems.length === 0 || (showCaptcha && !captchaToken)}
+                    disabled={isProcessing || !cartItems || cartItems.length === 0 || (showCaptcha && !captchaToken) || waiverMissing}
                     className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 hover:brightness-110 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105 disabled:transform-none"
                   >
                     <div className="flex items-center justify-center gap-3">
@@ -508,7 +532,8 @@ function Checkout() {
                     cartItems={cartItems}
                     deliveryOptionId={selectedDeliveryId || null}
                     promoCode={promo?.code}
-                    disabled={isProcessing || !cartItems || cartItems.length === 0}
+                    withdrawalWaiver={hasDigital ? withdrawalWaiver : undefined}
+                    disabled={isProcessing || !cartItems || cartItems.length === 0 || waiverMissing}
                     onSuccess={() => router.push('/success')}
                     currency="EUR"
                   />
