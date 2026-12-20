@@ -10,17 +10,23 @@ import { addToCartInsert } from '../../redux/actions/actions';
 import { RootState } from '../../lib/interfaces/interface';
 import toast from 'react-hot-toast';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faShoppingCart, faCheck, faCircleXmark } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faShoppingCart, faCheck } from '@fortawesome/free-solid-svg-icons';
 import Loader from '../../components/Loader';
 import Metatags from '../../components/Metatags';
 import HeartButton from '../../components/ProductHeartButton';
 import SimpleQuantityComponent from '../../components/SimpleQuantityComponent';
-import CurrencyPriceComponent from '../../components/CurrencyPriceComponent';
+import { clampQuantity, productStock } from '../../lib/product/view';
+import { startCheckout } from '../../lib/product/checkout';
 
 // Define ProductWithQuantity interface for cart items
 interface ProductWithQuantity extends PRODUCT {
   quantity: number;
 }
+
+const mainButton =
+  'inline-flex items-center justify-center gap-2 font-poppins font-normal min-h-[48px] px-4 rounded-xl bg-[var(--accent-ink)] text-[color-mix(in_srgb,var(--bg-primary)_90%,black)] hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent-ink)]';
+const outlineButton =
+  'inline-flex items-center justify-center gap-2 font-poppins font-normal min-h-[48px] rounded-xl border border-[var(--accent-ink)] text-[color-mix(in_srgb,var(--accent-ink)_45%,var(--text-primary))] bg-transparent hover:bg-[color-mix(in_srgb,var(--accent-ink)_10%,transparent)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)]';
 
 export default function ProductDetail() {
   const router = useRouter();
@@ -37,6 +43,7 @@ export default function ProductDetail() {
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
   const [addingToCart, setAddingToCart] = useState(false);
+  const [buying, setBuying] = useState(false);
 
   // Fetch product data
   useEffect(() => {
@@ -116,7 +123,7 @@ export default function ProductDetail() {
       // Clone the product object and add the quantity property
       const productWithQuantity: ProductWithQuantity = {
         ...product,
-        quantity // Add quantity to the product for the cart
+        quantity: clampQuantity(quantity, product.stock ?? 0)
       };
       
       dispatch(addToCartInsert(productWithQuantity));
@@ -127,17 +134,7 @@ export default function ProductDetail() {
           description: 'Product added to cart',
           defaultMessage: 'Added to cart!'
         }),
-        {
-          position: 'bottom-center',
-          style: {
-            background: '#10B981',
-            color: '#fff',
-            fontWeight: '500',
-            padding: '12px 20px',
-            borderRadius: '12px',
-            boxShadow: '0 4px 12px rgba(16, 185, 129, 0.15)'
-          }
-        }
+        { position: 'bottom-center' }
       );
     } catch (error) {
       toast.error(
@@ -152,9 +149,22 @@ export default function ProductDetail() {
     }
   };
 
+  // Straight to checkout with the chosen quantity; the server prices it
+  const handleBuyNow = async () => {
+    if (!product || buying) return;
+    setBuying(true);
+    try {
+      await startCheckout([{ id: product.id, quantity: clampQuantity(quantity, product.stock ?? 0) }]);
+    } catch (error) {
+      console.error(error);
+      toast.error(intl.formatMessage({ id: 'checkout-error', defaultMessage: 'Error starting checkout' }));
+      setBuying(false);
+    }
+  };
+
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-[var(--bg-primary)]">
         <Loader show={true} />
       </div>
     );
@@ -162,24 +172,24 @@ export default function ProductDetail() {
 
   if (!product) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-4 text-center">
-        <div className="text-2xl font-semibold mb-4 dark:text-blog-white text-blog-black">
+      <div className="min-h-screen flex flex-col items-center justify-center p-4 text-center font-poppins bg-[var(--bg-primary)] text-[var(--text-primary)]">
+        <h1 className="text-2xl mb-4">
           <FormattedMessage
             id="product-detail-not-found"
             description="Product not found"
             defaultMessage="Product not found"
           />
-        </div>
-        <p className="text-gray-600 dark:text-blog-white mb-8">
+        </h1>
+        <p className="text-[var(--text-muted)] mb-8">
           <FormattedMessage
             id="product-detail-not-found-description"
             description="Product not found description"
             defaultMessage="The product you are looking for doesn't exist or has been removed."
           />
         </p>
-        <button
-          onClick={() => router.push('/products')}
-          className="bg-hit-pink-500 text-blog-black rounded-lg px-4 py-2 transition-filter duration-500 hover:filter hover:brightness-125 focus:outline-none focus:ring-2 focus:ring-fun-blue-400 focus:ring-offset-2 text-sm font-semibold flex items-center gap-2"
+        <Link
+          href="/products"
+          className={`${mainButton} px-5`}
         >
           <FontAwesomeIcon icon={faArrowLeft} />
           <FormattedMessage
@@ -187,245 +197,225 @@ export default function ProductDetail() {
             description="Back to products button"
             defaultMessage="Back to Products"
           />
-        </button>
+        </Link>
       </div>
     );
   }
 
+  // The page selects *, so the low-stock threshold is on the row even though PRODUCT leaves it out
+  const lowStockThreshold = (product as PRODUCT & { low_stock_threshold?: number | null }).low_stock_threshold;
+  const stock = productStock(product.stock, lowStockThreshold ?? undefined);
+  const soldOut = stock.status === 'out';
+
+  const stockText =
+    stock.status === 'out' ? (
+      <FormattedMessage id="product-detail-out-of-stock" description="Out of stock badge" defaultMessage="Out of Stock" />
+    ) : stock.status === 'low' ? (
+      <FormattedMessage
+        id="product-detail-low-stock"
+        description="Badge on the product page when only a few are left"
+        defaultMessage="Only {count} left"
+        values={{ count: stock.available }}
+      />
+    ) : (
+      <FormattedMessage id="product-detail-in-stock" description="In stock badge" defaultMessage="In Stock" />
+    );
+  const stockTone =
+    stock.status === 'out' ? 'var(--status-danger)' : stock.status === 'low' ? 'var(--status-warning)' : 'var(--status-success)';
+
+  const addLabel = addingToCart ? (
+    <>
+      <FontAwesomeIcon icon={faCheck} className="text-sm" />
+      <FormattedMessage id="product-detail-added" description="Added to cart" defaultMessage="Added!" />
+    </>
+  ) : (
+    <>
+      <FontAwesomeIcon icon={faShoppingCart} className="text-sm" />
+      <FormattedMessage id="product-detail-add-to-cart" description="Add to cart button" defaultMessage="Add to Cart" />
+    </>
+  );
+  const buyLabel = (
+    <FormattedMessage id="product-detail-buy-now" description="Product page button that goes straight to checkout" defaultMessage="Buy now" />
+  );
+
   return (
     <>
-      <Metatags 
-        title={product.name || 'Product Detail'} 
-        description={product.description || 'Product details'} 
+      <Metatags
+        title={product.name || 'Product Detail'}
+        description={product.description || 'Product details'}
         image={product.image_url || '/mountains.jpg'}
       />
 
-      <div className="bg-blog-white dark:bg-fun-blue-500 min-h-screen">
-        {/* Back button */}
-        <div className="container mx-auto px-4 py-8">
+      <div className="font-poppins bg-[var(--bg-primary)] text-[var(--text-primary)] min-h-screen pb-28 md:pb-0">
+        <div className="container mx-auto px-4 py-6 md:py-8">
           <button
+            type="button"
             onClick={() => router.back()}
-            className="flex items-center gap-2 mb-4 text-gray-600 hover:text-blog-black dark:text-blog-white dark:hover:text-blog-white transition-colors"
+            className="inline-flex items-center gap-2 mb-4 min-h-[44px] px-1 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)]"
           >
             <FontAwesomeIcon icon={faArrowLeft} className="text-sm" />
-            <FormattedMessage
-              id="product-detail-back"
-              description="Back button"
-              defaultMessage="Back"
-            />
+            <FormattedMessage id="product-detail-back" description="Back button" defaultMessage="Back" />
           </button>
 
-          <div className="bg-white dark:bg-fun-blue-600 rounded-3xl shadow-lg overflow-hidden">
+          <div className="rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--surface-raised)]">
             <div className="grid grid-cols-1 md:grid-cols-2">
-              {/* Product Image */}
-              <div className="relative h-[400px] md:h-[500px] bg-gray-100 dark:bg-fun-blue-700">
+              {/* Product image */}
+              <div className="relative aspect-square md:aspect-auto md:min-h-[500px] bg-[var(--surface-inset)]">
                 <Image
                   src={product.image_url || '/mountains.jpg'}
                   alt={product.name || 'Product image'}
                   fill
+                  priority
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />
                 <div className="absolute top-4 right-4">
                   <HeartButton product={product} />
                 </div>
-                
-                {/* Stock badge */}
-                <span className={`absolute left-4 top-4 text-xs font-medium px-3 py-1 rounded-full shadow-lg ${
-                  (!product?.stock || product?.stock <= 0) 
-                    ? "bg-red-500 text-white" 
-                    : "bg-green-500 text-white"
-                }`}>
-                  {(!product?.stock || product?.stock <= 0) ? (
-                    <FormattedMessage
-                      id="product-detail-out-of-stock"
-                      description="Out of stock badge"
-                      defaultMessage="Out of Stock"
-                    />
-                  ) : (
-                    <FormattedMessage
-                      id="product-detail-in-stock"
-                      description="In stock badge"
-                      defaultMessage="In Stock"
-                    />
-                  )}
-                </span>
               </div>
 
-              {/* Product Info */}
-              <div className="p-6 md:p-8 flex flex-col">
-                <h1 className="text-2xl md:text-3xl font-semibold text-blog-black dark:text-blog-white">
-                  {product.name}
-                </h1>
-                
-                <div className="mt-2 text-xl font-semibold text-hit-pink-500 dark:text-hit-pink-400">
-                  <CurrencyPriceComponent price={product.price} />
-                </div>
-                
-                <div className="my-6 text-gray-700 dark:text-blog-white leading-relaxed">
-                  {product.description}
-                </div>
-                
-                {/* Divider */}
-                <hr className="border-gray-200 dark:border-fun-blue-700 my-6" />
-                
-                {/* Quantity Selection */}
-                {(product?.stock > 0) && (
-                  <>
-                    <div className="mb-6">
-                      <div className="flex justify-between items-center mb-2">
-                        <label className="block text-sm font-medium text-gray-700 dark:text-blog-white">
-                          <FormattedMessage
-                            id="product-detail-quantity"
-                            description="Quantity label"
-                            defaultMessage="Quantity"
-                          />
-                        </label>
-                        <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
-                          <span className="w-2 h-2 rounded-full bg-green-500 dark:bg-green-400 mr-1.5"></span>
-                          <FormattedMessage
-                            id="product-detail-stock-count"
-                            description="Available in stock"
-                            defaultMessage="{count} available"
-                            values={{ count: product.stock }}
-                          />
-                        </div>
-                      </div>
-                      
-                      <SimpleQuantityComponent 
-                        quantity={quantity} 
-                        setQuantity={setQuantity} 
-                        maxQuantity={product.stock} 
-                      />
-                      
-                      {/* Stock level indicator */}
-                      <div className="mt-4 w-full">
-                        <div className="flex justify-between text-xs text-gray-500 dark:text-blog-white mb-1">
-                          <span>
-                            <FormattedMessage
-                              id="product-detail-stock-level"
-                              description="Stock level"
-                              defaultMessage="Stock Level"
-                            />
-                          </span>
-                          <span>{Math.min(100, Math.round((product.stock / 100) * 100))}%</span>
-                        </div>
-                        <div className="w-full bg-gray-200 dark:bg-fun-blue-700 rounded-full h-1.5">
-                          <div 
-                            className="bg-green-500 h-1.5 rounded-full" 
-                            style={{ 
-                              width: `${Math.min(100, Math.round((product.stock / 100) * 100))}%`,
-                              transition: 'width 0.3s ease'
-                            }}
-                          ></div>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    {/* Add to Cart Button */}
-                    <button
-                      onClick={handleAddToCart}
-                      disabled={addingToCart || !product.stock || product.stock <= 0}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-hit-pink-500 to-hit-pink-600 hover:from-hit-pink-600 hover:to-hit-pink-700 text-white rounded-lg transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-hit-pink-400 focus:ring-offset-2 shadow-md hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-md w-full mt-auto"
-                    >
-                      {addingToCart ? (
-                        <>
-                          <FontAwesomeIcon icon={faCheck} className="text-sm" />
-                          <FormattedMessage
-                            id="product-detail-added"
-                            description="Added to cart"
-                            defaultMessage="Added!"
-                          />
-                        </>
-                      ) : !product.stock || product.stock <= 0 ? (
-                        <>
-                          <FontAwesomeIcon icon={faCircleXmark} className="text-sm" />
-                          <FormattedMessage
-                            id="product-detail-out-of-stock"
-                            description="Out of stock"
-                            defaultMessage="Out of Stock"
-                          />
-                        </>
-                      ) : (
-                        <>
-                          <FontAwesomeIcon icon={faShoppingCart} className="text-sm" />
-                          <FormattedMessage
-                            id="product-detail-add-to-cart"
-                            description="Add to cart button"
-                            defaultMessage="Add to Cart"
-                          />
-                        </>
-                      )}
-                    </button>
-                  </>
+              {/* Product info */}
+              <div className="p-5 md:p-8 flex flex-col gap-4">
+                <span
+                  className="self-start inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs text-[var(--text-primary)]"
+                  style={{ borderColor: `color-mix(in srgb, ${stockTone} 55%, transparent)` }}
+                >
+                  <span className="w-2 h-2 rounded-full" style={{ background: stockTone }} aria-hidden="true" />
+                  {stockText}
+                </span>
+
+                <h1 className="text-2xl md:text-3xl leading-snug">{product.name}</h1>
+
+                <p className="text-2xl text-[color-mix(in_srgb,var(--accent-ink)_45%,var(--text-primary))]">€ {product.price}</p>
+
+                {product.description && (
+                  <p className="leading-relaxed text-[var(--text-muted)] whitespace-pre-line">{product.description}</p>
                 )}
+
+                <hr className="border-[var(--border-subtle)] my-2" />
+
+                {!soldOut && (
+                  <div>
+                    <div className="flex justify-between items-center mb-2">
+                      <span id="product-quantity-label" className="text-sm">
+                        <FormattedMessage id="product-detail-quantity" description="Quantity label" defaultMessage="Quantity" />
+                      </span>
+                      <span className="text-xs text-[var(--text-muted)]">
+                        <FormattedMessage
+                          id="product-detail-stock-count"
+                          description="Available in stock"
+                          defaultMessage="{count} available"
+                          values={{ count: stock.available }}
+                        />
+                      </span>
+                    </div>
+
+                    <SimpleQuantityComponent
+                      quantity={quantity}
+                      setQuantity={setQuantity}
+                      maxQuantity={stock.available}
+                      labelId="product-quantity-label"
+                    />
+
+                    {/* Stock level: a share of 100 units */}
+                    <div className="mt-4 w-full">
+                      <div className="flex justify-between text-xs text-[var(--text-muted)] mb-1">
+                        <span>
+                          <FormattedMessage id="product-detail-stock-level" description="Stock level" defaultMessage="Stock Level" />
+                        </span>
+                        <span>{stock.percent}%</span>
+                      </div>
+                      <div
+                        className="w-full h-1.5 rounded-full bg-[var(--surface-inset)]"
+                        role="progressbar"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={stock.percent}
+                        aria-labelledby="product-stock-level-label"
+                      >
+                        <div
+                          className="h-1.5 rounded-full transition-[width] duration-300"
+                          style={{ width: `${stock.percent}%`, background: stockTone }}
+                        />
+                      </div>
+                      <span id="product-stock-level-label" className="sr-only">
+                        <FormattedMessage id="product-detail-stock-level" description="Stock level" defaultMessage="Stock Level" />
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Desktop buttons; phones use the sticky bar below */}
+                <div className="hidden md:flex gap-3 mt-auto pt-2">
+                  <button type="button" onClick={handleAddToCart} disabled={addingToCart || soldOut} className={`${mainButton} flex-1`}>
+                    {soldOut ? stockText : addLabel}
+                  </button>
+                  <button type="button" onClick={handleBuyNow} disabled={buying || soldOut} aria-busy={buying} className={`${outlineButton} flex-1`}>
+                    {buyLabel}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Related Products */}
+          {/* Related products */}
           {relatedProducts.length > 0 && (
-            <div className="mt-12 mb-8">
-              <h2 className="text-xl font-semibold mb-6 text-blog-black dark:text-blog-white">
+            <section className="mt-12 mb-8">
+              <h2 className="text-xl mb-6">
                 <FormattedMessage
                   id="product-detail-related-products"
                   description="Related products heading"
                   defaultMessage="You might also like"
                 />
               </h2>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {relatedProducts.map((relatedProduct) => (
-                  <div 
-                    key={relatedProduct.id}
-                    className="cursor-pointer group"
-                    onClick={() => {
-                      // Use shallow routing to prevent full page reload
-                      // This will update the URL but not remount the component
-                      router.push(`/product-detail/${relatedProduct.id}`, undefined, { shallow: false });
-                    }}
-                  >
-                    <div className="bg-white dark:bg-fun-blue-600 dark:text-blog-white rounded-xl overflow-hidden shadow-lg transition-all duration-200 hover:-translate-y-1 hover:brightness-125 hover:shadow-xl">
-                      <div className="relative h-48">
-                        <Image
-                          src={relatedProduct.image_url || '/mountains.jpg'}
-                          alt={relatedProduct.name || 'Related product image'}
-                          fill
-                          className="object-cover"
-                        />
-                        <span className={`absolute left-3 top-3 text-xs font-medium px-2 py-1 rounded-md shadow-lg ${
-                          (!relatedProduct?.stock || relatedProduct?.stock <= 0) 
-                            ? "bg-red-500 text-white" 
-                            : "bg-green-500 text-white"
-                        }`}>
-                          {(!relatedProduct?.stock || relatedProduct?.stock <= 0) ? (
-                            <FormattedMessage
-                              id="product-card-out-of-stock"
-                              description="Out of Stock"
-                              defaultMessage="Out of Stock"
-                            />
-                          ) : (
-                            <FormattedMessage
-                              id="product-card-in-stock"
-                              description="In stock"
-                              defaultMessage="In Stock"
-                            />
+
+              <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                {relatedProducts.map((relatedProduct) => {
+                  const relatedStock = productStock(relatedProduct.stock);
+                  return (
+                    <li key={relatedProduct.id}>
+                      <Link
+                        href={`/product-detail/${relatedProduct.id}`}
+                        className="group block h-full rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--surface-raised)] transition-colors hover:border-[var(--accent-ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)]"
+                      >
+                        <div className="relative aspect-[4/3] bg-[var(--surface-inset)]">
+                          <Image
+                            src={relatedProduct.image_url || '/mountains.jpg'}
+                            alt={relatedProduct.name || 'Related product image'}
+                            fill
+                            sizes="(min-width: 1024px) 25vw, 50vw"
+                            className="object-cover"
+                          />
+                          {relatedStock.status === 'out' && (
+                            <span className="absolute left-2 top-2 text-xs px-2 py-0.5 rounded-full bg-[var(--surface-raised)] text-[var(--text-primary)] border border-[var(--status-danger)]">
+                              <FormattedMessage id="product-card-out-of-stock" description="Out of Stock" defaultMessage="Out of Stock" />
+                            </span>
                           )}
-                        </span>
-                      </div>
-                      <div className="p-4">
-                        <h3 className="font-medium text-blog-black dark:text-blog-white line-clamp-1">
-                          {relatedProduct.name}
-                        </h3>
-                        <div className="mt-1 text-hit-pink-500 dark:text-hit-pink-400 font-medium">
-                          <CurrencyPriceComponent price={relatedProduct.price} />
                         </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+                        <div className="p-3 md:p-4">
+                          <h3 className="line-clamp-1">{relatedProduct.name}</h3>
+                          <p className="mt-1 text-[color-mix(in_srgb,var(--accent-ink)_45%,var(--text-primary))]">€ {relatedProduct.price}</p>
+                        </div>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           )}
+        </div>
+
+        {/* Sticky buy bar on phones; sits above the cookie buttons (z-50), whose settings stay reachable from the footer */}
+        <div className="md:hidden fixed inset-x-0 bottom-0 z-[55] border-t border-[var(--border-subtle)] bg-[var(--surface-raised)] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <div className="flex items-center gap-3">
+            <p className="text-lg text-[color-mix(in_srgb,var(--accent-ink)_45%,var(--text-primary))] shrink-0">€ {product.price}</p>
+            <button type="button" onClick={handleAddToCart} disabled={addingToCart || soldOut} className={`${mainButton} flex-1`}>
+              {soldOut ? stockText : addLabel}
+            </button>
+            <button type="button" onClick={handleBuyNow} disabled={buying || soldOut} aria-busy={buying} className={`${outlineButton} px-4`}>
+              {buyLabel}
+            </button>
+          </div>
         </div>
       </div>
     </>

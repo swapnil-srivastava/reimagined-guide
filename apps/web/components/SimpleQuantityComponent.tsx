@@ -1,51 +1,63 @@
 'use client'
 
 import React from 'react';
-import { faCircleMinus, faCirclePlus } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useIntl } from 'react-intl';
 
 interface SimpleQuantityComponentProps {
   quantity: number;
   setQuantity: (quantity: number) => void;
   maxQuantity?: number;
+  labelId?: string;
 }
 
-const QuantityComponent: React.FC<SimpleQuantityComponentProps> = ({ quantity, setQuantity, maxQuantity = 999 }) => {
-    const increment = () => {
-      if (quantity < maxQuantity) {
-        setQuantity(quantity + 1);
-      }
-    }
+const stepButton =
+  "w-11 h-11 font-poppins rounded-full flex items-center justify-center text-lg border border-[var(--border-subtle)] bg-[var(--surface-inset)] text-[var(--text-primary)] hover:border-[var(--accent-ink)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)]";
 
+// Quantity stepper on the product page; colours come from the theme variables
+const QuantityComponent: React.FC<SimpleQuantityComponentProps> = ({ quantity, setQuantity, maxQuantity = 999, labelId }) => {
+    const intl = useIntl();
+    const increment = () => {
+      if (quantity < maxQuantity) setQuantity(quantity + 1);
+    };
     const decrement = () => {
-      if (quantity > 1) {
-        setQuantity(quantity - 1);
-      }
-    }
+      if (quantity > 1) setQuantity(quantity - 1);
+    };
 
     return (
-      <div className="flex flex-row items-center gap-3 max-w-[200px]">
-          {/* Minus Button */}
+      <div className="flex flex-row items-center gap-3 max-w-[200px]" role="group" aria-labelledby={labelId}>
           <button
+            type="button"
             onClick={decrement}
             disabled={quantity <= 1}
-            className="w-10 h-10 bg-fun-blue-300 hover:bg-fun-blue-400 dark:bg-fun-blue-600 dark:hover:bg-fun-blue-700 rounded-full flex items-center justify-center transition-all duration-200 text-blog-black dark:text-blog-white shadow-sm disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-fun-blue-400 focus:ring-offset-2"
+            className={stepButton}
+            aria-label={intl.formatMessage({
+              id: "quantity-decrease",
+              description: "Accessible label for the button that lowers the quantity",
+              defaultMessage: "Decrease quantity",
+            })}
           >
-            <FontAwesomeIcon icon={faCircleMinus} className="w-4 h-4" />
+            <span aria-hidden="true">−</span>
           </button>
-          
-          {/* Quantity */}
-          <div className="flex-grow text-center bg-white dark:bg-fun-blue-700 text-blog-black dark:text-blog-white px-3 py-2 rounded-lg font-medium text-base border border-gray-200 dark:border-fun-blue-600 shadow-inner">
+
+          <output
+            aria-live="polite"
+            className="flex-grow text-center min-w-[3rem] px-3 py-2 rounded-lg text-base border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-primary)]"
+          >
             {quantity}
-          </div>
-          
-          {/* Plus Button */}
+          </output>
+
           <button
+            type="button"
             onClick={increment}
             disabled={quantity >= maxQuantity}
-            className="w-10 h-10 bg-hit-pink-500 hover:bg-hit-pink-600 dark:bg-hit-pink-600 dark:hover:bg-hit-pink-700 rounded-full flex items-center justify-center transition-all duration-200 text-white shadow-sm disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-hit-pink-400 focus:ring-offset-2"
+            className={stepButton}
+            aria-label={intl.formatMessage({
+              id: "quantity-increase",
+              description: "Accessible label for the button that raises the quantity",
+              defaultMessage: "Increase quantity",
+            })}
           >
-            <FontAwesomeIcon icon={faCirclePlus} className="w-4 h-4" />
+            <span aria-hidden="true">+</span>
           </button>
       </div>
     );

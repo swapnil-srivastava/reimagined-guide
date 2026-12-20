@@ -26,23 +26,13 @@ export default function HeartButton({ product }: HeartButtonProps) {
   
   // Check if the product is already in favorites when component loads
   useEffect(() => {
-    console.log('ProductHeartButton - Profile info:', {
-      hasProfile: !!profile,
-      profileId: profile?.id,
-      productId: product?.id
-    });
     
     async function checkFavoriteStatus() {
       if (!profile || !product?.id) {
-        console.log('ProductHeartButton - Missing profile or product ID');
         return;
       }
       
       try {
-        console.log('ProductHeartButton - Checking favorite status with:', {
-          product_id: product.id,
-          user_id: profile.id
-        });
         
         const { data, error } = await supaClient
           .from('favorites')
@@ -50,8 +40,6 @@ export default function HeartButton({ product }: HeartButtonProps) {
           .eq('product_id', product.id)
           .eq('user_id', profile.id)
           .single();
-        
-        console.log('ProductHeartButton - Favorite check result:', { data, error });
         
         if (!error && data) {
           setLiked(true);
@@ -69,11 +57,6 @@ export default function HeartButton({ product }: HeartButtonProps) {
   }, [product?.id, profile?.id]);
 
   const toggleFavorite = async () => {
-    console.log('ProductHeartButton - Toggle favorite called with:', {
-      hasProfile: !!profile,
-      profileId: profile?.id,
-      productId: product?.id
-    });
     
     if (!profile) {
       // User not logged in, show toast
@@ -101,10 +84,6 @@ export default function HeartButton({ product }: HeartButtonProps) {
     try {
       // Check if product is already favorited
       if (wasLiked) {
-        console.log('ProductHeartButton - Removing from favorites:', {
-          product_id: product.id,
-          user_id: profile.id
-        });
         
         // Remove from favorites
         const { error } = await supaClient
@@ -127,10 +106,6 @@ export default function HeartButton({ product }: HeartButtonProps) {
           }
         );
       } else {
-        console.log('ProductHeartButton - Adding to favorites:', {
-          product_id: product.id,
-          user_id: profile.id
-        });
         
         // Add to favorites
         const { data, error } = await supaClient
@@ -139,8 +114,6 @@ export default function HeartButton({ product }: HeartButtonProps) {
             { product_id: product.id, user_id: profile.id }
           ])
           .select(); // Add .select() to return the inserted data
-          
-        console.log('ProductHeartButton - Insert result:', { data, error });
           
         if (error) throw error;
         
@@ -180,14 +153,12 @@ export default function HeartButton({ product }: HeartButtonProps) {
         e.stopPropagation();
         toggleFavorite();
       }}
-      disabled={loading || !initialized}
-      className={`w-10 h-10 flex items-center justify-center rounded-full ${
-        liked 
-          ? "bg-hit-pink-50 dark:bg-hit-pink-900/20 text-hit-pink-500" 
-          : "bg-white dark:bg-fun-blue-700 text-gray-400 dark:text-blog-white"
-      } shadow-md transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-hit-pink-300 focus:ring-offset-2 ${
-        loading ? "animate-pulse" : ""
-      } ${!initialized ? "opacity-50" : "opacity-100"}`}
+      // A signed-out visitor can still press it and is told to log in
+      disabled={loading || (!!profile && !initialized)}
+      aria-pressed={liked}
+      className={`w-11 h-11 flex items-center justify-center rounded-full border bg-[var(--surface-raised)] shadow-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)] ${
+        liked ? "border-[var(--status-danger)]" : "border-[var(--border-subtle)] hover:border-[var(--accent-ink)]"
+      } ${loading ? "animate-pulse" : ""} ${profile && !initialized ? "opacity-50" : "opacity-100"}`}
       aria-label={
         liked
           ? intl.formatMessage({
@@ -205,7 +176,7 @@ export default function HeartButton({ product }: HeartButtonProps) {
       <FontAwesomeIcon
         icon={liked ? faHeart : faHeartRegular}
         className={`w-5 h-5 ${
-          liked ? "text-hit-pink-500 dark:text-hit-pink-400" : "text-gray-500 dark:text-blog-white"
+          liked ? "text-[var(--status-danger)]" : "text-[var(--text-muted)]"
         } transition-colors ${loading ? "opacity-70" : ""}`}
       />
     </button>
