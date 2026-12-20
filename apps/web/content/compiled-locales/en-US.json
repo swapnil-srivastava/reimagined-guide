@@ -3219,6 +3219,16 @@
       "value": "Quick view"
     }
   ],
+  "product-card-quick-view-label": [
+    {
+      "type": 0,
+      "value": "Quick view of "
+    },
+    {
+      "type": 1,
+      "value": "productName"
+    }
+  ],
   "product-detail-add-to-cart": [
     {
       "type": 0,
@@ -3255,6 +3265,12 @@
       "value": "Back to Products"
     }
   ],
+  "product-detail-buy-now": [
+    {
+      "type": 0,
+      "value": "Buy now"
+    }
+  ],
   "product-detail-fetch-error": [
     {
       "type": 0,
@@ -3271,6 +3287,20 @@
     {
       "type": 0,
       "value": "In Stock"
+    }
+  ],
+  "product-detail-low-stock": [
+    {
+      "type": 0,
+      "value": "Only "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " left"
     }
   ],
   "product-detail-not-found": [
@@ -3373,6 +3403,56 @@
     {
       "type": 0,
       "value": "View Cart"
+    }
+  ],
+  "product-quick-view-add-to-cart": [
+    {
+      "type": 0,
+      "value": "Add to cart"
+    }
+  ],
+  "product-quick-view-buy-now": [
+    {
+      "type": 0,
+      "value": "Buy now"
+    }
+  ],
+  "product-quick-view-close": [
+    {
+      "type": 0,
+      "value": "Close quick view"
+    }
+  ],
+  "product-quick-view-details": [
+    {
+      "type": 0,
+      "value": "View full details"
+    }
+  ],
+  "product-quick-view-in-stock": [
+    {
+      "type": 0,
+      "value": "In stock"
+    }
+  ],
+  "product-quick-view-low-stock": [
+    {
+      "type": 0,
+      "value": "Only "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " left"
+    }
+  ],
+  "product-quick-view-out-of-stock": [
+    {
+      "type": 0,
+      "value": "Out of stock"
     }
   ],
   "productcard-error-creating-product": [
@@ -3645,6 +3725,18 @@
     {
       "type": 0,
       "value": "Skill successfully created"
+    }
+  ],
+  "quantity-decrease": [
+    {
+      "type": 0,
+      "value": "Decrease quantity"
+    }
+  ],
+  "quantity-increase": [
+    {
+      "type": 0,
+      "value": "Increase quantity"
     }
   ],
   "rsvp-admin-details": [

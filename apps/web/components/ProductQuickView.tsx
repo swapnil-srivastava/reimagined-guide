@@ -1,10 +1,13 @@
-import CurrencyPriceComponent from './CurrencyPriceComponent';
-import React from 'react';
-import Image from 'next/image';
-import axios from 'axios';
-import { loadStripe } from '@stripe/stripe-js';
-import { useIntl } from 'react-intl';
-import { supaClient } from '../supa-client';
+import React, { useCallback, useEffect, useId, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import toast from "react-hot-toast";
+import { useDispatch } from "react-redux";
+import { FormattedMessage, useIntl } from "react-intl";
+
+import { addToCartInsert } from "../redux/actions/actions";
+import { startCheckout } from "../lib/product/checkout";
+import { isCloseKey, nextFocusIndex, productStock } from "../lib/product/view";
 
 interface ProductQuickViewProps {
   isOpen: boolean;
@@ -12,60 +15,221 @@ interface ProductQuickViewProps {
   product: any;
 }
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+// Quick view: a centred modal on desktop, a bottom sheet on phones.
+// Closes with the X, Esc or a click outside; focus stays inside while open.
 export default function ProductQuickView({ isOpen, onRequestClose, product }: ProductQuickViewProps) {
   const intl = useIntl();
-  if (!isOpen || !product) return null;
+  const dispatch = useDispatch();
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const [buying, setBuying] = useState(false);
 
-  const handleBuyNow = async () => {
-    try {
-      // The server prices the product from the products table; a signed-in
-      // buyer is attached from their session token
-      const { data: { session } } = await supaClient.auth.getSession();
-      const { data } = await axios.post(
-        '/api/checkout',
-        { items: [{ id: product.id, quantity: 1 }] },
-        {
-          headers: {
-            'Content-Type': 'application/json',
-            ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
-          },
-        }
-      );
+  const visible = isOpen && !!product;
 
-      if (data.url) {
-        window.location.assign(data.url);
+  // Esc closes; Tab and Shift+Tab wrap inside the dialog
+  const onKeyDown = useCallback(
+    (e: KeyboardEvent) => {
+      if (isCloseKey(e.key)) {
+        e.preventDefault();
+        onRequestClose();
         return;
       }
-      const stripe = await loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
-      await stripe?.redirectToCheckout({ sessionId: data.id });
+      if (e.key !== "Tab" || !panelRef.current) return;
+      const items = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+      const current = items.indexOf(document.activeElement as HTMLElement);
+      const next = nextFocusIndex(current, items.length, e.shiftKey);
+      if (next !== null) {
+        e.preventDefault();
+        items[next]?.focus();
+      }
+    },
+    [onRequestClose]
+  );
+
+  useEffect(() => {
+    if (!visible) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    closeRef.current?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      opener?.focus?.();
+    };
+  }, [visible, onKeyDown]);
+
+  if (!visible) return null;
+
+  const stock = productStock(product.stock, product.low_stock_threshold ?? undefined);
+  const soldOut = stock.status === "out";
+
+  const handleAddToCart = () => {
+    if (soldOut) return;
+    dispatch(addToCartInsert({ ...product, quantity: 1 }));
+    toast.success(
+      intl.formatMessage(
+        {
+          id: "product-card-added-to-cart-toast",
+          description: "Product added to cart toast",
+          defaultMessage: "{productName} added to cart!",
+        },
+        { productName: product.name }
+      ),
+      { duration: 2000, position: "bottom-center" }
+    );
+    onRequestClose();
+  };
+
+  const handleBuyNow = async () => {
+    if (soldOut || buying) return;
+    setBuying(true);
+    try {
+      await startCheckout([{ id: product.id, quantity: 1 }]);
     } catch (err: any) {
       console.error(err);
-      // toast or fallback
-      alert(intl.formatMessage({ id: 'checkout-error', defaultMessage: 'Error starting checkout' }));
+      toast.error(intl.formatMessage({ id: "checkout-error", defaultMessage: "Error starting checkout" }));
+      setBuying(false);
     }
   };
 
+  const stockBadge =
+    stock.status === "out"
+      ? {
+          cls: "border-[color-mix(in_srgb,var(--status-danger)_55%,transparent)]",
+          dot: "bg-[var(--status-danger)]",
+          text: intl.formatMessage({
+            id: "product-quick-view-out-of-stock",
+            description: "Quick view badge when sold out",
+            defaultMessage: "Out of stock",
+          }),
+        }
+      : stock.status === "low"
+      ? {
+          cls: "border-[color-mix(in_srgb,var(--status-warning)_55%,transparent)]",
+          dot: "bg-[var(--status-warning)]",
+          text: intl.formatMessage(
+            {
+              id: "product-quick-view-low-stock",
+              description: "Quick view badge when only a few are left",
+              defaultMessage: "Only {count} left",
+            },
+            { count: stock.available }
+          ),
+        }
+      : {
+          cls: "border-[color-mix(in_srgb,var(--status-success)_55%,transparent)]",
+          dot: "bg-[var(--status-success)]",
+          text: intl.formatMessage({
+            id: "product-quick-view-in-stock",
+            description: "Quick view badge when in stock",
+            defaultMessage: "In stock",
+          }),
+        };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 p-6">
-      <div className="max-w-3xl w-full bg-white dark:bg-fun-blue-600 rounded-2xl p-6">
-        <div className="flex flex-col lg:flex-row gap-6">
-          <div className="w-full lg:w-1/2 h-72 relative">
+    <div
+      className="fixed inset-0 z-[60] flex items-end md:items-center justify-center bg-black/55 md:p-6 font-poppins"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onRequestClose();
+      }}
+    >
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="relative w-full md:max-w-3xl max-h-[90vh] overflow-y-auto rounded-t-[22px] md:rounded-2xl bg-[var(--surface-raised)] text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-2xl"
+      >
+        {/* Grabber: phone bottom sheet only */}
+        <div className="md:hidden flex justify-center pt-2.5" aria-hidden="true">
+          <span className="h-1 w-10 rounded-full bg-[var(--border-subtle)]" />
+        </div>
+
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onRequestClose}
+          aria-label={intl.formatMessage({
+            id: "product-quick-view-close",
+            description: "Accessible label for the quick view close button",
+            defaultMessage: "Close quick view",
+          })}
+          className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--surface-raised)] border border-[var(--border-subtle)] text-[var(--text-primary)] text-lg hover:border-[var(--accent-ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)]"
+        >
+          <span aria-hidden="true">✕</span>
+        </button>
+
+        <div className="flex flex-col md:flex-row gap-5 md:gap-6 p-4 md:p-6">
+          <div className="relative w-full md:w-1/2 aspect-[4/3] md:aspect-square rounded-xl overflow-hidden bg-[var(--surface-inset)]">
             <Image
-              src={product.image_url ?? '/mountains.jpg'} 
-              alt={product.name}
+              src={product.image_url ?? "/mountains.jpg"}
+              alt={product.name ?? ""}
               fill={true}
-              className="object-cover rounded-lg"
+              sizes="(min-width: 768px) 360px, 100vw"
+              className="object-cover"
             />
           </div>
-          <div className="w-full lg:w-1/2">
-            <h2 className="text-2xl font-semibold mb-2">{product.name}</h2>
-            <div className="text-sm text-gray-600 dark:text-blog-white mb-4">{product.description}</div>
-            <div className="mb-4">
-              <CurrencyPriceComponent price={product.price} />
-            </div>
-            <div className="flex gap-2">
-              <button onClick={handleBuyNow} className="px-4 py-2 rounded-lg bg-fun-blue-600 text-white">Buy now</button>
-              <button onClick={onRequestClose} className="px-4 py-2 rounded-lg border">Close</button>
+
+          <div className="w-full md:w-1/2 flex flex-col gap-3 md:pr-8">
+            <span className={`self-start inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs text-[var(--text-primary)] ${stockBadge.cls}`}>
+              <span className={`h-2 w-2 rounded-full ${stockBadge.dot}`} aria-hidden="true" />
+              {stockBadge.text}
+            </span>
+            <h2 id={titleId} className="text-xl md:text-2xl leading-snug">
+              {product.name}
+            </h2>
+            <p className="text-2xl text-[color-mix(in_srgb,var(--accent-ink)_45%,var(--text-primary))]">
+              € {product.price}
+            </p>
+            {product.description && (
+              <p className="text-sm leading-relaxed text-[var(--text-muted)] line-clamp-5">{product.description}</p>
+            )}
+
+            <div className="mt-auto flex flex-col gap-2 pt-2">
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  disabled={soldOut}
+                  className="flex-1 min-h-[44px] px-4 rounded-xl font-poppins font-normal bg-[var(--accent-ink)] text-[color-mix(in_srgb,var(--bg-primary)_90%,black)] hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)] focus-visible:ring-[var(--accent-ink)]"
+                >
+                  <FormattedMessage
+                    id="product-quick-view-add-to-cart"
+                    description="Quick view main button"
+                    defaultMessage="Add to cart"
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleBuyNow}
+                  disabled={soldOut || buying}
+                  aria-busy={buying}
+                  className="flex-1 min-h-[44px] px-4 rounded-xl font-poppins font-normal border border-[var(--accent-ink)] text-[color-mix(in_srgb,var(--accent-ink)_45%,var(--text-primary))] bg-transparent hover:bg-[color-mix(in_srgb,var(--accent-ink)_10%,transparent)] disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)]"
+                >
+                  <FormattedMessage
+                    id="product-quick-view-buy-now"
+                    description="Quick view button that goes straight to checkout"
+                    defaultMessage="Buy now"
+                  />
+                </button>
+              </div>
+              <Link
+                href={`/product-detail/${product.id}`}
+                onClick={onRequestClose}
+                className="self-center min-h-[44px] inline-flex items-center text-sm text-[color-mix(in_srgb,var(--accent-ink)_45%,var(--text-primary))] underline underline-offset-4 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)]"
+              >
+                <FormattedMessage
+                  id="product-quick-view-details"
+                  description="Quick view link to the full product page"
+                  defaultMessage="View full details"
+                />
+              </Link>
             </div>
           </div>
         </div>

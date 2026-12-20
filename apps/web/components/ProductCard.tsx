@@ -399,23 +399,23 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
                                     <span className="absolute left-3 top-3 bg-green-500 text-white text-xs font-medium px-2 py-1 rounded-md shadow-lg z-20">New</span>
                                 ) : null}
                                 {/* Quick view */}
-                                <button 
-                                    aria-label="Quick view" 
+                                <button
+                                    type="button"
+                                    aria-label={intl.formatMessage(
+                                        {
+                                            id: "product-card-quick-view-label",
+                                            description: "Accessible label for the quick view button on a product card",
+                                            defaultMessage: "Quick view of {productName}",
+                                        },
+                                        { productName: product.name }
+                                    )}
                                     onClick={(e) => {
                                         e.preventDefault();
                                         e.stopPropagation();
-                                        setQuickViewProduct(product); 
+                                        setQuickViewProduct(product);
                                         setQuickViewOpen(true);
-                                    }} 
-                                    onTouchEnd={(e) => {
-                                        e.preventDefault();
-                                        e.stopPropagation();
                                     }}
-                                    className="absolute right-3 top-3 bg-white dark:bg-gray-800 text-gray-800 dark:text-white p-2 rounded-full opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity shadow-lg z-20 active:bg-gray-100 dark:active:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 touch-manipulation md:hover:bg-gray-100 md:dark:hover:bg-gray-700"
-                                    style={{
-                                        touchAction: 'manipulation',
-                                        WebkitTapHighlightColor: 'rgba(0,0,0,0)'
-                                    }}
+                                    className="absolute right-3 top-3 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] text-[var(--text-primary)] shadow-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 transition-opacity touch-manipulation hover:border-[var(--accent-ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)]"
                                 >
                                     <FontAwesomeIcon icon={faCirclePlus} className="w-4 h-4" />
                                 </button>
