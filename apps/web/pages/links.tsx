@@ -15,6 +15,7 @@ import {
   faEnvelope,
   faArrowRight,
   faExternalLinkAlt,
+  faDownload,
 } from '@fortawesome/free-solid-svg-icons';
 import {
   faLinkedin,
@@ -63,6 +64,15 @@ const LINKS: LinkItem[] = [
     description: 'Custom website solutions & pricing',
     url: '/pricing',
     icon: faBriefcase,
+    isAffiliate: false,
+    isPrimary: false,
+  },
+  {
+    id: 'digital-downloads',
+    title: 'Digital Downloads',
+    description: 'Wallpapers & files, sent to your inbox',
+    url: '/products?category=downloads',
+    icon: faDownload,
     isAffiliate: false,
     isPrimary: false,
   },

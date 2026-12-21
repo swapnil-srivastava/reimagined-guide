@@ -2183,6 +2183,18 @@
       "value": "Bevorstehende Ereignisse"
     }
   ],
+  "links-digital-downloads-description": [
+    {
+      "type": 0,
+      "value": "Wallpaper & Dateien, direkt in dein Postfach"
+    }
+  ],
+  "links-digital-downloads-title": [
+    {
+      "type": 0,
+      "value": "Digitale Downloads"
+    }
+  ],
   "load_more_button": [
     {
       "type": 0,
@@ -3009,6 +3021,12 @@
     {
       "type": 0,
       "value": "Kleidung"
+    }
+  ],
+  "products-filter-downloads": [
+    {
+      "type": 0,
+      "value": "Digitale Downloads"
     }
   ],
   "products-filter-electronics": [

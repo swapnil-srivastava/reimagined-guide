@@ -2179,6 +2179,18 @@
       "value": "आगामी कार्यक्रम"
     }
   ],
+  "links-digital-downloads-description": [
+    {
+      "type": 0,
+      "value": "वॉलपेपर और फ़ाइलें, सीधे आपके ईमेल में"
+    }
+  ],
+  "links-digital-downloads-title": [
+    {
+      "type": 0,
+      "value": "डिजिटल डाउनलोड"
+    }
+  ],
   "load_more_button": [
     {
       "type": 0,
@@ -3005,6 +3017,12 @@
     {
       "type": 0,
       "value": "कपड़े"
+    }
+  ],
+  "products-filter-downloads": [
+    {
+      "type": 0,
+      "value": "डिजिटल डाउनलोड"
     }
   ],
   "products-filter-electronics": [

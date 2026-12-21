@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { useSelector } from "react-redux";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faShoppingCart, faFilter, faSearch } from "@fortawesome/free-solid-svg-icons";
@@ -32,6 +33,14 @@ const Products: NextPage = () => {
   const [filterCategory, setFilterCategory] = useState<string>("all");
   const [priceRange, setPriceRange] = useState<string>("all");
   const [showFilters, setShowFilters] = useState<boolean>(false);
+  const router = useRouter();
+
+  // /products?category=downloads (the links page) opens with downloads only
+  useEffect(() => {
+    if (router.isReady && router.query.category === 'downloads') {
+      setFilterCategory('downloads');
+    }
+  }, [router.isReady, router.query.category]);
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -73,6 +82,8 @@ const Products: NextPage = () => {
           filteredProducts = filteredProducts.filter(product => {
             const productText = `${product.name} ${product.description}`.toLowerCase();
             switch (filterCategory) {
+              case 'downloads':
+                return product.kind === 'digital';
               case 'electronics': 
                 return productText.includes('electronic') || productText.includes('device') || 
                        productText.includes('tech') || productText.includes('digital');
@@ -293,6 +304,9 @@ const Products: NextPage = () => {
                     >
                       <option value="all">
                         {intl.formatMessage({ id: "products-filter-all", defaultMessage: "All Categories" })}
+                      </option>
+                      <option value="downloads">
+                        {intl.formatMessage({ id: "products-filter-downloads", defaultMessage: "Digital downloads" })}
                       </option>
                       <option value="electronics">
                         {intl.formatMessage({ id: "products-filter-electronics", defaultMessage: "Electronics" })}
