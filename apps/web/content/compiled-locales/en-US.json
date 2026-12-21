@@ -89,6 +89,74 @@
       "value": "Article URL:"
     }
   ],
+  "admin-booking-card-count": [
+    {
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " upcoming call"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " upcoming calls"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    }
+  ],
+  "admin-booking-card-next": [
+    {
+      "type": 0,
+      "value": "Next: "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "when"
+    }
+  ],
+  "admin-booking-card-none": [
+    {
+      "type": 0,
+      "value": "No upcoming calls."
+    }
+  ],
+  "admin-booking-card-open": [
+    {
+      "type": 0,
+      "value": "Manage calendar"
+    }
+  ],
+  "admin-booking-card-title": [
+    {
+      "type": 0,
+      "value": "Bookings"
+    }
+  ],
   "admin-create-subtitle": [
     {
       "type": 0,
@@ -107,28 +175,28 @@
       "value": "Get started by creating your first post"
     }
   ],
-  "admin-empty-drafts-description": [
+  "admin-empty-live-description": [
     {
       "type": 0,
-      "value": "Create your first draft to get started"
+      "value": "Posts appear here once Swapnil approves them"
     }
   ],
-  "admin-empty-drafts-title": [
+  "admin-empty-live-title": [
     {
       "type": 0,
-      "value": "No draft articles yet"
+      "value": "No live articles yet"
     }
   ],
-  "admin-empty-published-description": [
+  "admin-empty-stage-description": [
     {
       "type": 0,
-      "value": "Publish your first draft to see it here"
+      "value": "Posts show up here as they move from Draft to Copy Ready, Web Ready and Live"
     }
   ],
-  "admin-empty-published-title": [
+  "admin-empty-stage-title": [
     {
       "type": 0,
-      "value": "No published articles yet"
+      "value": "No posts in this stage"
     }
   ],
   "admin-empty-title": [
@@ -551,6 +619,18 @@
       "value": "Uploading image..."
     }
   ],
+  "admin-gate-not-admin": [
+    {
+      "type": 0,
+      "value": "Only admins can see this page."
+    }
+  ],
+  "admin-loading": [
+    {
+      "type": 0,
+      "value": "Loading…"
+    }
+  ],
   "admin-mobile-tip-1": [
     {
       "type": 0,
@@ -573,6 +653,204 @@
     {
       "type": 0,
       "value": "Writing Tips"
+    }
+  ],
+  "admin-order-account": [
+    {
+      "type": 0,
+      "value": "Account"
+    }
+  ],
+  "admin-order-back": [
+    {
+      "type": 0,
+      "value": "Orders"
+    }
+  ],
+  "admin-order-call-cancelled-by": [
+    {
+      "options": {
+        "dispute": {
+          "value": [
+            {
+              "type": 0,
+              "value": "by the lost dispute"
+            }
+          ]
+        },
+        "host": {
+          "value": [
+            {
+              "type": 0,
+              "value": "by you"
+            }
+          ]
+        },
+        "invitee": {
+          "value": [
+            {
+              "type": 0,
+              "value": "by the buyer"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+          ]
+        },
+        "refund": {
+          "value": [
+            {
+              "type": 0,
+              "value": "by the refund"
+            }
+          ]
+        }
+      },
+      "type": 5,
+      "value": "by"
+    }
+  ],
+  "admin-order-call-status": [
+    {
+      "options": {
+        "cancelled": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Cancelled"
+            }
+          ]
+        },
+        "confirmed": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Booked"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "status"
+            }
+          ]
+        }
+      },
+      "type": 5,
+      "value": "status"
+    }
+  ],
+  "admin-order-calls": [
+    {
+      "type": 0,
+      "value": "Calls"
+    }
+  ],
+  "admin-order-customer": [
+    {
+      "type": 0,
+      "value": "Customer"
+    }
+  ],
+  "admin-order-date": [
+    {
+      "type": 0,
+      "value": "Paid on"
+    }
+  ],
+  "admin-order-details": [
+    {
+      "type": 0,
+      "value": "Details"
+    }
+  ],
+  "admin-order-dispute": [
+    {
+      "type": 0,
+      "value": "Dispute"
+    }
+  ],
+  "admin-order-dispute-closed": [
+    {
+      "type": 0,
+      "value": "Closed"
+    }
+  ],
+  "admin-order-dispute-due": [
+    {
+      "type": 0,
+      "value": "Respond by"
+    }
+  ],
+  "admin-order-dispute-opened": [
+    {
+      "type": 0,
+      "value": "Opened"
+    }
+  ],
+  "admin-order-dispute-reason": [
+    {
+      "type": 0,
+      "value": "Reason"
+    }
+  ],
+  "admin-order-dispute-stage": [
+    {
+      "options": {
+        "open": {
+          "value": [
+            {
+              "type": 0,
+              "value": "The buyer disputed "
+            },
+            {
+              "type": 1,
+              "value": "amount"
+            },
+            {
+              "type": 0,
+              "value": ". Respond before the deadline or they win."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "The dispute was lost: "
+            },
+            {
+              "type": 1,
+              "value": "amount"
+            },
+            {
+              "type": 0,
+              "value": " went back to the buyer. Stock wasn't put back."
+            }
+          ]
+        },
+        "won": {
+          "value": [
+            {
+              "type": 0,
+              "value": "The dispute closed in your favour. You kept "
+            },
+            {
+              "type": 1,
+              "value": "amount"
+            },
+            {
+              "type": 0,
+              "value": "."
+            }
+          ]
+        }
+      },
+      "type": 5,
+      "value": "stage"
     }
   ],
   "admin-order-download-done": [
@@ -731,6 +1009,18 @@
       "value": "Downloads"
     }
   ],
+  "admin-order-guest": [
+    {
+      "type": 0,
+      "value": "Guest checkout"
+    }
+  ],
+  "admin-order-items": [
+    {
+      "type": 0,
+      "value": "Items"
+    }
+  ],
   "admin-order-line-refund": [
     {
       "type": 0,
@@ -867,10 +1157,453 @@
       "value": "Gives back this product's share of the payment, tax included and delivery not. A shipped product goes back into stock and a download is switched off."
     }
   ],
+  "admin-order-load-failed": [
+    {
+      "type": 0,
+      "value": "The order couldn't be loaded ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": ")."
+    }
+  ],
+  "admin-order-method": [
+    {
+      "type": 0,
+      "value": "Paid by"
+    }
+  ],
+  "admin-order-not-found": [
+    {
+      "type": 0,
+      "value": "This order doesn't exist."
+    }
+  ],
+  "admin-order-not-restocked": [
+    {
+      "type": 0,
+      "value": "Stock wasn't changed, because a partial refund doesn't say which items it covers."
+    }
+  ],
+  "admin-order-open-provider": [
+    {
+      "type": 0,
+      "value": "Open in "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
+  "admin-order-open-stripe": [
+    {
+      "type": 0,
+      "value": "Open in Stripe"
+    }
+  ],
+  "admin-order-promo": [
+    {
+      "type": 0,
+      "value": "Promo code"
+    }
+  ],
+  "admin-order-reference": [
+    {
+      "type": 0,
+      "value": "Payment reference"
+    }
+  ],
+  "admin-order-refund": [
+    {
+      "type": 0,
+      "value": "Refund"
+    }
+  ],
+  "admin-order-refunded": [
+    {
+      "type": 1,
+      "value": "amount"
+    },
+    {
+      "type": 0,
+      "value": " refunded on "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "admin-order-restocked": [
+    {
+      "type": 0,
+      "value": "Put back into stock"
+    }
+  ],
+  "admin-order-signed-in": [
+    {
+      "type": 0,
+      "value": "Signed in"
+    }
+  ],
+  "admin-order-title": [
+    {
+      "type": 0,
+      "value": "Order "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "admin-order-type": [
+    {
+      "type": 0,
+      "value": "Type"
+    }
+  ],
+  "admin-orders-average": [
+    {
+      "type": 1,
+      "value": "average"
+    },
+    {
+      "type": 0,
+      "value": " on average"
+    }
+  ],
+  "admin-orders-back": [
+    {
+      "type": 0,
+      "value": "Admin"
+    }
+  ],
+  "admin-orders-card-load-failed": [
+    {
+      "type": 0,
+      "value": "Couldn't load orders."
+    }
+  ],
+  "admin-orders-card-open": [
+    {
+      "type": 0,
+      "value": "See all orders"
+    }
+  ],
+  "admin-orders-card-summary": [
+    {
+      "type": 1,
+      "value": "revenue"
+    },
+    {
+      "type": 0,
+      "value": " from "
+    },
+    {
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " order"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " orders"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " in the last 30 days, less refunds"
+    }
+  ],
+  "admin-orders-count-30d": [
+    {
+      "type": 0,
+      "value": "Orders, 30 days"
+    }
+  ],
+  "admin-orders-count-total": [
+    {
+      "type": 0,
+      "value": "Orders, all time"
+    }
+  ],
+  "admin-orders-empty": [
+    {
+      "type": 0,
+      "value": "No orders yet."
+    }
+  ],
+  "admin-orders-filter": [
+    {
+      "type": 0,
+      "value": "Status"
+    }
+  ],
+  "admin-orders-filter-all": [
+    {
+      "type": 0,
+      "value": "All"
+    }
+  ],
+  "admin-orders-incl-tax-refunds": [
+    {
+      "type": 0,
+      "value": "Including tax and delivery, less refunds"
+    }
+  ],
+  "admin-orders-load-failed": [
+    {
+      "type": 0,
+      "value": "Orders couldn't be loaded ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": ")."
+    }
+  ],
+  "admin-orders-no-email": [
+    {
+      "type": 0,
+      "value": "No email"
+    }
+  ],
+  "admin-orders-open": [
+    {
+      "type": 0,
+      "value": "Order "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "admin-orders-page-title": [
+    {
+      "type": 0,
+      "value": "Orders"
+    }
+  ],
+  "admin-orders-retry": [
+    {
+      "type": 0,
+      "value": "Try again"
+    }
+  ],
+  "admin-orders-revenue-30d": [
+    {
+      "type": 0,
+      "value": "Revenue, 30 days"
+    }
+  ],
+  "admin-orders-revenue-total": [
+    {
+      "type": 0,
+      "value": "Revenue, all time"
+    }
+  ],
+  "admin-orders-search": [
+    {
+      "type": 0,
+      "value": "Search by email, order number, product or promo code"
+    }
+  ],
+  "admin-orders-show-more": [
+    {
+      "type": 0,
+      "value": "Show older orders"
+    }
+  ],
+  "admin-orders-shown": [
+    {
+      "offset": 0,
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "No orders match."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " order"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " orders"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    }
+  ],
+  "admin-orders-since-start": [
+    {
+      "type": 0,
+      "value": "Since the shop opened"
+    }
+  ],
+  "admin-orders-subtitle": [
+    {
+      "type": 0,
+      "value": "Shop and package orders paid by card or PayPal, newest first."
+    }
+  ],
+  "admin-orders-title": [
+    {
+      "type": 0,
+      "value": "Orders"
+    }
+  ],
   "admin-post-created-success": [
     {
       "type": 0,
       "value": "Post created!"
+    }
+  ],
+  "admin-products-card-load-failed": [
+    {
+      "type": 0,
+      "value": "Couldn't load products."
+    }
+  ],
+  "admin-products-card-open": [
+    {
+      "type": 0,
+      "value": "Manage products"
+    }
+  ],
+  "admin-products-card-open-low": [
+    {
+      "type": 0,
+      "value": "See low stock"
+    }
+  ],
+  "admin-products-card-summary": [
+    {
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " product"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " products"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "offset": 0,
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "none low on stock"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " low on stock"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "low"
+    }
+  ],
+  "admin-products-card-title": [
+    {
+      "type": 0,
+      "value": "Products"
     }
   ],
   "admin-readability-good": [
@@ -885,10 +1618,28 @@
       "value": "Needs work"
     }
   ],
+  "admin-slug-back-to-posts": [
+    {
+      "type": 0,
+      "value": "Back to your posts"
+    }
+  ],
+  "admin-slug-not-allowed": [
+    {
+      "type": 0,
+      "value": "This post doesn't exist or you are not its author."
+    }
+  ],
   "admin-slug-save-btn": [
     {
       "type": 0,
       "value": "Save Changes"
+    }
+  ],
+  "admin-stats-awaiting": [
+    {
+      "type": 0,
+      "value": "Awaiting approval"
     }
   ],
   "admin-stats-characters": [
@@ -897,16 +1648,10 @@
       "value": "Characters"
     }
   ],
-  "admin-stats-drafts": [
+  "admin-stats-live": [
     {
       "type": 0,
-      "value": "Drafts"
-    }
-  ],
-  "admin-stats-published": [
-    {
-      "type": 0,
-      "value": "Published"
+      "value": "Live"
     }
   ],
   "admin-stats-readability": [
@@ -945,16 +1690,22 @@
       "value": "All Posts"
     }
   ],
-  "admin-tab-drafts-posts": [
+  "admin-tab-awaiting-posts": [
     {
       "type": 0,
-      "value": "Drafts"
+      "value": "Awaiting approval"
     }
   ],
-  "admin-tab-published-posts": [
+  "admin-tab-in-progress-posts": [
     {
       "type": 0,
-      "value": "Published"
+      "value": "In progress"
+    }
+  ],
+  "admin-tab-live-posts": [
+    {
+      "type": 0,
+      "value": "Live"
     }
   ],
   "admin-tip-1": [
@@ -1169,6 +1920,54 @@
       "value": "\""
     }
   ],
+  "approve-slug-admin-only": [
+    {
+      "type": 0,
+      "value": "Only Swapnil can review posts."
+    }
+  ],
+  "approve-slug-back": [
+    {
+      "type": 0,
+      "value": "Back to the approval queue"
+    }
+  ],
+  "approve-slug-live-tags": [
+    {
+      "type": 0,
+      "value": "Live tags:"
+    }
+  ],
+  "approve-slug-live-version": [
+    {
+      "type": 0,
+      "value": "Compare with the version currently live"
+    }
+  ],
+  "approve-slug-no-live-tags": [
+    {
+      "type": 0,
+      "value": "no tags"
+    }
+  ],
+  "approve-slug-not-found": [
+    {
+      "type": 0,
+      "value": "Post not found."
+    }
+  ],
+  "approve-slug-not-submitted": [
+    {
+      "type": 0,
+      "value": "This post is not waiting for approval. The author has to mark it Web Ready first."
+    }
+  ],
+  "approve-slug-tags-changed": [
+    {
+      "type": 0,
+      "value": "Tags changed since the live version. Approving updates them on the live post."
+    }
+  ],
   "approve-stats-approved": [
     {
       "type": 0,
@@ -1355,12 +2154,6 @@
       "value": "Google sign in failed. Please try again."
     }
   ],
-  "auth-hide-password": [
-    {
-      "type": 0,
-      "value": "Hide password"
-    }
-  ],
   "auth-how-to-signin-title": [
     {
       "type": 0,
@@ -1421,12 +2214,6 @@
     {
       "type": 0,
       "value": "Your profile will be available at:"
-    }
-  ],
-  "auth-show-password": [
-    {
-      "type": 0,
-      "value": "Show password"
     }
   ],
   "auth-sign-in-success": [
@@ -1591,6 +2378,1917 @@
       "value": "!"
     }
   ],
+  "book-add-google": [
+    {
+      "type": 0,
+      "value": "Google Calendar"
+    }
+  ],
+  "book-add-outlook": [
+    {
+      "type": 0,
+      "value": "Outlook"
+    }
+  ],
+  "book-add-to": [
+    {
+      "type": 0,
+      "value": "Add to calendar"
+    }
+  ],
+  "book-another": [
+    {
+      "type": 0,
+      "value": "Book another call"
+    }
+  ],
+  "book-back": [
+    {
+      "type": 0,
+      "value": "Back"
+    }
+  ],
+  "book-calendar-day-free": [
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": ", times available"
+    }
+  ],
+  "book-calendar-day-none": [
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": ", no times"
+    }
+  ],
+  "book-calendar-next": [
+    {
+      "type": 0,
+      "value": "Next month"
+    }
+  ],
+  "book-calendar-prev": [
+    {
+      "type": 0,
+      "value": "Previous month"
+    }
+  ],
+  "book-calendar-today": [
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": " (today)"
+    }
+  ],
+  "book-cancel": [
+    {
+      "type": 0,
+      "value": "Cancel call"
+    }
+  ],
+  "book-cancel-confirm": [
+    {
+      "type": 0,
+      "value": "Yes, cancel it"
+    }
+  ],
+  "book-cancel-heading": [
+    {
+      "type": 0,
+      "value": "Cancel this call?"
+    }
+  ],
+  "book-cancel-keep": [
+    {
+      "type": 0,
+      "value": "Keep it"
+    }
+  ],
+  "book-cancel-reason": [
+    {
+      "type": 0,
+      "value": "Reason (optional)"
+    }
+  ],
+  "book-cancelled-heading": [
+    {
+      "type": 0,
+      "value": "Your call is cancelled"
+    }
+  ],
+  "book-cancelled-text": [
+    {
+      "type": 0,
+      "value": "We've let "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " know. You can pick a new time with this link whenever you like."
+    }
+  ],
+  "book-change-until": [
+    {
+      "type": 0,
+      "value": "You can reschedule or cancel up to "
+    },
+    {
+      "type": 1,
+      "value": "cutoff"
+    },
+    {
+      "type": 0,
+      "value": " before the call."
+    }
+  ],
+  "book-confirm": [
+    {
+      "type": 0,
+      "value": "Book the call"
+    }
+  ],
+  "book-confirm-move": [
+    {
+      "type": 0,
+      "value": "Confirm new time"
+    }
+  ],
+  "book-details-heading": [
+    {
+      "type": 0,
+      "value": "Your details"
+    }
+  ],
+  "book-done-booked": [
+    {
+      "type": 0,
+      "value": "You're booked"
+    }
+  ],
+  "book-done-moved": [
+    {
+      "type": 0,
+      "value": "Your call is rescheduled"
+    }
+  ],
+  "book-done-sent": [
+    {
+      "type": 0,
+      "value": "A calendar invite is on its way to "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "book-error-email": [
+    {
+      "type": 0,
+      "value": "Please enter a valid email address."
+    }
+  ],
+  "book-error-link": [
+    {
+      "type": 0,
+      "value": "This link is no longer valid."
+    }
+  ],
+  "book-error-name": [
+    {
+      "type": 0,
+      "value": "Please enter your name."
+    }
+  ],
+  "book-error-network": [
+    {
+      "type": 0,
+      "value": "You seem to be offline. Check your connection and try again."
+    }
+  ],
+  "book-error-not-active": [
+    {
+      "type": 0,
+      "value": "This call was already changed or cancelled."
+    }
+  ],
+  "book-error-rate-limited": [
+    {
+      "type": 0,
+      "value": "That was a lot of tries in a short time. Please wait a minute and try again."
+    }
+  ],
+  "book-error-same": [
+    {
+      "type": 0,
+      "value": "That's the time you already have."
+    }
+  ],
+  "book-error-server": [
+    {
+      "type": 0,
+      "value": "Something went wrong. Please try again."
+    }
+  ],
+  "book-error-taken": [
+    {
+      "type": 0,
+      "value": "Sorry, that time was just taken. Please pick another."
+    }
+  ],
+  "book-error-too-late": [
+    {
+      "type": 0,
+      "value": "It's too close to the call to change it here."
+    }
+  ],
+  "book-error-used-up": [
+    {
+      "type": 0,
+      "value": "Every call on this link is already booked."
+    }
+  ],
+  "book-event-details": [
+    {
+      "type": 1,
+      "value": "type"
+    },
+    {
+      "type": 0,
+      "value": " with "
+    },
+    {
+      "type": 1,
+      "value": "host"
+    },
+    {
+      "type": 0,
+      "value": ". To reschedule or cancel, use the link in your confirmation email."
+    }
+  ],
+  "book-expired": [
+    {
+      "type": 0,
+      "value": "This link has expired"
+    }
+  ],
+  "book-expired-text": [
+    {
+      "type": 0,
+      "value": "Booking links are valid for 6 months after purchase. Reply to your order email and we'll sort it out."
+    }
+  ],
+  "book-field-email": [
+    {
+      "type": 0,
+      "value": "Email"
+    }
+  ],
+  "book-field-email-hint": [
+    {
+      "type": 0,
+      "value": "The invite and any changes go here."
+    }
+  ],
+  "book-field-name": [
+    {
+      "type": 0,
+      "value": "Name"
+    }
+  ],
+  "book-field-notes": [
+    {
+      "type": 0,
+      "value": "Anything that helps me prepare? (optional)"
+    }
+  ],
+  "book-host-picker": [
+    {
+      "type": 0,
+      "value": "Who would you like to meet?"
+    }
+  ],
+  "book-load-failed": [
+    {
+      "type": 0,
+      "value": "This page didn't load"
+    }
+  ],
+  "book-load-failed-text": [
+    {
+      "type": 0,
+      "value": "Check your connection and try again. If it keeps happening, reply to your order email."
+    }
+  ],
+  "book-loading": [
+    {
+      "type": 0,
+      "value": "Loading your booking…"
+    }
+  ],
+  "book-loading-times": [
+    {
+      "type": 0,
+      "value": "Loading free times…"
+    }
+  ],
+  "book-location-in-person": [
+    {
+      "type": 0,
+      "value": "In person"
+    }
+  ],
+  "book-location-phone": [
+    {
+      "type": 0,
+      "value": "Phone call"
+    }
+  ],
+  "book-location-video": [
+    {
+      "type": 0,
+      "value": "Video call, link sent before the call"
+    }
+  ],
+  "book-manage-heading": [
+    {
+      "type": 0,
+      "value": "Your upcoming call"
+    }
+  ],
+  "book-move-from": [
+    {
+      "type": 0,
+      "value": "Was"
+    }
+  ],
+  "book-move-to": [
+    {
+      "type": 0,
+      "value": "New time"
+    }
+  ],
+  "book-new-tab": [
+    {
+      "type": 0,
+      "value": "(opens in a new tab)"
+    }
+  ],
+  "book-no-times-at-all": [
+    {
+      "type": 0,
+      "value": "There are no free times right now. Please reply to your order email and we'll find a time together."
+    }
+  ],
+  "book-no-times-month": [
+    {
+      "type": 0,
+      "value": "No free times this month. Try the next one."
+    }
+  ],
+  "book-not-found": [
+    {
+      "type": 0,
+      "value": "This link doesn't work"
+    }
+  ],
+  "book-not-found-text": [
+    {
+      "type": 0,
+      "value": "Check that you opened the whole link from your order email. If it still doesn't work, reply to that email."
+    }
+  ],
+  "book-page-title": [
+    {
+      "type": 0,
+      "value": "Book your call"
+    }
+  ],
+  "book-pick-day": [
+    {
+      "type": 0,
+      "value": "Pick a day to see the times."
+    }
+  ],
+  "book-pick-heading": [
+    {
+      "type": 0,
+      "value": "Select a date and time"
+    }
+  ],
+  "book-pick-new": [
+    {
+      "type": 0,
+      "value": "Pick a new time"
+    }
+  ],
+  "book-pick-reschedule-heading": [
+    {
+      "type": 0,
+      "value": "Pick a new time"
+    }
+  ],
+  "book-reschedule": [
+    {
+      "type": 0,
+      "value": "Reschedule"
+    }
+  ],
+  "book-retry": [
+    {
+      "type": 0,
+      "value": "Try again"
+    }
+  ],
+  "book-revoked": [
+    {
+      "type": 0,
+      "value": "This link is no longer active"
+    }
+  ],
+  "book-revoked-text": [
+    {
+      "type": 0,
+      "value": "Reply to your order email if you think this is a mistake."
+    }
+  ],
+  "book-saving-book": [
+    {
+      "type": 0,
+      "value": "Booking…"
+    }
+  ],
+  "book-saving-cancel": [
+    {
+      "type": 0,
+      "value": "Cancelling…"
+    }
+  ],
+  "book-saving-reschedule": [
+    {
+      "type": 0,
+      "value": "Rescheduling…"
+    }
+  ],
+  "book-summary-host-time": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " in "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "'s time zone"
+    }
+  ],
+  "book-times-empty": [
+    {
+      "type": 0,
+      "value": "No times left on this day."
+    }
+  ],
+  "book-times-next": [
+    {
+      "type": 0,
+      "value": "Next"
+    }
+  ],
+  "book-times-on-day": [
+    {
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " time"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " times"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " on "
+    },
+    {
+      "type": 1,
+      "value": "day"
+    }
+  ],
+  "book-timezone-label": [
+    {
+      "type": 0,
+      "value": "Time zone"
+    }
+  ],
+  "book-too-late": [
+    {
+      "type": 0,
+      "value": "The call is less than "
+    },
+    {
+      "type": 1,
+      "value": "cutoff"
+    },
+    {
+      "type": 0,
+      "value": " away, so it can't be changed here. Reply to your confirmation email if something came up."
+    }
+  ],
+  "book-unavailable": [
+    {
+      "type": 0,
+      "value": "Booking is paused"
+    }
+  ],
+  "book-unavailable-text": [
+    {
+      "type": 0,
+      "value": "Booking this call is paused for now. Reply to your order email and we'll find a time together."
+    }
+  ],
+  "book-used-up": [
+    {
+      "type": 0,
+      "value": "Your call is already booked"
+    }
+  ],
+  "book-used-up-text": [
+    {
+      "type": 0,
+      "value": "Every call on this link has been booked. Reply to your order email if you need anything."
+    }
+  ],
+  "booking-admin-back": [
+    {
+      "type": 0,
+      "value": "Admin"
+    }
+  ],
+  "booking-admin-block-all-day": [
+    {
+      "type": 0,
+      "value": "All day"
+    }
+  ],
+  "booking-admin-block-anyway": [
+    {
+      "type": 0,
+      "value": "Block anyway"
+    }
+  ],
+  "booking-admin-block-button": [
+    {
+      "type": 0,
+      "value": "Block"
+    }
+  ],
+  "booking-admin-block-calendar-help": [
+    {
+      "type": 0,
+      "value": "Tap a half hour to select it, tap another one on the same day to select everything in between, then block it. Tap blocked time to unblock it."
+    }
+  ],
+  "booking-admin-block-calendar-title": [
+    {
+      "type": 0,
+      "value": "Your week"
+    }
+  ],
+  "booking-admin-block-date": [
+    {
+      "type": 0,
+      "value": "Date"
+    }
+  ],
+  "booking-admin-block-form-help": [
+    {
+      "type": 0,
+      "value": "For anything the calendar can't tap: 15 minutes, a whole day, or several days."
+    }
+  ],
+  "booking-admin-block-form-title": [
+    {
+      "type": 0,
+      "value": "Block time to the minute"
+    }
+  ],
+  "booking-admin-block-from": [
+    {
+      "type": 0,
+      "value": "From"
+    }
+  ],
+  "booking-admin-block-in-past": [
+    {
+      "type": 0,
+      "value": "That time has already passed."
+    }
+  ],
+  "booking-admin-block-invalid": [
+    {
+      "type": 0,
+      "value": "The end has to be after the start."
+    }
+  ],
+  "booking-admin-block-length": [
+    {
+      "type": 0,
+      "value": "How long"
+    }
+  ],
+  "booking-admin-block-next-week": [
+    {
+      "type": 0,
+      "value": "Next week"
+    }
+  ],
+  "booking-admin-block-overlap": [
+    {
+      "type": 0,
+      "value": "This covers "
+    },
+    {
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "a booking"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " bookings"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "list"
+    },
+    {
+      "type": 0,
+      "value": ". The booking stays; cancel it in Upcoming if you want it gone."
+    }
+  ],
+  "booking-admin-block-prev-week": [
+    {
+      "type": 0,
+      "value": "Previous week"
+    }
+  ],
+  "booking-admin-block-preview": [
+    {
+      "type": 0,
+      "value": "Blocks "
+    },
+    {
+      "type": 1,
+      "value": "from"
+    },
+    {
+      "type": 0,
+      "value": " to "
+    },
+    {
+      "type": 1,
+      "value": "to"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "length"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "booking-admin-block-reason": [
+    {
+      "type": 0,
+      "value": "Reason (only you see it)"
+    }
+  ],
+  "booking-admin-block-reason-placeholder": [
+    {
+      "type": 0,
+      "value": "e.g. Dentist"
+    }
+  ],
+  "booking-admin-block-removed": [
+    {
+      "type": 0,
+      "value": "Time unblocked"
+    }
+  ],
+  "booking-admin-block-rest-of-day": [
+    {
+      "type": 0,
+      "value": "Rest of the day"
+    }
+  ],
+  "booking-admin-block-saved": [
+    {
+      "type": 0,
+      "value": "Time blocked"
+    }
+  ],
+  "booking-admin-block-show-whole-day": [
+    {
+      "type": 0,
+      "value": "Show 24 hours"
+    }
+  ],
+  "booking-admin-block-today": [
+    {
+      "type": 0,
+      "value": "Today"
+    }
+  ],
+  "booking-admin-block-until": [
+    {
+      "type": 0,
+      "value": "Until…"
+    }
+  ],
+  "booking-admin-block-until-date": [
+    {
+      "type": 0,
+      "value": "Until date"
+    }
+  ],
+  "booking-admin-block-until-time": [
+    {
+      "type": 0,
+      "value": "Until time"
+    }
+  ],
+  "booking-admin-block-whole-day": [
+    {
+      "type": 0,
+      "value": "Whole day"
+    }
+  ],
+  "booking-admin-blocked-info": [
+    {
+      "type": 0,
+      "value": "Blocked "
+    },
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "range"
+    }
+  ],
+  "booking-admin-blocks-empty": [
+    {
+      "type": 0,
+      "value": "Nothing blocked. Your weekly hours apply."
+    }
+  ],
+  "booking-admin-blocks-title": [
+    {
+      "type": 0,
+      "value": "Upcoming blocks"
+    }
+  ],
+  "booking-admin-booked-info": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " booked "
+    },
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "range"
+    }
+  ],
+  "booking-admin-booking-cancel": [
+    {
+      "type": 0,
+      "value": "Cancel call"
+    }
+  ],
+  "booking-admin-booking-cancel-confirm": [
+    {
+      "type": 0,
+      "value": "Cancel this call"
+    }
+  ],
+  "booking-admin-booking-cancel-note": [
+    {
+      "type": 0,
+      "value": "The buyer gets an email, the call goes back on their link and they can pick a new time."
+    }
+  ],
+  "booking-admin-booking-cancel-reason": [
+    {
+      "type": 0,
+      "value": "Reason (shown to the buyer)"
+    }
+  ],
+  "booking-admin-booking-cancelled-no-email": [
+    {
+      "type": 0,
+      "value": "Call cancelled, but the cancellation email didn't send. Please let the buyer know yourself."
+    }
+  ],
+  "booking-admin-booking-cancelled-toast": [
+    {
+      "type": 0,
+      "value": "Call cancelled"
+    }
+  ],
+  "booking-admin-booking-keep": [
+    {
+      "type": 0,
+      "value": "Keep it"
+    }
+  ],
+  "booking-admin-booking-mark-completed": [
+    {
+      "type": 0,
+      "value": "Mark as done"
+    }
+  ],
+  "booking-admin-booking-mark-no-show": [
+    {
+      "type": 0,
+      "value": "No-show"
+    }
+  ],
+  "booking-admin-booking-notes": [
+    {
+      "type": 0,
+      "value": "Notes"
+    }
+  ],
+  "booking-admin-booking-order": [
+    {
+      "type": 0,
+      "value": "Order "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "booking-admin-booking-saved": [
+    {
+      "type": 0,
+      "value": "Booking updated"
+    }
+  ],
+  "booking-admin-bookings-empty": [
+    {
+      "type": 0,
+      "value": "No bookings here yet."
+    }
+  ],
+  "booking-admin-bookings-empty-upcoming": [
+    {
+      "type": 0,
+      "value": "No upcoming calls. Buyers book from the link in their order confirmation email."
+    }
+  ],
+  "booking-admin-cancelled-by": [
+    {
+      "options": {
+        "host": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Cancelled by you"
+            }
+          ]
+        },
+        "invitee": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Cancelled by the buyer"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Cancelled"
+            }
+          ]
+        },
+        "refund": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Cancelled by a refund"
+            }
+          ]
+        }
+      },
+      "type": 5,
+      "value": "who"
+    },
+    {
+      "options": {
+        "none": {
+          "value": [
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": ": "
+            },
+            {
+              "type": 1,
+              "value": "reason"
+            }
+          ]
+        }
+      },
+      "type": 5,
+      "value": "reason"
+    }
+  ],
+  "booking-admin-cell-blocked": [
+    {
+      "type": 0,
+      "value": "Blocked"
+    }
+  ],
+  "booking-admin-cell-booked": [
+    {
+      "type": 0,
+      "value": "booked by "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "booking-admin-cell-closed": [
+    {
+      "type": 0,
+      "value": "outside your hours"
+    }
+  ],
+  "booking-admin-cell-open": [
+    {
+      "type": 0,
+      "value": "open"
+    }
+  ],
+  "booking-admin-cell-past": [
+    {
+      "type": 0,
+      "value": "past"
+    }
+  ],
+  "booking-admin-clear-selection": [
+    {
+      "type": 0,
+      "value": "Clear"
+    }
+  ],
+  "booking-admin-feed-copied": [
+    {
+      "type": 0,
+      "value": "Link copied"
+    }
+  ],
+  "booking-admin-feed-copy": [
+    {
+      "type": 0,
+      "value": "Copy"
+    }
+  ],
+  "booking-admin-feed-create": [
+    {
+      "type": 0,
+      "value": "Make feed link"
+    }
+  ],
+  "booking-admin-feed-failed": [
+    {
+      "type": 0,
+      "value": "Couldn't change the feed: "
+    },
+    {
+      "type": 1,
+      "value": "error"
+    }
+  ],
+  "booking-admin-feed-help": [
+    {
+      "type": 0,
+      "value": "A private link your calendar app subscribes to, so booked calls appear there by themselves. Anyone with the link can see who booked, so keep it to yourself."
+    }
+  ],
+  "booking-admin-feed-how": [
+    {
+      "type": 0,
+      "value": "Google Calendar on a computer: Other calendars, +, From URL, paste the link. Google checks for new calls every few hours; Apple Calendar and Outlook are quicker."
+    }
+  ],
+  "booking-admin-feed-link": [
+    {
+      "type": 0,
+      "value": "Your feed link (shown once)"
+    }
+  ],
+  "booking-admin-feed-off": [
+    {
+      "type": 0,
+      "value": "Off"
+    }
+  ],
+  "booking-admin-feed-on": [
+    {
+      "type": 0,
+      "value": "On"
+    }
+  ],
+  "booking-admin-feed-renew": [
+    {
+      "type": 0,
+      "value": "Make a new link"
+    }
+  ],
+  "booking-admin-feed-renew-hint": [
+    {
+      "type": 0,
+      "value": "The link is only shown once. Lost it? Make a new one; the old link stops working."
+    }
+  ],
+  "booking-admin-feed-title": [
+    {
+      "type": 0,
+      "value": "Calendar feed"
+    }
+  ],
+  "booking-admin-feed-turn-off": [
+    {
+      "type": 0,
+      "value": "Turn off"
+    }
+  ],
+  "booking-admin-feed-turned-off": [
+    {
+      "type": 0,
+      "value": "Feed turned off"
+    }
+  ],
+  "booking-admin-filter-all": [
+    {
+      "type": 0,
+      "value": "All"
+    }
+  ],
+  "booking-admin-filter-cancelled": [
+    {
+      "type": 0,
+      "value": "Cancelled"
+    }
+  ],
+  "booking-admin-filter-past": [
+    {
+      "type": 0,
+      "value": "Past"
+    }
+  ],
+  "booking-admin-filter-upcoming": [
+    {
+      "type": 0,
+      "value": "Upcoming"
+    }
+  ],
+  "booking-admin-host-picker": [
+    {
+      "type": 0,
+      "value": "Calendar of"
+    }
+  ],
+  "booking-admin-hours-add-range": [
+    {
+      "type": 0,
+      "value": "Add hours"
+    }
+  ],
+  "booking-admin-hours-available": [
+    {
+      "type": 0,
+      "value": "Available"
+    }
+  ],
+  "booking-admin-hours-end": [
+    {
+      "type": 0,
+      "value": "To"
+    }
+  ],
+  "booking-admin-hours-help": [
+    {
+      "type": 0,
+      "value": "When people can book you in a normal week, in "
+    },
+    {
+      "type": 1,
+      "value": "zone"
+    },
+    {
+      "type": 0,
+      "value": ". Changing these never moves calls already booked."
+    }
+  ],
+  "booking-admin-hours-invalid": [
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": ": each range has to end after it starts."
+    }
+  ],
+  "booking-admin-hours-remove-range": [
+    {
+      "type": 0,
+      "value": "Remove these hours"
+    }
+  ],
+  "booking-admin-hours-save": [
+    {
+      "type": 0,
+      "value": "Save weekly hours"
+    }
+  ],
+  "booking-admin-hours-saved": [
+    {
+      "type": 0,
+      "value": "Weekly hours saved"
+    }
+  ],
+  "booking-admin-hours-start": [
+    {
+      "type": 0,
+      "value": "From"
+    }
+  ],
+  "booking-admin-hours-title": [
+    {
+      "type": 0,
+      "value": "Weekly hours"
+    }
+  ],
+  "booking-admin-hours-unavailable": [
+    {
+      "type": 0,
+      "value": "Unavailable"
+    }
+  ],
+  "booking-admin-hours-unsaved": [
+    {
+      "type": 0,
+      "value": "You have unsaved changes."
+    }
+  ],
+  "booking-admin-legend-blocked": [
+    {
+      "type": 0,
+      "value": "Blocked"
+    }
+  ],
+  "booking-admin-legend-booked": [
+    {
+      "type": 0,
+      "value": "Booked"
+    }
+  ],
+  "booking-admin-legend-closed": [
+    {
+      "type": 0,
+      "value": "Outside hours"
+    }
+  ],
+  "booking-admin-legend-open": [
+    {
+      "type": 0,
+      "value": "Open"
+    }
+  ],
+  "booking-admin-links-bought": [
+    {
+      "type": 0,
+      "value": "Bought "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "booking-admin-links-empty": [
+    {
+      "type": 0,
+      "value": "No booking links yet. One is made with each paid 1:1 call."
+    }
+  ],
+  "booking-admin-links-help": [
+    {
+      "type": 0,
+      "value": "One per paid order, sent in the order email. Turn a link off after a refund; calls already booked stay until you cancel them."
+    }
+  ],
+  "booking-admin-links-loading": [
+    {
+      "type": 0,
+      "value": "Loading booking links"
+    }
+  ],
+  "booking-admin-links-no-email": [
+    {
+      "type": 0,
+      "value": "No email"
+    }
+  ],
+  "booking-admin-links-nudged": [
+    {
+      "type": 0,
+      "value": "Reminded "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "booking-admin-links-resend": [
+    {
+      "type": 0,
+      "value": "Resend link"
+    }
+  ],
+  "booking-admin-links-resend-email-failed": [
+    {
+      "type": 0,
+      "value": "The email didn't go out, so nothing changed. Try again in a minute."
+    }
+  ],
+  "booking-admin-links-resend-failed": [
+    {
+      "type": 0,
+      "value": "Couldn't send the link: "
+    },
+    {
+      "type": 1,
+      "value": "error"
+    }
+  ],
+  "booking-admin-links-resend-for": [
+    {
+      "type": 0,
+      "value": "Resend link to "
+    },
+    {
+      "type": 1,
+      "value": "who"
+    }
+  ],
+  "booking-admin-links-resent": [
+    {
+      "type": 0,
+      "value": "Link sent to "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    }
+  ],
+  "booking-admin-links-show-more": [
+    {
+      "type": 0,
+      "value": "Show older links"
+    }
+  ],
+  "booking-admin-links-state-active": [
+    {
+      "type": 0,
+      "value": "Active"
+    }
+  ],
+  "booking-admin-links-state-expired": [
+    {
+      "type": 0,
+      "value": "Expired"
+    }
+  ],
+  "booking-admin-links-state-off": [
+    {
+      "type": 0,
+      "value": "Turned off"
+    }
+  ],
+  "booking-admin-links-title": [
+    {
+      "type": 0,
+      "value": "Booking links"
+    }
+  ],
+  "booking-admin-links-turn-off": [
+    {
+      "type": 0,
+      "value": "Turn off"
+    }
+  ],
+  "booking-admin-links-turn-off-for": [
+    {
+      "type": 0,
+      "value": "Turn off the link for "
+    },
+    {
+      "type": 1,
+      "value": "who"
+    }
+  ],
+  "booking-admin-links-turn-on": [
+    {
+      "type": 0,
+      "value": "Turn back on"
+    }
+  ],
+  "booking-admin-links-turn-on-for": [
+    {
+      "type": 0,
+      "value": "Turn back on the link for "
+    },
+    {
+      "type": 1,
+      "value": "who"
+    }
+  ],
+  "booking-admin-links-turned-off": [
+    {
+      "type": 0,
+      "value": "Link turned off"
+    }
+  ],
+  "booking-admin-links-turned-on": [
+    {
+      "type": 0,
+      "value": "Link turned back on"
+    }
+  ],
+  "booking-admin-links-used": [
+    {
+      "type": 1,
+      "value": "used"
+    },
+    {
+      "type": 0,
+      "value": " of "
+    },
+    {
+      "type": 1,
+      "value": "quantity"
+    },
+    {
+      "type": 0,
+      "value": " booked"
+    }
+  ],
+  "booking-admin-load-failed": [
+    {
+      "type": 0,
+      "value": "Booking data couldn't be loaded ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": "). If this is the first time, the booking migration may not have been run yet."
+    }
+  ],
+  "booking-admin-no-host": [
+    {
+      "type": 0,
+      "value": "No host is set up yet. Run the booking migration to create one."
+    }
+  ],
+  "booking-admin-not-admin": [
+    {
+      "type": 0,
+      "value": "Only admins can manage bookings."
+    }
+  ],
+  "booking-admin-override-add": [
+    {
+      "type": 0,
+      "value": "Save date"
+    }
+  ],
+  "booking-admin-override-closed": [
+    {
+      "type": 0,
+      "value": "Closed all day"
+    }
+  ],
+  "booking-admin-override-closed-label": [
+    {
+      "type": 0,
+      "value": "Closed"
+    }
+  ],
+  "booking-admin-override-date": [
+    {
+      "type": 0,
+      "value": "Date"
+    }
+  ],
+  "booking-admin-override-remove": [
+    {
+      "type": 0,
+      "value": "Remove"
+    }
+  ],
+  "booking-admin-override-removed": [
+    {
+      "type": 0,
+      "value": "Back to weekly hours for that date"
+    }
+  ],
+  "booking-admin-override-replaces": [
+    {
+      "type": 0,
+      "value": "This date already has different hours; saving replaces them."
+    }
+  ],
+  "booking-admin-override-saved": [
+    {
+      "type": 0,
+      "value": "Hours for that date saved"
+    }
+  ],
+  "booking-admin-overrides-empty": [
+    {
+      "type": 0,
+      "value": "No dates with different hours."
+    }
+  ],
+  "booking-admin-overrides-help": [
+    {
+      "type": 0,
+      "value": "Holidays, or a day with shorter or longer hours. These replace the weekly hours for that date."
+    }
+  ],
+  "booking-admin-overrides-title": [
+    {
+      "type": 0,
+      "value": "Different hours on a date"
+    }
+  ],
+  "booking-admin-save-failed": [
+    {
+      "type": 0,
+      "value": "Couldn't save: "
+    },
+    {
+      "type": 1,
+      "value": "error"
+    }
+  ],
+  "booking-admin-see-booking": [
+    {
+      "type": 0,
+      "value": "See in Upcoming"
+    }
+  ],
+  "booking-admin-selection": [
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "range"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "length"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "booking-admin-settings-active": [
+    {
+      "type": 0,
+      "value": "Taking bookings"
+    }
+  ],
+  "booking-admin-settings-add-host": [
+    {
+      "type": 0,
+      "value": "Add host"
+    }
+  ],
+  "booking-admin-settings-buffer-after": [
+    {
+      "type": 0,
+      "value": "Free time after each call"
+    }
+  ],
+  "booking-admin-settings-buffer-before": [
+    {
+      "type": 0,
+      "value": "Free time before each call"
+    }
+  ],
+  "booking-admin-settings-cancel-cutoff": [
+    {
+      "type": 0,
+      "value": "Cancel or move until (hours before)"
+    }
+  ],
+  "booking-admin-settings-daily-limit": [
+    {
+      "type": 0,
+      "value": "Most calls per day"
+    }
+  ],
+  "booking-admin-settings-daily-limit-hint": [
+    {
+      "type": 0,
+      "value": "Leave empty for no limit."
+    }
+  ],
+  "booking-admin-settings-default-host": [
+    {
+      "type": 0,
+      "value": "Default"
+    }
+  ],
+  "booking-admin-settings-duration": [
+    {
+      "type": 0,
+      "value": "Call length"
+    }
+  ],
+  "booking-admin-settings-host-help": [
+    {
+      "type": 0,
+      "value": "The person being booked. Weekly hours and blocks are in this time zone."
+    }
+  ],
+  "booking-admin-settings-host-job": [
+    {
+      "type": 0,
+      "value": "Title"
+    }
+  ],
+  "booking-admin-settings-host-name": [
+    {
+      "type": 0,
+      "value": "Name"
+    }
+  ],
+  "booking-admin-settings-host-title": [
+    {
+      "type": 0,
+      "value": "Host: "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "booking-admin-settings-hosts-help": [
+    {
+      "type": 0,
+      "value": "Add more people (for example doctors) later; each has their own hours. The default host is preselected for buyers."
+    }
+  ],
+  "booking-admin-settings-hosts-title": [
+    {
+      "type": 0,
+      "value": "Hosts"
+    }
+  ],
+  "booking-admin-settings-inactive": [
+    {
+      "type": 0,
+      "value": "Inactive"
+    }
+  ],
+  "booking-admin-settings-make-default": [
+    {
+      "type": 0,
+      "value": "Make default"
+    }
+  ],
+  "booking-admin-settings-max-days": [
+    {
+      "type": 0,
+      "value": "Bookable up to (days ahead)"
+    }
+  ],
+  "booking-admin-settings-min-notice": [
+    {
+      "type": 0,
+      "value": "Minimum notice (hours)"
+    }
+  ],
+  "booking-admin-settings-min-notice-hint": [
+    {
+      "type": 0,
+      "value": "Nobody can book a call starting sooner than this."
+    }
+  ],
+  "booking-admin-settings-new-host-name": [
+    {
+      "type": 0,
+      "value": "New host's name"
+    }
+  ],
+  "booking-admin-settings-none": [
+    {
+      "type": 0,
+      "value": "None"
+    }
+  ],
+  "booking-admin-settings-offers": [
+    {
+      "type": 0,
+      "value": "Offers "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "booking-admin-settings-save": [
+    {
+      "type": 0,
+      "value": "Save"
+    }
+  ],
+  "booking-admin-settings-saved": [
+    {
+      "type": 0,
+      "value": "Settings saved"
+    }
+  ],
+  "booking-admin-settings-step": [
+    {
+      "type": 0,
+      "value": "Start times every"
+    }
+  ],
+  "booking-admin-settings-timezone": [
+    {
+      "type": 0,
+      "value": "Time zone"
+    }
+  ],
+  "booking-admin-settings-timezone-changed": [
+    {
+      "type": 0,
+      "value": "Weekly hours keep their clock times in the new zone (09:00 stays 09:00). Booked calls don't move."
+    }
+  ],
+  "booking-admin-settings-type-help": [
+    {
+      "type": 0,
+      "value": "How long a call is and how people can book it. Changes apply to new bookings only."
+    }
+  ],
+  "booking-admin-settings-type-title": [
+    {
+      "type": 0,
+      "value": "Booking rules: "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "booking-admin-status-cancelled": [
+    {
+      "type": 0,
+      "value": "Cancelled"
+    }
+  ],
+  "booking-admin-status-completed": [
+    {
+      "type": 0,
+      "value": "Done"
+    }
+  ],
+  "booking-admin-status-confirmed": [
+    {
+      "type": 0,
+      "value": "Confirmed"
+    }
+  ],
+  "booking-admin-status-no-show": [
+    {
+      "type": 0,
+      "value": "No-show"
+    }
+  ],
+  "booking-admin-subtitle": [
+    {
+      "type": 0,
+      "value": "Your 1:1 call calendar: who booked, when you're free, and the time you've blocked."
+    }
+  ],
+  "booking-admin-tab-block": [
+    {
+      "type": 0,
+      "value": "Block time"
+    }
+  ],
+  "booking-admin-tab-hours": [
+    {
+      "type": 0,
+      "value": "Weekly hours"
+    }
+  ],
+  "booking-admin-tab-settings": [
+    {
+      "type": 0,
+      "value": "Settings"
+    }
+  ],
+  "booking-admin-tab-upcoming": [
+    {
+      "type": 0,
+      "value": "Upcoming"
+    }
+  ],
+  "booking-admin-tabs": [
+    {
+      "type": 0,
+      "value": "Booking sections"
+    }
+  ],
+  "booking-admin-their-time": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " for them ("
+    },
+    {
+      "type": 1,
+      "value": "zone"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "booking-admin-times-in": [
+    {
+      "type": 0,
+      "value": "Times in "
+    },
+    {
+      "type": 1,
+      "value": "zone"
+    }
+  ],
+  "booking-admin-title": [
+    {
+      "type": 0,
+      "value": "Bookings"
+    }
+  ],
+  "booking-admin-unblock": [
+    {
+      "type": 0,
+      "value": "Unblock"
+    }
+  ],
+  "booking-admin-unblock-all": [
+    {
+      "type": 0,
+      "value": "Unblock all of it"
+    }
+  ],
+  "booking-admin-unblock-cell": [
+    {
+      "type": 0,
+      "value": "Unblock "
+    },
+    {
+      "type": 1,
+      "value": "range"
+    },
+    {
+      "type": 0,
+      "value": " only"
+    }
+  ],
+  "booking-admin-upcoming-title": [
+    {
+      "type": 0,
+      "value": "Bookings"
+    }
+  ],
   "calculate-total-delivery-cost-text": [
     {
       "type": 0,
@@ -1631,6 +4329,12 @@
     {
       "type": 0,
       "value": "Go home"
+    }
+  ],
+  "cancel-no-charge": [
+    {
+      "type": 0,
+      "value": "Your checkout was cancelled and no payment was taken."
     }
   ],
   "cart-add-address": [
@@ -1765,6 +4469,20 @@
     {
       "type": 0,
       "value": "Delivery Method"
+    }
+  ],
+  "checkout-discount": [
+    {
+      "type": 0,
+      "value": "Discount ("
+    },
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": "):"
     }
   ],
   "checkout-empty-cart": [
@@ -2175,16 +4893,198 @@
       "value": "Your Privacy Matters"
     }
   ],
-  "create-product-cancel-btn": [
+  "create-product-another": [
     {
       "type": 0,
-      "value": "Cancel"
+      "value": "Add another product"
     }
   ],
-  "create-product-create-btn": [
+  "create-product-clear": [
     {
       "type": 0,
-      "value": "Create"
+      "value": "Clear"
+    }
+  ],
+  "create-product-create": [
+    {
+      "type": 0,
+      "value": "Create product"
+    }
+  ],
+  "create-product-created": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " is in the shop. To sell it as a download, tick the box below and upload the file."
+    }
+  ],
+  "create-product-creating": [
+    {
+      "type": 0,
+      "value": "Creating…"
+    }
+  ],
+  "create-product-description": [
+    {
+      "type": 0,
+      "value": "Description"
+    }
+  ],
+  "create-product-err-count-format": [
+    {
+      "type": 0,
+      "value": "Use a whole number, 0 or more."
+    }
+  ],
+  "create-product-err-count-high": [
+    {
+      "type": 0,
+      "value": "At most "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "create-product-err-price-format": [
+    {
+      "type": 0,
+      "value": "Use a number like 19 or 19.90."
+    }
+  ],
+  "create-product-err-price-high": [
+    {
+      "type": 0,
+      "value": "At most "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "create-product-err-price-low": [
+    {
+      "type": 0,
+      "value": "The price must be more than 0."
+    }
+  ],
+  "create-product-err-required": [
+    {
+      "type": 0,
+      "value": "Required."
+    }
+  ],
+  "create-product-err-too-long": [
+    {
+      "type": 0,
+      "value": "At most "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": " characters."
+    }
+  ],
+  "create-product-failed": [
+    {
+      "type": 0,
+      "value": "The product wasn't created ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": "). Please try again."
+    }
+  ],
+  "create-product-heading": [
+    {
+      "type": 0,
+      "value": "Add a product"
+    }
+  ],
+  "create-product-image": [
+    {
+      "type": 0,
+      "value": "Product image"
+    }
+  ],
+  "create-product-image-failed": [
+    {
+      "type": 0,
+      "value": "The image didn't upload ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": ")."
+    }
+  ],
+  "create-product-image-hint": [
+    {
+      "type": 0,
+      "value": "Optional. Shown in the shop."
+    }
+  ],
+  "create-product-low-stock": [
+    {
+      "type": 0,
+      "value": "Email me when stock drops to"
+    }
+  ],
+  "create-product-low-stock-hint": [
+    {
+      "type": 0,
+      "value": "Or lower, after a sale. 0 means only when it sells out."
+    }
+  ],
+  "create-product-name": [
+    {
+      "type": 0,
+      "value": "Name"
+    }
+  ],
+  "create-product-price": [
+    {
+      "type": 0,
+      "value": "Price (€)"
+    }
+  ],
+  "create-product-stock": [
+    {
+      "type": 0,
+      "value": "In stock"
+    }
+  ],
+  "create-product-stock-less": [
+    {
+      "type": 0,
+      "value": "Remove one from stock"
+    }
+  ],
+  "create-product-stock-more": [
+    {
+      "type": 0,
+      "value": "Add one to stock"
     }
   ],
   "doctor-page-doctor-name": [
@@ -2549,6 +5449,12 @@
       "value": "Heart"
     }
   ],
+  "heart-button-hearted": [
+    {
+      "type": 0,
+      "value": "Hearted"
+    }
+  ],
   "heart-button-login-required": [
     {
       "type": 0,
@@ -2571,6 +5477,24 @@
     {
       "type": 0,
       "value": "Do you like the post?"
+    }
+  ],
+  "home-no-posts-for-tags": [
+    {
+      "type": 0,
+      "value": "No articles cover all of these topics yet. Remove a topic or show all articles."
+    }
+  ],
+  "home-popular-heading": [
+    {
+      "type": 0,
+      "value": "Popular this month"
+    }
+  ],
+  "home-show-all-posts": [
+    {
+      "type": 0,
+      "value": "Show all articles"
     }
   ],
   "horizatal-five-tag-five-solid": [
@@ -2899,12 +5823,6 @@
       "value": "RSVP for this Event"
     }
   ],
-  "invite-rsvp-form-toggle-past": [
-    {
-      "type": 0,
-      "value": "RSVP for Past Event"
-    }
-  ],
   "invite-show-past-events": [
     {
       "type": 0,
@@ -2975,22 +5893,10 @@
       "value": "price"
     }
   ],
-  "links-digital-downloads-description": [
-    {
-      "type": 0,
-      "value": "Wallpapers & files, sent to your inbox"
-    }
-  ],
   "links-digital-downloads-see-all": [
     {
       "type": 0,
       "value": "See all downloads"
-    }
-  ],
-  "links-digital-downloads-title": [
-    {
-      "type": 0,
-      "value": "Digital Downloads"
     }
   ],
   "links-email-input-label": [
@@ -3023,6 +5929,126 @@
       "value": "Quick Access Links"
     }
   ],
+  "links-stats-bar-label": [
+    {
+      "type": 1,
+      "value": "clicks"
+    },
+    {
+      "type": 0,
+      "value": " clicks in 30 days"
+    }
+  ],
+  "links-stats-clicks-30d": [
+    {
+      "type": 0,
+      "value": "Link clicks, 30 days"
+    }
+  ],
+  "links-stats-columns": [
+    {
+      "type": 0,
+      "value": "30 days · all time"
+    }
+  ],
+  "links-stats-no-clicks": [
+    {
+      "type": 0,
+      "value": "No clicks yet"
+    }
+  ],
+  "links-stats-open-page": [
+    {
+      "type": 0,
+      "value": "Open page"
+    }
+  ],
+  "links-stats-pending": [
+    {
+      "type": 1,
+      "value": "pending"
+    },
+    {
+      "type": 0,
+      "value": " waiting to confirm"
+    }
+  ],
+  "links-stats-rate-title": [
+    {
+      "type": 0,
+      "value": "Share of this month's visitors who clicked"
+    }
+  ],
+  "links-stats-subscribers-label": [
+    {
+      "type": 0,
+      "value": "Subscribers"
+    }
+  ],
+  "links-stats-subtitle": [
+    {
+      "type": 0,
+      "value": "Unique visitors per day. Your own visits while signed in aren't counted."
+    }
+  ],
+  "links-stats-title": [
+    {
+      "type": 0,
+      "value": "Links page"
+    }
+  ],
+  "links-stats-top-link": [
+    {
+      "type": 0,
+      "value": "Top: "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "links-stats-top-links": [
+    {
+      "type": 0,
+      "value": "Clicks per link"
+    }
+  ],
+  "links-stats-visitors-30d": [
+    {
+      "type": 0,
+      "value": "Visitors, 30 days"
+    }
+  ],
+  "links-stats-visitors-detail": [
+    {
+      "type": 1,
+      "value": "today"
+    },
+    {
+      "type": 0,
+      "value": " today, "
+    },
+    {
+      "type": 1,
+      "value": "week"
+    },
+    {
+      "type": 0,
+      "value": " this week"
+    }
+  ],
+  "links-stats-visitors-total": [
+    {
+      "type": 0,
+      "value": "Visitors, all time"
+    }
+  ],
+  "links-stats-visitors-total-detail": [
+    {
+      "type": 0,
+      "value": "Since tracking started"
+    }
+  ],
   "links-subscribe-button": [
     {
       "type": 0,
@@ -3035,10 +6061,16 @@
       "value": "Subscribe to weekly newsletter"
     }
   ],
-  "links-subscribe-success": [
+  "links-subscribe-check-inbox": [
     {
       "type": 0,
-      "value": "🎉 Thanks for subscribing!"
+      "value": "Almost done! Check your inbox and click the link to confirm."
+    }
+  ],
+  "links-subscribe-error": [
+    {
+      "type": 0,
+      "value": "Something went wrong. Please try again."
     }
   ],
   "load_more_button": [
@@ -3065,10 +6097,22 @@
       "value": "Manage Events"
     }
   ],
+  "nav-approve-posts-tooltip": [
+    {
+      "type": 0,
+      "value": "Approve posts"
+    }
+  ],
   "nav-bar-admin-events-text": [
     {
       "type": 0,
       "value": "Manage Events"
+    }
+  ],
+  "nav-bar-approve-posts-text": [
+    {
+      "type": 0,
+      "value": "Approve posts"
     }
   ],
   "nav-bar-cart-text": [
@@ -3093,6 +6137,12 @@
     {
       "type": 0,
       "value": "Login"
+    }
+  ],
+  "nav-bar-my-orders": [
+    {
+      "type": 0,
+      "value": "My Orders"
     }
   ],
   "nav-bar-my-profile": [
@@ -3131,12 +6181,6 @@
       "value": "Login"
     }
   ],
-  "nav-tech-stack-tooltip": [
-    {
-      "type": 0,
-      "value": "Tech Stack"
-    }
-  ],
   "nav-write-post-tooltip": [
     {
       "type": 0,
@@ -3147,6 +6191,176 @@
     {
       "type": 0,
       "value": "My Tutorial"
+    }
+  ],
+  "navbar-tutorial-awesome": [
+    {
+      "type": 0,
+      "value": "Awesome!"
+    }
+  ],
+  "navbar-tutorial-css": [
+    {
+      "type": 0,
+      "value": "CSS"
+    }
+  ],
+  "navbar-tutorial-html": [
+    {
+      "type": 0,
+      "value": "HTML"
+    }
+  ],
+  "navbar-tutorial-javascript": [
+    {
+      "type": 0,
+      "value": "JavaScript"
+    }
+  ],
+  "newsletter-back-to-links": [
+    {
+      "type": 0,
+      "value": "Back to links"
+    }
+  ],
+  "newsletter-confirm-error": [
+    {
+      "type": 0,
+      "value": "Something went wrong. Please open the link from your email again."
+    }
+  ],
+  "newsletter-confirm-invalid": [
+    {
+      "type": 0,
+      "value": "This confirmation link has expired or was replaced by a newer one. Sign up again on the links page to get a fresh link."
+    }
+  ],
+  "newsletter-confirm-title": [
+    {
+      "type": 0,
+      "value": "Confirm subscription"
+    }
+  ],
+  "newsletter-confirm-working": [
+    {
+      "type": 0,
+      "value": "Confirming your subscription…"
+    }
+  ],
+  "newsletter-confirmed-body": [
+    {
+      "type": 0,
+      "value": "Thanks for confirming. Weekly tech insights will arrive in your inbox, and every email has an unsubscribe link."
+    }
+  ],
+  "newsletter-confirmed-title": [
+    {
+      "type": 0,
+      "value": "You're subscribed!"
+    }
+  ],
+  "newsletter-unsubscribe-body": [
+    {
+      "type": 0,
+      "value": "Stop receiving the weekly tech insights newsletter?"
+    }
+  ],
+  "newsletter-unsubscribe-button": [
+    {
+      "type": 0,
+      "value": "Unsubscribe"
+    }
+  ],
+  "newsletter-unsubscribe-error": [
+    {
+      "type": 0,
+      "value": "Something went wrong. Please try again."
+    }
+  ],
+  "newsletter-unsubscribe-invalid": [
+    {
+      "type": 0,
+      "value": "This unsubscribe link isn't valid. Please use the link from your most recent email."
+    }
+  ],
+  "newsletter-unsubscribe-title": [
+    {
+      "type": 0,
+      "value": "Unsubscribe"
+    }
+  ],
+  "newsletter-unsubscribe-working": [
+    {
+      "type": 0,
+      "value": "Unsubscribing…"
+    }
+  ],
+  "newsletter-unsubscribed-body": [
+    {
+      "type": 0,
+      "value": "You won't get any more newsletter emails. You can sign up again any time on the links page."
+    }
+  ],
+  "newsletter-unsubscribed-title": [
+    {
+      "type": 0,
+      "value": "You're unsubscribed"
+    }
+  ],
+  "orders-card-label": [
+    {
+      "type": 0,
+      "value": "Order "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "orders-card-meta": [
+    {
+      "type": 0,
+      "value": "Order "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "type"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "method"
+    }
+  ],
+  "orders-discount": [
+    {
+      "type": 0,
+      "value": "Discount"
+    }
+  ],
+  "orders-discount-code": [
+    {
+      "type": 0,
+      "value": "Discount ("
+    },
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": ")"
     }
   ],
   "orders-download-left": [
@@ -3199,6 +6413,54 @@
     {
       "type": 0,
       "value": "Your downloads"
+    }
+  ],
+  "orders-empty-body": [
+    {
+      "type": 0,
+      "value": "Things you buy here will show up on this page."
+    }
+  ],
+  "orders-empty-browse": [
+    {
+      "type": 0,
+      "value": "Browse products"
+    }
+  ],
+  "orders-empty-title": [
+    {
+      "type": 0,
+      "value": "No orders yet"
+    }
+  ],
+  "orders-load-failed": [
+    {
+      "type": 0,
+      "value": "Your orders couldn't be loaded. Please refresh the page to try again."
+    }
+  ],
+  "orders-no-items": [
+    {
+      "type": 0,
+      "value": "No items were saved for this order."
+    }
+  ],
+  "orders-page-title": [
+    {
+      "type": 0,
+      "value": "My orders"
+    }
+  ],
+  "orders-refunded": [
+    {
+      "type": 0,
+      "value": "Refunded"
+    }
+  ],
+  "orders-total": [
+    {
+      "type": 0,
+      "value": "Total"
     }
   ],
   "paypal-cancelled": [
@@ -3295,12 +6557,6 @@
       "value": "Music & Podcasts"
     }
   ],
-  "post-content-auth-check-signup": [
-    {
-      "type": 0,
-      "value": "Sign up"
-    }
-  ],
   "post-feed-no-parent-function": [
     {
       "type": 0,
@@ -3319,16 +6575,22 @@
       "value": "Read more"
     }
   ],
+  "post-related-articles": [
+    {
+      "type": 0,
+      "value": "Related articles"
+    }
+  ],
   "postcontent-approve-button": [
     {
       "type": 0,
       "value": "Approve"
     }
   ],
-  "postcontent-copy-ready": [
+  "postcontent-changes-requested": [
     {
       "type": 0,
-      "value": "Copy Ready"
+      "value": "Sent back to the author"
     }
   ],
   "postcontent-draft-status": [
@@ -3337,7 +6599,7 @@
       "value": "● Draft"
     }
   ],
-  "postcontent-edit-post-aria": [
+  "postcontent-edit-post": [
     {
       "type": 0,
       "value": "Edit post"
@@ -3349,25 +6611,13 @@
       "value": "Email confirmation sent!"
     }
   ],
-  "postcontent-mark-copy-ready-aria": [
+  "postcontent-heart-signin": [
     {
       "type": 0,
-      "value": "Mark as copy ready"
-    }
-  ],
-  "postcontent-mark-web-ready-aria": [
-    {
-      "type": 0,
-      "value": "Mark as web ready"
+      "value": "Sign in to heart this post"
     }
   ],
   "postcontent-min-read": [
-    {
-      "type": 0,
-      "value": "min read"
-    }
-  ],
-  "postcontent-min-read-2": [
     {
       "type": 0,
       "value": "min read"
@@ -3379,28 +6629,34 @@
       "value": "Post approved successfully!"
     }
   ],
-  "postcontent-publish": [
-    {
-      "type": 0,
-      "value": "Publish"
-    }
-  ],
-  "postcontent-publish-post-aria": [
-    {
-      "type": 0,
-      "value": "Publish post"
-    }
-  ],
   "postcontent-published-status": [
     {
       "type": 0,
       "value": "● Published"
     }
   ],
+  "postcontent-request-changes-button": [
+    {
+      "type": 0,
+      "value": "Request changes"
+    }
+  ],
+  "postcontent-request-changes-prompt": [
+    {
+      "type": 0,
+      "value": "What should the author change?"
+    }
+  ],
   "postcontent-share-facebook": [
     {
       "type": 0,
       "value": "Share on Facebook"
+    }
+  ],
+  "postcontent-share-group": [
+    {
+      "type": 0,
+      "value": "Share this post"
     }
   ],
   "postcontent-share-label": [
@@ -3421,28 +6677,34 @@
       "value": "Share on Twitter"
     }
   ],
-  "postcontent-web-ready": [
-    {
-      "type": 0,
-      "value": "Web Ready"
-    }
-  ],
   "postcontent-words": [
     {
       "type": 0,
       "value": "words"
     }
   ],
-  "postcontent-workflow-complete": [
-    {
-      "type": 0,
-      "value": "2/4 Complete"
-    }
-  ],
   "postcontent-workflow-progress": [
     {
       "type": 0,
       "value": "Workflow Progress"
+    }
+  ],
+  "postcontent-workflow-steps": [
+    {
+      "type": 1,
+      "value": "step"
+    },
+    {
+      "type": 0,
+      "value": "/"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " Complete"
     }
   ],
   "postfeed-min-read": [
@@ -3679,6 +6941,18 @@
       "value": "Privacy & Cookie Policy"
     }
   ],
+  "privacy.article_views_body": [
+    {
+      "type": 0,
+      "value": "When you open an article, we count one view per reader per day. To tell readers apart without cookies, the server combines your IP address with a key that changes every day and stores only the resulting one-way hash. Your IP address is never stored, the hash can't be linked to you or across days, and view records are deleted after 90 days."
+    }
+  ],
+  "privacy.article_views_title": [
+    {
+      "type": 0,
+      "value": "Article View Counts"
+    }
+  ],
   "privacy.back_to_home": [
     {
       "type": 0,
@@ -3719,34 +6993,16 @@
       "value": "Create Product"
     }
   ],
-  "product-card-in-stock": [
-    {
-      "type": 0,
-      "value": "In Stock"
-    }
-  ],
   "product-card-invalid-product": [
     {
       "type": 0,
       "value": "Invalid product. Please try again."
     }
   ],
-  "product-card-no-image": [
-    {
-      "type": 0,
-      "value": "No image available"
-    }
-  ],
   "product-card-out-of-stock": [
     {
       "type": 0,
       "value": "Out of Stock"
-    }
-  ],
-  "product-card-quick-view": [
-    {
-      "type": 0,
-      "value": "Quick view"
     }
   ],
   "product-card-quick-view-label": [
@@ -4031,30 +7287,28 @@
       "value": "Out of stock"
     }
   ],
-  "productcard-error-creating-product": [
+  "products-admin-add": [
     {
       "type": 0,
-      "value": "Error creating product: "
-    },
-    {
-      "type": 1,
-      "value": "error"
+      "value": "Add a product"
     }
   ],
-  "productcard-error-uploading-image": [
+  "products-admin-back": [
     {
       "type": 0,
-      "value": "Error uploading image: "
-    },
-    {
-      "type": 1,
-      "value": "error"
+      "value": "Admin"
     }
   ],
-  "productcard-product-created": [
+  "products-admin-cancel": [
     {
       "type": 0,
-      "value": "Product Created!!"
+      "value": "Cancel"
+    }
+  ],
+  "products-admin-description": [
+    {
+      "type": 0,
+      "value": "Description"
     }
   ],
   "products-admin-digital-current": [
@@ -4138,7 +7392,7 @@
   "products-admin-digital-toggle": [
     {
       "type": 0,
-      "value": "Sell as a download (no stock, no delivery, quantity 1)"
+      "value": "Sell as a download (no delivery, one per order; In stock is the number of copies left)"
     }
   ],
   "products-admin-digital-too-big": [
@@ -4165,6 +7419,413 @@
     {
       "type": 0,
       "value": "Uploading…"
+    }
+  ],
+  "products-admin-discard": [
+    {
+      "type": 0,
+      "value": "Your changes to "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " aren't saved. Close the form anyway?"
+    }
+  ],
+  "products-admin-edit": [
+    {
+      "type": 0,
+      "value": "Edit"
+    }
+  ],
+  "products-admin-edit-for": [
+    {
+      "type": 0,
+      "value": "Edit "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "products-admin-err-count-format": [
+    {
+      "type": 0,
+      "value": "Use a whole number, 0 or more."
+    }
+  ],
+  "products-admin-err-count-high": [
+    {
+      "type": 0,
+      "value": "At most "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "products-admin-err-name-long": [
+    {
+      "type": 0,
+      "value": "At most "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": " characters."
+    }
+  ],
+  "products-admin-err-price-format": [
+    {
+      "type": 0,
+      "value": "Use a number like 19 or 19.90."
+    }
+  ],
+  "products-admin-err-price-high": [
+    {
+      "type": 0,
+      "value": "At most "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "products-admin-err-price-low": [
+    {
+      "type": 0,
+      "value": "The price must be more than 0."
+    }
+  ],
+  "products-admin-err-required": [
+    {
+      "type": 0,
+      "value": "Required."
+    }
+  ],
+  "products-admin-filter": [
+    {
+      "type": 0,
+      "value": "Show"
+    }
+  ],
+  "products-admin-filter-all": [
+    {
+      "type": 0,
+      "value": "All"
+    }
+  ],
+  "products-admin-filter-low": [
+    {
+      "type": 0,
+      "value": "Low on stock"
+    }
+  ],
+  "products-admin-gone": [
+    {
+      "type": 0,
+      "value": "This product no longer exists."
+    }
+  ],
+  "products-admin-in-stock": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " in stock"
+    }
+  ],
+  "products-admin-load-failed": [
+    {
+      "type": 0,
+      "value": "Products couldn't be loaded ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": "). If this is the first time, the products migration may not have been run yet."
+    }
+  ],
+  "products-admin-loading": [
+    {
+      "type": 0,
+      "value": "Loading products…"
+    }
+  ],
+  "products-admin-low": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " left"
+    }
+  ],
+  "products-admin-low-stock": [
+    {
+      "type": 0,
+      "value": "Email me when stock drops to"
+    }
+  ],
+  "products-admin-low-stock-hint": [
+    {
+      "type": 0,
+      "value": "Or lower, after a sale. 0 means only when it sells out."
+    }
+  ],
+  "products-admin-name": [
+    {
+      "type": 0,
+      "value": "Name"
+    }
+  ],
+  "products-admin-none": [
+    {
+      "type": 0,
+      "value": "No products match."
+    }
+  ],
+  "products-admin-none-low": [
+    {
+      "type": 0,
+      "value": "Nothing is low on stock."
+    }
+  ],
+  "products-admin-not-admin": [
+    {
+      "type": 0,
+      "value": "Only admins can manage products."
+    }
+  ],
+  "products-admin-price": [
+    {
+      "type": 0,
+      "value": "Price (€)"
+    }
+  ],
+  "products-admin-retry": [
+    {
+      "type": 0,
+      "value": "Try again"
+    }
+  ],
+  "products-admin-save": [
+    {
+      "type": 0,
+      "value": "Save"
+    }
+  ],
+  "products-admin-save-failed": [
+    {
+      "type": 0,
+      "value": "Saving failed ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": "). Please try again."
+    }
+  ],
+  "products-admin-saved": [
+    {
+      "type": 0,
+      "value": "Saved "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "products-admin-saving": [
+    {
+      "type": 0,
+      "value": "Saving…"
+    }
+  ],
+  "products-admin-search": [
+    {
+      "type": 0,
+      "value": "Search products"
+    }
+  ],
+  "products-admin-shown": [
+    {
+      "offset": 0,
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "No matches"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " shown"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " shown"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    }
+  ],
+  "products-admin-sold-out": [
+    {
+      "type": 0,
+      "value": "Sold out"
+    }
+  ],
+  "products-admin-stock": [
+    {
+      "type": 0,
+      "value": "In stock"
+    }
+  ],
+  "products-admin-stock-below-zero": [
+    {
+      "type": 0,
+      "value": "Some sold while you were editing, so stock would go below 0. Stock is now "
+    },
+    {
+      "type": 1,
+      "value": "stock"
+    },
+    {
+      "type": 0,
+      "value": ". Check the number and save again."
+    }
+  ],
+  "products-admin-stock-less": [
+    {
+      "type": 0,
+      "value": "Remove one from stock"
+    }
+  ],
+  "products-admin-stock-more": [
+    {
+      "type": 0,
+      "value": "Add one to stock"
+    }
+  ],
+  "products-admin-subtitle": [
+    {
+      "type": 0,
+      "value": "Prices and stock for the shop. Stock goes down with each sale."
+    }
+  ],
+  "products-admin-summary": [
+    {
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " product"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " products"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "offset": 0,
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "none low on stock"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " low on stock"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "low"
+    }
+  ],
+  "products-admin-title": [
+    {
+      "type": 0,
+      "value": "Products"
     }
   ],
   "products-category-label": [
@@ -4419,6 +8080,64 @@
       "value": "Skill successfully created"
     }
   ],
+  "promo-applied": [
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " applied: you save "
+    },
+    {
+      "type": 1,
+      "value": "amount"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "promo-apply": [
+    {
+      "type": 0,
+      "value": "Apply"
+    }
+  ],
+  "promo-applying": [
+    {
+      "type": 0,
+      "value": "Checking…"
+    }
+  ],
+  "promo-failed": [
+    {
+      "type": 0,
+      "value": "The promo code couldn't be checked. Please try again."
+    }
+  ],
+  "promo-label": [
+    {
+      "type": 0,
+      "value": "Promo code"
+    }
+  ],
+  "promo-remove": [
+    {
+      "type": 0,
+      "value": "Remove promo code "
+    },
+    {
+      "type": 1,
+      "value": "code"
+    }
+  ],
+  "promo-too-many": [
+    {
+      "type": 0,
+      "value": "Too many tries. Please wait a minute and try again."
+    }
+  ],
   "quantity-decrease": [
     {
       "type": 0,
@@ -4429,12 +8148,6 @@
     {
       "type": 0,
       "value": "Increase quantity"
-    }
-  ],
-  "rsvp-admin-details": [
-    {
-      "type": 0,
-      "value": "Admin details only"
     }
   ],
   "rsvp-adults": [
@@ -4467,12 +8180,6 @@
       "value": "Attending"
     }
   ],
-  "rsvp-attending-details": [
-    {
-      "type": 0,
-      "value": "Attending Details"
-    }
-  ],
   "rsvp-child": [
     {
       "type": 0,
@@ -4503,12 +8210,6 @@
       "value": "Detailed Responses"
     }
   ],
-  "rsvp-dietary": [
-    {
-      "type": 0,
-      "value": "Dietary restrictions:"
-    }
-  ],
   "rsvp-fetch-error": [
     {
       "type": 0,
@@ -4521,18 +8222,6 @@
       "value": "Guest names:"
     }
   ],
-  "rsvp-little-ones": [
-    {
-      "type": 0,
-      "value": "Little ones:"
-    }
-  ],
-  "rsvp-no-one-not-attending": [
-    {
-      "type": 0,
-      "value": "Everyone is attending!"
-    }
-  ],
   "rsvp-no-responses": [
     {
       "type": 0,
@@ -4540,12 +8229,6 @@
     }
   ],
   "rsvp-not-attending": [
-    {
-      "type": 0,
-      "value": "Not Attending"
-    }
-  ],
-  "rsvp-not-attending-details": [
     {
       "type": 0,
       "value": "Not Attending"
@@ -4579,22 +8262,10 @@
       "value": "RSVP Summary"
     }
   ],
-  "rsvp-toddlers-babies": [
-    {
-      "type": 0,
-      "value": "Toddlers & Babies"
-    }
-  ],
   "rsvp-total-guests": [
     {
       "type": 0,
       "value": "Total Guests"
-    }
-  ],
-  "rsvp-with": [
-    {
-      "type": 0,
-      "value": "With:"
     }
   ],
   "rsvpform-contact-optional": [
@@ -4793,256 +8464,300 @@
       "value": "Swapnil Srivastava"
     }
   ],
-  "technology-bounty-board-subtitle": [
+  "tag-chip-post-count": [
     {
-      "type": 0,
-      "value": "Most wanted technologies"
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " article"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " articles"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
     }
   ],
-  "technology-bounty-description": [
+  "tag-filter-clear": [
     {
       "type": 0,
-      "value": "High-value target. Essential for core system operations. Handle with care."
+      "value": "Clear filters"
     }
   ],
-  "technology-cancel-button": [
+  "tag-filter-heading": [
     {
       "type": 0,
-      "value": "Cancel"
+      "value": "Topics"
     }
   ],
-  "technology-clear-button": [
+  "tag-filter-label": [
     {
       "type": 0,
-      "value": "Clear"
+      "value": "Filter articles by topic"
     }
   ],
-  "technology-create-button": [
+  "tag-filter-match-all-hint": [
     {
       "type": 0,
-      "value": "Create"
+      "value": "Showing articles tagged with all selected topics"
     }
   ],
-  "technology-create-error": [
+  "tag-filter-result-count": [
     {
-      "type": 0,
-      "value": "Matrix connection failed"
+      "offset": 0,
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "No articles match these topics"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Showing "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " article"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Showing "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " articles"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
     }
   ],
-  "technology-create-error-cyber": [
+  "tag-input-added": [
     {
       "type": 0,
-      "value": "Grid connection unstable"
+      "value": "Added "
+    },
+    {
+      "type": 1,
+      "value": "names"
     }
   ],
-  "technology-create-success": [
+  "tag-input-error-no-letters": [
     {
       "type": 0,
-      "value": "Technology uploaded to the matrix!"
+      "value": "Use at least one letter or number in each tag."
     }
   ],
-  "technology-create-success-cyber": [
+  "tag-input-error-too-long": [
     {
       "type": 0,
-      "value": "Technology integrated into the grid!"
+      "value": "Tags can be at most "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": " characters. Shorten it and press Enter."
     }
   ],
-  "technology-cyber-creator-subtitle": [
+  "tag-input-error-too-many": [
     {
       "type": 0,
-      "value": "Fabricate new tech entities"
+      "value": "Only "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": " tags fit. Remove one to add another."
     }
   ],
-  "technology-cyber-hero-subtitle": [
+  "tag-input-full": [
     {
       "type": 0,
-      "value": "High Tech, Low Life"
+      "value": "A post can have up to "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": " tags. Remove one to add another."
     }
   ],
-  "technology-data-stream-subtitle": [
+  "tag-input-hint": [
     {
       "type": 0,
-      "value": "Live feed of available technologies"
+      "value": "Press Enter or type a comma to add a tag (up to "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "). Tags go live when your post is approved."
     }
   ],
-  "technology-dimensional-display": [
+  "tag-input-label": [
     {
       "type": 0,
-      "value": "Technology Constellation"
+      "value": "Tags"
     }
   ],
-  "technology-dimensional-subtitle": [
+  "tag-input-placeholder": [
     {
       "type": 0,
-      "value": "Navigate through the quantum field of innovation"
+      "value": "e.g. Java, Frontend…"
     }
   ],
-  "technology-fabricate-button": [
+  "tag-input-remove": [
     {
       "type": 0,
-      "value": "Fabricate"
+      "value": "Remove tag "
+    },
+    {
+      "type": 1,
+      "value": "name"
     }
   ],
-  "technology-hero-subtitle": [
+  "tag-input-removed": [
     {
       "type": 0,
-      "value": "Explore the cutting-edge technologies that power innovation and creativity in modern development"
+      "value": "Removed "
+    },
+    {
+      "type": 1,
+      "value": "name"
     }
   ],
-  "technology-hero-title": [
+  "tag-list-label": [
     {
       "type": 0,
-      "value": "Tech Arsenal"
+      "value": "Topics"
     }
   ],
-  "technology-leading-tech-created": [
+  "tag-page-combine": [
     {
       "type": 0,
-      "value": "Leading Tech Stack created"
+      "value": "Combine with other topics"
     }
   ],
-  "technology-leading-tech-subtitle": [
+  "tag-page-count": [
     {
-      "type": 0,
-      "value": "The pioneering technologies that define the future of development"
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " article"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " articles"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
     }
   ],
-  "technology-leading-tech-title": [
+  "tag-page-description": [
     {
       "type": 0,
-      "value": "Leading Technologies"
+      "value": "Articles about "
+    },
+    {
+      "type": 1,
+      "value": "tag"
+    },
+    {
+      "type": 0,
+      "value": " on Swapnil's Odyssey."
     }
   ],
-  "technology-multiverse-description": [
+  "tag-page-see-all": [
     {
       "type": 0,
-      "value": "Navigate through infinite dimensions where technology transcends reality. Experience the convergence of AI, quantum computing, and digital consciousness."
+      "value": "See all "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " articles"
     }
   ],
-  "technology-multiverse-subtitle": [
+  "tag-page-title": [
+    {
+      "type": 1,
+      "value": "tag"
+    },
     {
       "type": 0,
-      "value": "Digital Multiverse Explorer"
+      "value": " articles"
     }
   ],
-  "technology-multiverse-title": [
+  "theme-picker-label": [
     {
       "type": 0,
-      "value": "TECH∞"
-    }
-  ],
-  "technology-page-description-cyber": [
-    {
-      "type": 0,
-      "value": "Explore the high-tech, low-life world of modern technology"
-    }
-  ],
-  "technology-page-description-new": [
-    {
-      "type": 0,
-      "value": "Journey through infinite dimensions of technological innovation"
-    }
-  ],
-  "technology-page-title-cyber": [
-    {
-      "type": 0,
-      "value": "Tech Grid 2077"
-    }
-  ],
-  "technology-page-title-new": [
-    {
-      "type": 0,
-      "value": "TECH∞ - Digital Multiverse Explorer"
-    }
-  ],
-  "technology-quantum-chamber-subtitle": [
-    {
-      "type": 0,
-      "value": "Elite-tier technologies transcending dimensional boundaries"
-    }
-  ],
-  "technology-quantum-chamber-title": [
-    {
-      "type": 0,
-      "value": "⚡ QUANTUM CORE"
-    }
-  ],
-  "technology-quantum-creator-subtitle": [
-    {
-      "type": 0,
-      "value": "Manifest new technologies into the digital multiverse"
-    }
-  ],
-  "technology-quantum-creator-title": [
-    {
-      "type": 0,
-      "value": "Quantum Tech Synthesizer"
-    }
-  ],
-  "technology-quantum-elite-badge": [
-    {
-      "type": 0,
-      "value": "⚡ QUANTUM CORE"
-    }
-  ],
-  "technology-realm-navigation": [
-    {
-      "type": 0,
-      "value": "Reality Realms"
-    }
-  ],
-  "technology-reset-button": [
-    {
-      "type": 0,
-      "value": "Reset Matrix"
-    }
-  ],
-  "technology-stats-innovation": [
-    {
-      "type": 0,
-      "value": "100%"
-    }
-  ],
-  "technology-stats-innovation-label": [
-    {
-      "type": 0,
-      "value": "Innovation Level"
-    }
-  ],
-  "technology-stats-leading": [
-    {
-      "type": 0,
-      "value": "Leading Technologies"
-    }
-  ],
-  "technology-stats-total": [
-    {
-      "type": 0,
-      "value": "Total Technologies"
-    }
-  ],
-  "technology-synthesize-button": [
-    {
-      "type": 0,
-      "value": "Synthesize"
-    }
-  ],
-  "technology-tech-stack-created": [
-    {
-      "type": 0,
-      "value": "Tech Stack created!"
-    }
-  ],
-  "technology-tech-stack-subtitle": [
-    {
-      "type": 0,
-      "value": "The comprehensive toolkit for building exceptional digital experiences"
-    }
-  ],
-  "technology-tech-stack-title": [
-    {
-      "type": 0,
-      "value": "Technology Stack"
+      "value": "Change theme color"
     }
   ],
   "user-profile-about-title": [
@@ -5069,6 +8784,12 @@
       "value": "Email"
     }
   ],
+  "user-profile-my-orders": [
+    {
+      "type": 0,
+      "value": "My orders"
+    }
+  ],
   "user-profile-no-bio": [
     {
       "type": 0,
@@ -5081,10 +8802,22 @@
       "value": "This user hasn't published any posts yet"
     }
   ],
+  "user-profile-no-posts-for-tags": [
+    {
+      "type": 0,
+      "value": "No articles by this author cover all of these topics. Remove a topic or show all articles."
+    }
+  ],
   "user-profile-no-posts-title": [
     {
       "type": 0,
       "value": "No posts yet"
+    }
+  ],
+  "user-profile-show-all-posts": [
+    {
+      "type": 0,
+      "value": "Show all articles"
     }
   ],
   "user-profile-stats-active": [
@@ -5133,6 +8866,206 @@
     {
       "type": 0,
       "value": "Anonymous User"
+    }
+  ],
+  "video-embed-cancel": [
+    {
+      "type": 0,
+      "value": "Cancel"
+    }
+  ],
+  "video-embed-heading": [
+    {
+      "type": 0,
+      "value": "Add a Video"
+    }
+  ],
+  "video-embed-hint": [
+    {
+      "type": 0,
+      "value": "Paste a link from YouTube, Vimeo, Loom or Dailymotion. Tip: pasting a link on its own line in the post works too."
+    }
+  ],
+  "video-embed-insert": [
+    {
+      "type": 0,
+      "value": "Insert Video"
+    }
+  ],
+  "video-embed-invalid": [
+    {
+      "type": 0,
+      "value": "This link isn't from YouTube, Vimeo, Loom or Dailymotion. Paste the link to the video's page."
+    }
+  ],
+  "video-embed-label": [
+    {
+      "type": 0,
+      "value": "Video link"
+    }
+  ],
+  "video-embed-loading": [
+    {
+      "type": 0,
+      "value": "Looking up the video…"
+    }
+  ],
+  "video-embed-untitled": [
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " video"
+    }
+  ],
+  "video-facade-play": [
+    {
+      "type": 0,
+      "value": "Play video: "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "video-facade-untitled": [
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " video"
+    }
+  ],
+  "view-count": [
+    {
+      "type": 1,
+      "value": "views"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "view"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "views"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    }
+  ],
+  "workflow-awaiting": [
+    {
+      "type": 0,
+      "value": "Waiting for Swapnil's approval. Editing and saving will withdraw it."
+    }
+  ],
+  "workflow-back-to-draft": [
+    {
+      "type": 0,
+      "value": "Back to Draft"
+    }
+  ],
+  "workflow-copy-ready-success": [
+    {
+      "type": 0,
+      "value": "Marked as Copy Ready"
+    }
+  ],
+  "workflow-live-since": [
+    {
+      "type": 0,
+      "value": "Live version approved "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "workflow-mark-copy-ready": [
+    {
+      "type": 0,
+      "value": "Mark Copy Ready"
+    }
+  ],
+  "workflow-mark-web-ready": [
+    {
+      "type": 0,
+      "value": "Mark Web Ready & submit for approval"
+    }
+  ],
+  "workflow-not-live": [
+    {
+      "type": 0,
+      "value": "Not on the website yet"
+    }
+  ],
+  "workflow-review-note": [
+    {
+      "type": 0,
+      "value": "Changes requested:"
+    }
+  ],
+  "workflow-save-first": [
+    {
+      "type": 0,
+      "value": "Save your changes before moving to the next stage. Saving puts the post back to Draft."
+    }
+  ],
+  "workflow-submitted-no-email": [
+    {
+      "type": 0,
+      "value": "Submitted for approval, but the notification email could not be sent."
+    }
+  ],
+  "workflow-submitted-success": [
+    {
+      "type": 0,
+      "value": "Submitted! Swapnil has been emailed to approve it."
+    }
+  ],
+  "workflow-unpublish": [
+    {
+      "type": 0,
+      "value": "Unpublish"
+    }
+  ],
+  "workflow-unpublish-confirm": [
+    {
+      "type": 0,
+      "value": "Take this post off the website? It will need a new approval to go live again."
     }
   ]
 }

@@ -243,6 +243,7 @@ async function loadDigitalProducts(): Promise<DigitalProduct[]> {
       .from('products')
       .select('id, name, price, file_format, file_size_bytes')
       .eq('kind', 'digital')
+      .gt('stock', 0)
       .order('created_at', { ascending: false })
       .limit(3);
     if (error) throw error;

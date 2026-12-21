@@ -28,7 +28,7 @@ const ProductCardWithFavorites = ({ product, onQuickView, onRemoveFavorite }: Pr
   if (!product) return null;
 
   const digital = product.kind === "digital";
-  const outOfStock = !digital && (!product.stock || product.stock <= 0);
+  const outOfStock = !product.stock || product.stock <= 0;
 
   const addToCart = () => {
     if (outOfStock || added) return;

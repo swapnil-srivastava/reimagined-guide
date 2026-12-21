@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { FormattedMessage, useIntl } from "react-intl";
@@ -14,244 +14,21 @@ import toast from "react-hot-toast";
 // Supabase
 import { supaClient } from "../supa-client";
 
-// CSS
-import styles from "../styles/Admin.module.css";
-
 // Components
 import CurrencyPriceComponent from "./CurrencyPriceComponent";
 import ProductQuickView from "./ProductQuickView";
-
-// Product Schema
-import schema from "../lib/product/productSchema.json";
-import uischema from "../lib/product/uiProductSchema.json";
+import CreateProductForm from "./admin/CreateProductForm";
 
 // Local Interface
 import { PRODUCT } from "../database.types";
-import { RootState } from "../lib/interfaces/interface";
 
 // Define ProductWithQuantity interface for cart items
 interface ProductWithQuantity extends PRODUCT {
   quantity: number;
 }
 
-// JSON Forms
-import { JsonForms } from "@jsonforms/react";
-
-// importing material for JSON Forms
-import {
-    materialCells,
-    materialRenderers,
-  } from "@jsonforms/material-renderers";
-
 // Redux 
 import { addToCartDelete, addToCartInsert } from '../redux/actions/actions';
-
-interface producJSON {
-    product_name: string;
-    product_decription: string;
-    product_price: number;
-    product_stock: number;
-}
-  
-function CreateProduct() {
-    const intl = useIntl();
-
-    type PRODUCT_OBJ = Pick<PRODUCT, "name" | "price" | "description" | "stock">;
-    type PRODUCTNAME = PRODUCT_OBJ["name"];
-    type PRODUCTDESCRIPTION = PRODUCT_OBJ["description"];
-    type PRODUCTPRICE = PRODUCT_OBJ["price"];
-    type PRODUCTSTOCK = PRODUCT_OBJ["stock"];
-
-    const selectUser = (state: RootState) => state.users;
-    const { userInfo } = useSelector(selectUser);
-    const { profile, session } = userInfo;
-
-    const [data, setData] = useState<producJSON>();
-    const [imageFile, setImageFile] = useState<File | null>(null);
-
-    const clearData = () => {
-        setData({
-            product_name: "",
-            product_decription: "",
-            product_price: undefined,
-            product_stock: undefined,
-        });
-    };
-
-    // Validate length
-    const isValidProductName =
-        data?.product_name?.length > 2 && data?.product_name?.length < 30;
-
-    // Validate length
-    const isValidProductDescription =
-        data?.product_decription?.length > 2 && data?.product_decription?.length < 200;
-
-    // Validate Number
-    const isValidProductPrice = (price: string): boolean => {
-        // Check if price is numeric
-        if (!/^\d+(\.\d{1,2})?$/.test(price)) {
-          return false;
-        }
-      
-        // Convert price to a number
-        const priceValue = parseFloat(price);
-      
-        // Validate if price is greater than 0 and has valid length
-        return priceValue > 0 && price.length >= 3 && price.length <= 10;
-    }
-      
-
-    // Validate Number
-    const isValidProductStock = (stock: string): boolean => {
-        // Check if stock is numeric
-        if (!/^\d+$/.test(stock)) {
-          return false;
-        }
-      
-        // Convert stock to a number
-        const stockValue = parseInt(stock, 10);
-      
-        // Validate if stock is a positive integer
-        return stockValue > 0 && stock.length <= 10;
-      }
-
-      const uploadImage = async (): Promise<string | null> => {
-        if (!imageFile || !profile?.id) return null;
-    
-        const fileName = `${profile.id}/${imageFile.name}`;
-
-        const { data, error } = await supaClient.storage
-          .from("product-images")
-          .upload(fileName, imageFile, {
-            cacheControl: "3600",
-            upsert: false,
-          });
-        
-        if (error) {
-          console.error("Image upload error:", error.message);
-          toast.error(intl.formatMessage({
-            id: "productcard-error-uploading-image",
-            description: "Error uploading image",
-            defaultMessage: "Error uploading image: {error}"
-          }, { error: error.message }));
-          return null;
-        }
-    
-        // Get the public URL for the uploaded image
-        const { data: publicUrlData } = supaClient.storage
-            .from("product-images")
-            .getPublicUrl(fileName);
-    
-        return publicUrlData.publicUrl;
-      };
-
-    // Create a new product in supabase postgres
-    const createProduct = async () => {
-        try {
-            if (!data?.product_decription && !data?.product_name && !data?.product_price && !data.product_stock) return;
-
-            const imageUrl = await uploadImage();
-            
-            const { data: supaData, error } = await supaClient
-            .from("products")
-            .insert([
-                {
-                    name: data?.product_name,
-                    description: data?.product_decription,
-                    price: data?.product_price,
-                    stock: data?.product_stock,
-                    user_id: profile?.id,  
-                    image_url: imageUrl,
-                },
-            ]);
-    
-            if (error) {
-              throw error;
-            }
-    
-            toast.success(intl.formatMessage({
-                id: "productcard-product-created",
-                description: "Product Created!!",
-                defaultMessage: "Product Created!!"
-            }));
-          } catch (error) {
-            toast.error(intl.formatMessage({
-              id: "productcard-error-creating-product",
-              description: "Error creating product",
-              defaultMessage: "Error creating product: {error}"
-            }, { error: error.message }));
-          } finally {
-
-          }
-    };
-
-    const clearProduct = async (e : React.MouseEvent<HTMLButtonElement>) => {
-        e.preventDefault();
-        clearData();
-    };
-
-    return (
-        <>
-            <div className="flex flex-col gap-2 my-2 px-4 py-2 text-blog-black bg-blog-white dark:bg-blog-white dark:text-blog-black rounded-lg">
-                <div className="[&_.MuiFormControl-root]:!text-blog-black [&_.MuiInputLabel-root]:!text-blog-black [&_.MuiOutlinedInput-root]:!text-blog-black [&_.MuiOutlinedInput-input]:!text-blog-black [&_.MuiFormHelperText-root]:!text-blog-black [&_.MuiInputLabel-asterisk]:!text-red-500 [&_.MuiTypography-root]:!text-blog-black [&_.MuiTypography-h4]:!text-blog-black [&_.MuiTypography-h5]:!text-blog-black [&_.MuiTypography-h6]:!text-blog-black [&_h1]:!text-blog-black [&_h2]:!text-blog-black [&_h3]:!text-blog-black [&_h4]:!text-blog-black [&_h5]:!text-blog-black [&_h6]:!text-blog-black">
-                    <JsonForms
-                        schema={schema}
-                        uischema={uischema}
-                        data={data}
-                        renderers={materialRenderers}
-                        cells={materialCells}
-                        onChange={({ errors, data }) => setData(data)}
-                    />
-                </div>
-
-                {/* Upload the image */}
-                <div className="flex flex-col gap-2">
-                    <label htmlFor="image-upload" className="text-sm font-medium text-black dark:text-black">
-                        Upload Product Image
-                    </label>
-                    <input
-                        type="file"
-                        id="image-upload"
-                        accept="image/*"
-                        onChange={(e) => setImageFile(e.target.files ? e.target.files[0] : null)}
-                        className="mt-1 block w-full text-sm text-black dark:text-black
-                            file:mr-4 file:py-2 file:px-4
-                            file:rounded-full file:border-0
-                            file:text-sm file:font-semibold
-                            file:bg-blue-50 file:text-blue-700
-                            hover:file:bg-blue-100
-                            bg-white border border-gray-300 rounded-md px-3 py-2
-                            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                        />
-                </div>
-
-                {/* Button Section */}
-                <div className="flex self-center gap-4 mt-4">
-                    <button type="submit"
-                        disabled={!isValidProductName && !isValidProductDescription}
-                        className="bg-hit-pink-500 text-blog-black rounded-lg px-4 py-2 transition-filter duration-500 hover:filter hover:brightness-125 focus:outline-none focus:ring-2 focus:ring-fun-blue-400 focus:ring-offset-2 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
-                        onClick={() => createProduct()}>
-                        <FormattedMessage
-                            id="create-product-create-btn"
-                            description="Create" // Description should be a string literal
-                            defaultMessage="Create" // Message should be a string literal
-                        />
-                    </button>
-                    <button 
-                        className="bg-fun-blue-500 text-blog-white dark:bg-fun-blue-700 dark:text-blog-white rounded-lg px-4 py-2 transition-filter duration-500 hover:filter hover:brightness-125 focus:outline-none focus:ring-2 focus:ring-fun-blue-400 focus:ring-offset-2 text-sm font-semibold" 
-                        type="button" 
-                        onClick={clearProduct}>
-                        <FormattedMessage
-                            id="create-product-cancel-btn"
-                            description="Cancel" // Description should be a string literal
-                            defaultMessage="Cancel" // Message should be a string literal
-                        />
-                    </button>
-                </div>
-            </div>
-        </>
-    );
-}
 
 // Product list to be used only with products page
 const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoadMore = false }) => {
@@ -259,6 +36,16 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
     const dispatch = useDispatch();
 
     const [ createProduct, setCreateProduct] = useState<boolean>(false);
+    // Only admins can add products (RLS checks is_admin() too), so only they see the card
+    const [isAdmin, setIsAdmin] = useState<boolean>(false);
+    useEffect(() => {
+        let active = true;
+        const check = () =>
+            supaClient.rpc("is_admin").then(({ data }) => { if (active) setIsAdmin(data === true); });
+        check();
+        const { data: { subscription } } = supaClient.auth.onAuthStateChange(() => { check(); });
+        return () => { active = false; subscription.unsubscribe(); };
+    }, []);
     const [quickViewProduct, setQuickViewProduct] = useState<any>(null);
     const [quickViewOpen, setQuickViewOpen] = useState<boolean>(false);
     const [addingToCart, setAddingToCart] = useState<{[key: string]: boolean}>({});
@@ -278,7 +65,7 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
         }
 
         // Check stock availability - let's be more lenient for testing
-        if (product.kind !== 'digital' && product.stock !== undefined && product.stock !== null && product.stock <= 0) {
+        if (product.stock !== undefined && product.stock !== null && product.stock <= 0) {
             toast.error(
                 intl.formatMessage({
                     id: "product-card-out-of-stock",
@@ -393,7 +180,7 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
                                     className="object-cover w-full h-48"
                                 />
                                 {/* Badge */}
-                                {product?.kind !== 'digital' && (product?.stock === 0 || product?.stock === null) ? (
+                                {(product?.stock === 0 || product?.stock === null) ? (
                                     <span className="absolute left-3 top-3 bg-red-500 text-white text-xs font-medium px-2 py-1 rounded-md shadow-lg z-20">Out of stock</span>
                                 ) : (product as any)?.isNew || new Date(product?.created_at).getTime() > Date.now() - (7 * 24 * 60 * 60 * 1000) ? (
                                     <span className="absolute left-3 top-3 bg-green-500 text-white text-xs font-medium px-2 py-1 rounded-md shadow-lg z-20">New</span>
@@ -454,15 +241,15 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
                                             active:scale-95
                                             ${addingToCart[product.id] 
                                                 ? 'bg-green-600 border-green-600 focus:ring-green-400' 
-                                                : (product.kind !== 'digital' && (!product.stock || product.stock <= 0)) 
+                                                : (!product.stock || product.stock <= 0) 
                                                     ? 'bg-gray-400 border-gray-400 focus:ring-gray-400' 
                                                     : 'bg-hit-pink-500 border-hit-pink-500 focus:ring-hit-pink-400 md:hover:bg-hit-pink-600'
                                             }
                                         `}
-                                        disabled={addingToCart[product.id] || (product.kind !== 'digital' && (!product.stock || product.stock <= 0))}
+                                        disabled={addingToCart[product.id] || (!product.stock || product.stock <= 0)}
                                         onClick={(e) => {
                                             e.stopPropagation();
-                                            if (!addingToCart[product.id] && (product.kind === 'digital' || (product.stock && product.stock > 0))) {
+                                            if (!addingToCart[product.id] && (product.stock && product.stock > 0)) {
                                                 handleAddProduct(product);
                                             }
                                         }}
@@ -476,7 +263,7 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
                                                 <FontAwesomeIcon icon={faCheck} className="text-sm" />
                                                 <FormattedMessage id="product-card-added" description="Added!" defaultMessage="Added!" />
                                             </>
-                                        ) : (product.kind !== 'digital' && (!product.stock || product.stock <= 0)) ? (
+                                        ) : (!product.stock || product.stock <= 0) ? (
                                             <>
                                                 <FontAwesomeIcon icon={faCircleXmark} className="text-sm" />
                                                 <FormattedMessage id="product-card-out-of-stock" description="Out of Stock" defaultMessage="Out of Stock" />
@@ -496,7 +283,7 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
                 })}
 
                 {/* Create Product Card as one grid item */}
-                {!createProduct && (
+                {isAdmin && !createProduct && (
                     <div 
                         key="create-card" 
                         className="w-full pb-5 cursor-pointer group"
@@ -524,16 +311,16 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
                 )}
 
                 {/* Create Product Form (expanded) */}
-                {createProduct && (
+                {isAdmin && createProduct && (
                     <div key="create-form" className="col-span-1 sm:col-span-2 md:col-span-2 lg:col-span-2 w-full pb-5 rounded-3xl shadow-lg overflow-visible">
-                        <div className="w-full p-4 bg-white dark:text-black rounded-3xl">
+                        <div className="font-poppins w-full p-4 sm:p-6 bg-[var(--surface-raised)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-3xl">
                             <div className="flex justify-end">
                                 {/* A real button: an onTouchEnd preventDefault on the icon
                                     stopped the tap from ever becoming a click on iPhone */}
                                 <button
                                     type="button"
                                     aria-label="Close"
-                                    className="p-1 touch-manipulation text-fun-blue-500 hover:scale-110 transition-transform duration-200"
+                                    className="p-1 min-h-[44px] min-w-[44px] touch-manipulation text-[var(--text-primary)] hover:scale-110 transition-transform duration-200"
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         setCreateProduct(false);
@@ -542,7 +329,7 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
                                     <FontAwesomeIcon icon={faCircleXmark} size="2x" className="pointer-events-none" />
                                 </button>
                             </div>
-                            <CreateProduct />
+                            <CreateProductForm />
                         </div>
                     </div>
                 )}

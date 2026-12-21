@@ -213,11 +213,11 @@ export default function ProductDetail() {
   const lowStockThreshold = (product as PRODUCT & { low_stock_threshold?: number | null }).low_stock_threshold;
   const stock = productStock(product.stock, lowStockThreshold ?? undefined);
   const digital = isDigital(product);
-  // A file never runs out
-  const soldOut = !digital && stock.status === 'out';
+  // Downloads have limited copies too, so stock counts for both
+  const soldOut = stock.status === 'out';
   const fileFacts = [product.file_format, formatFileSize(product.file_size_bytes)].filter(Boolean).join(' · ');
 
-  const stockText = digital ? (
+  const stockText = digital && !soldOut ? (
       <FormattedMessage
         id="product-detail-digital-badge"
         description="Badge on a downloadable product, with its file type and size when known"
@@ -236,7 +236,7 @@ export default function ProductDetail() {
     ) : (
       <FormattedMessage id="product-detail-in-stock" description="In stock badge" defaultMessage="In Stock" />
     );
-  const stockTone = digital
+  const stockTone = digital && !soldOut
     ? 'var(--accent-ink)'
     : stock.status === 'out' ? 'var(--status-danger)' : stock.status === 'low' ? 'var(--status-warning)' : 'var(--status-success)';
 
