@@ -59,7 +59,12 @@ interface LinksPageProps {
 const PROFILE_IMAGE_URL =
   'https://dbydvpdhbaqudqqjteoq.supabase.co/storage/v1/object/sign/avatars/profile.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJhdmF0YXJzL3Byb2ZpbGUucG5nIiwiaWF0IjoxNzIyMDMzMzMwLCJleHAiOjIwMzczOTMzMzB9.2fCp8-hDw_e05QacUp-MRSDYVp08Z-4TJzJ8RJqmyKo';
 
-const LINKS: LinkItem[] = [
+// "My Tech Gear" shows only when NEXT_PUBLIC_TECH_GEAR_URL is set in Vercel
+// (e.g. your Amazon storefront link). Empty or unset hides the row. The
+// value is read at build time, so redeploy after changing it.
+const TECH_GEAR_URL = (process.env.NEXT_PUBLIC_TECH_GEAR_URL || '').trim();
+
+const ALL_LINKS: LinkItem[] = [
   {
     id: 'consultation',
     title: 'Book 1:1 Call',
@@ -91,7 +96,7 @@ const LINKS: LinkItem[] = [
     id: 'affiliate-gear',
     title: 'My Tech Gear',
     description: 'Tools & gadgets I use daily (Amazon)',
-    url: 'https://www.amazon.com/shop/swapnilsrivastava',
+    url: TECH_GEAR_URL,
     icon: faShoppingCart,
     isAffiliate: true,
     isPrimary: false,
@@ -106,6 +111,8 @@ const LINKS: LinkItem[] = [
     isPrimary: false,
   },
 ];
+
+const LINKS = ALL_LINKS.filter((link) => link.id !== 'affiliate-gear' || TECH_GEAR_URL.startsWith('https://'));
 
 const SOCIAL_LINKS = [
   {
@@ -369,7 +376,6 @@ export default function LinksPage({ locale, digitalProducts = [] }: LinksPagePro
         <link rel="alternate" hrefLang="x-default" href="https://swapnilsrivastava.eu/links" />
 
         {/* Preconnect to external domains */}
-        <link rel="preconnect" href="https://www.amazon.com" />
         <link rel="preconnect" href="https://youtube.com" />
         <link rel="dns-prefetch" href="https://www.linkedin.com" />
         <link rel="dns-prefetch" href="https://github.com" />
