@@ -731,5 +731,13 @@
   "user-profile-website": "Website",
   "userprofile-anonymous-user": "Anonymous User",
   "cart-item-digital-download": "Digital download",
-  "success-download-email-notice": "Your download link is on its way to your email. It works 5 times and doesn't expire. Signed in? You'll also find it under My orders."
+  "success-download-email-notice": "Your download link is on its way to your email. It works 5 times and doesn't expire. Signed in? You'll also find it under My orders.",
+  "admin-order-line-refund": "Refund {amount}",
+  "admin-order-line-refund-cancel": "Cancel",
+  "admin-order-line-refund-confirm": "Yes, refund {amount} to the {provider, select, paypal {PayPal account} other {card}}",
+  "admin-order-line-refund-done": "Refunded {amount}. The order shows as Partly refunded once Stripe or PayPal confirms it, usually within a minute.",
+  "admin-order-line-refund-failed": "{error, select, provider_failed {Stripe or PayPal refused the refund. Nothing was refunded; try again or check their dashboard.} already_refunded {This product was already refunded.} nothing_left {Nothing is left to refund on this order.} order_closed {This order is refunded or disputed, so it can't be refunded by product.} other {That didn't work. Try again.}}",
+  "admin-order-line-refunded": "Refunded {amount}",
+  "admin-order-line-refunds": "Refund a product",
+  "admin-order-line-refunds-hint": "Gives back this product's share of the payment, tax included and delivery not. A shipped product goes back into stock and a download is switched off."
 }

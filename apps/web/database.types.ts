@@ -644,6 +644,10 @@ export type Database = {
           price: number
           product_id: string | null
           quantity: number
+          refund_ref: string | null
+          refunded_amount: number | null
+          refunded_at: string | null
+          restocked_quantity: number
         }
         Insert: {
           created_at?: string | null
@@ -653,6 +657,10 @@ export type Database = {
           price: number
           product_id?: string | null
           quantity: number
+          refund_ref?: string | null
+          refunded_amount?: number | null
+          refunded_at?: string | null
+          restocked_quantity?: number
         }
         Update: {
           created_at?: string | null
@@ -662,6 +670,10 @@ export type Database = {
           price?: number
           product_id?: string | null
           quantity?: number
+          refund_ref?: string | null
+          refunded_amount?: number | null
+          refunded_at?: string | null
+          restocked_quantity?: number
         }
         Relationships: [
           {
@@ -1644,6 +1656,18 @@ export type Database = {
       }
       save_order_items: {
         Args: { p_order_id: string; p_items: Json }
+        Returns: Json
+      }
+      claim_line_refund: {
+        Args: { p_item_id: string; p_amount: number }
+        Returns: boolean
+      }
+      release_line_refund: {
+        Args: { p_item_id: string }
+        Returns: undefined
+      }
+      finish_line_refund: {
+        Args: { p_item_id: string; p_refund_ref: string }
         Returns: Json
       }
       use_download: {

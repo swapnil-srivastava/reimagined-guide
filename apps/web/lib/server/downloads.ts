@@ -53,7 +53,8 @@ export async function grantOrderDownloads(
     .from("order_items")
     .select("id, name, product_id, products!inner(name, kind)")
     .eq("order_id", orderId)
-    .eq("products.kind", "digital");
+    .eq("products.kind", "digital")
+    .is("refunded_at", null);
   if (error) throw new Error(`Reading digital order lines failed: ${error.message}`);
   if (!lines || lines.length === 0) return { created: 0, emailed: false };
 

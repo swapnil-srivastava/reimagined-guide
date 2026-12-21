@@ -12,6 +12,7 @@ import OrderItems from "../../../components/OrderItems";
 import AdminGate, { ListSkeleton, NotAdmin } from "../../../components/admin/AdminGate";
 import { Panel } from "../../../components/booking/admin/ui";
 import OrderDownloads from "../../../components/admin/OrderDownloads";
+import OrderLineRefunds from "../../../components/admin/OrderLineRefunds";
 import { supaClient } from "../../../supa-client";
 import { dayLabel, inZone, timeLabel } from "../../../lib/booking/format";
 import {
@@ -119,6 +120,8 @@ function OrderDetail() {
   const [calls, setCalls] = useState<CallRow[]>([]);
   const [zone, setZone] = useState("Europe/Berlin");
   const [loadError, setLoadError] = useState<string | null>(null);
+  // Bumped after a product refund, so the Downloads box shows the switched-off link
+  const [downloadsKey, setDownloadsKey] = useState(0);
 
   useEffect(() => {
     if (!id) return;
@@ -236,7 +239,9 @@ function OrderDetail() {
         <OrderItems order={order} />
       </Panel>
 
-      <OrderDownloads orderId={order.id} hasDigital={order.metadata?.has_digital === true} />
+      <OrderLineRefunds orderId={order.id} onRefunded={() => setDownloadsKey((k) => k + 1)} />
+
+      <OrderDownloads key={downloadsKey} orderId={order.id} hasDigital={order.metadata?.has_digital === true} />
 
       <Panel title={intl.formatMessage(m.details)}>
         <dl className="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-x-4 gap-y-1 sm:gap-y-3 text-sm">
