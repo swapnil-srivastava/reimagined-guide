@@ -44,11 +44,11 @@ const CookiesBanner = () => {
 
     return (
       <>
-       <div className="fixed left-0 bottom-0 z-50">
+       <div className="fixed left-0 bottom-0 z-50 font-poppins">
             {/* Advise  */}
-            <div className={`fixed sm:left-4 bottom-24 sm:bottom-20 rounded-lg bg-white dark:bg-fun-blue-600 shadow-2xl w-full sm:w-1/2 xl:w-1/4 max-w-[450px] overflow-hidden transform transition-transform duration-300 ease-in-out ${cookiesVisible ? 'translate-y-0' : 'translate-y-full hidden'}`}>
+            <div className={`fixed sm:left-4 bottom-24 sm:bottom-20 rounded-lg bg-[var(--surface-raised)] border border-[var(--border-subtle)] shadow-2xl w-full sm:w-1/2 xl:w-1/4 max-w-[450px] overflow-hidden transform transition-transform duration-300 ease-in-out ${cookiesVisible ? 'translate-y-0' : 'translate-y-full hidden'}`}>
                     <div className="relative overflow-hidden px-8 pt-8">
-                        <div className="w-20 h-16 absolute -top-10 -right-10 text-yellow-500 dark:text-caribbean-green-400">
+                        <div className="w-20 h-16 absolute -top-10 -right-10 text-[var(--color-primary-light)]">
                             <svg width="120" height="119" viewBox="0 0 120 119" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path opacity="0.3"
                                     d="M6.38128 49.1539C3.20326 32.893 13.809 17.1346 30.0699 13.9566L70.3846 6.07751C86.6455 2.89948 102.404 13.5052 105.582 29.7661L113.461 70.0808C116.639 86.3417 106.033 102.1 89.7724 105.278L49.4577 113.157C33.1968 116.335 17.4384 105.729 14.2604 89.4686L6.38128 49.1539Z"
@@ -60,7 +60,7 @@ const CookiesBanner = () => {
                 {/* Text */}
                 <div className="flex flex-col md:ml-12">
                     <div className="p-4">
-                        <div className="text-2xl flex flex-col pb-4 text-blog-black dark:text-blog-white">
+                        <div className="text-2xl flex flex-col pb-4 text-[var(--text-primary)]">
                             <small>
                                 <FormattedMessage
                                     id="cookies_small_text"
@@ -77,7 +77,7 @@ const CookiesBanner = () => {
                             </span>
                         </div>
                         <div className="pb-4">
-                            <p className="text-gray-700 dark:text-blog-white">
+                            <p className="text-[var(--text-muted)]">
                                 <FormattedMessage
                                     id="cookies_description"
                                     description="Cookies Description" // Description should be a string literal
@@ -87,7 +87,7 @@ const CookiesBanner = () => {
                             <p className="mt-5">
                                 <Link 
                                     href="/privacy-policy" 
-                                    className="text-[#1249de] dark:text-caribbean-green-400 hover:underline"
+                                    className="text-[var(--text-primary)] underline underline-offset-2 hover:no-underline"
                                     onClick={() => setCookiesVisible(false)}
                                     prefetch={false}
                                 >
@@ -104,9 +104,9 @@ const CookiesBanner = () => {
                 </div>
 
                 {/* Button */}
-                <div className="w-full flex justify-center items-center border-t border-solid border-gray-200 dark:border-fun-blue-500">
+                <div className="w-full flex justify-center items-center border-t border-solid border-[var(--border-subtle)]">
                     <button 
-                        className="border-r border-gray-200 dark:border-fun-blue-500 flex-1 px-4 py-3 text-white bg-[#00539c] dark:bg-fun-blue-700 hover:brightness-110 duration-150" 
+                        className="border-r border-[var(--border-subtle)] flex-1 px-4 py-3 text-[var(--text-on-primary)] bg-[var(--color-primary-deep)] hover:brightness-110 duration-150" 
                         onClick={() => { 
                             setCookieConsent(false); 
                             setCookiesVisible(false);
@@ -121,7 +121,7 @@ const CookiesBanner = () => {
                         />
                     </button>
                     <button 
-                        className="flex-1 px-4 py-3 text-blog-black dark:text-blog-black bg-[#eea47f] dark:bg-hit-pink-500 hover:brightness-110 duration-150" 
+                        className="flex-1 px-4 py-3 text-[#0a0a0a] bg-hit-pink-500 hover:brightness-110 duration-150" 
                         onClick={() => { 
                             setCookieConsent(true); 
                             setCookiesVisible(false);
