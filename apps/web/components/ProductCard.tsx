@@ -525,23 +525,22 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
 
                 {/* Create Product Form (expanded) */}
                 {createProduct && (
-                    <div key="create-form" className="col-span-1 sm:col-span-2 md:col-span-2 lg:col-span-2 w-full pb-5 rounded-3xl shadow-lg overflow-visible group transition-transform duration-200 active:scale-95">
+                    <div key="create-form" className="col-span-1 sm:col-span-2 md:col-span-2 lg:col-span-2 w-full pb-5 rounded-3xl shadow-lg overflow-visible">
                         <div className="w-full p-4 bg-white dark:text-black rounded-3xl">
                             <div className="flex justify-end">
-                                <FontAwesomeIcon 
-                                    icon={faCircleXmark} 
-                                    className="cursor-pointer touch-manipulation text-fun-blue-500 dark:text-black p-1 hover:scale-110 transition-transform duration-200" 
-                                    size="2x" 
+                                {/* A real button: an onTouchEnd preventDefault on the icon
+                                    stopped the tap from ever becoming a click on iPhone */}
+                                <button
+                                    type="button"
+                                    aria-label="Close"
+                                    className="p-1 touch-manipulation text-fun-blue-500 hover:scale-110 transition-transform duration-200"
                                     onClick={(e) => {
-                                        e.preventDefault();
                                         e.stopPropagation();
-                                        setCreateProduct(!createProduct);
+                                        setCreateProduct(false);
                                     }}
-                                    onTouchEnd={(e) => {
-                                        e.preventDefault();
-                                        e.stopPropagation();
-                                    }}
-                                />
+                                >
+                                    <FontAwesomeIcon icon={faCircleXmark} size="2x" className="pointer-events-none" />
+                                </button>
                             </div>
                             <CreateProduct />
                         </div>
