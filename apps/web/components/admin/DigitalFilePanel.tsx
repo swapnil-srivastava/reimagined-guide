@@ -2,6 +2,7 @@ import React, { useEffect, useId, useState } from "react";
 import { defineMessages, useIntl } from "react-intl";
 
 import { supaClient } from "../../supa-client";
+import { refreshLinksPage } from "../../lib/admin/refreshLinks";
 import { Button, Field, Notice, inputClass } from "../booking/admin/ui";
 import { MAX_FILE_BYTES, formatFileSize, safeFileName } from "../../lib/product/digital";
 
@@ -67,7 +68,10 @@ export default function DigitalFilePanel({ productId }: { productId: string }) {
       .eq("id", productId);
     setBusy(null);
     if (error) fail(error.message);
-    else setNotice({ tone: "success", text: intl.formatMessage(m.saved) });
+    else {
+      setNotice({ tone: "success", text: intl.formatMessage(m.saved) });
+      refreshLinksPage();
+    }
   };
 
   const upload = async (picked: File | undefined) => {
@@ -97,6 +101,7 @@ export default function DigitalFilePanel({ productId }: { productId: string }) {
     await supaClient.from("products").update({ file_format: ext, file_size_bytes: picked.size }).eq("id", productId);
     setFile(data);
     setBusy(null);
+    refreshLinksPage();
     setNotice({ tone: "success", text: intl.formatMessage(m.saved) });
   };
 
