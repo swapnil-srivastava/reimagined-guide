@@ -3,11 +3,12 @@ import Link from 'next/link';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { useSession } from '../../lib/use-session';
 import ProductCardWithFavorites from '../../components/ProductCardWithFavorites';
+import ProductQuickView from '../../components/ProductQuickView';
 import Loader from '../../components/Loader';
 import ProductSkeletonGrid from '../../components/ProductSkeletonGrid';
 import AuthCheck from '../../components/AuthCheck';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChevronLeft, faChevronRight, faHeart } from '@fortawesome/free-solid-svg-icons';
+import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import toast from 'react-hot-toast';
 
 interface Product {
@@ -51,6 +52,7 @@ export default function FavoritesPage() {
     totalPages: 0,
   });
   const intl = useIntl();
+  const [quickViewProduct, setQuickViewProduct] = useState<any>(null);
 
   // Fetch favorites with pagination
   const fetchFavorites = async (page = 1) => {
@@ -167,10 +169,10 @@ export default function FavoritesPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-blog-white text-[var(--text-primary)]">
+    <div className="font-poppins min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <main className="flex-grow container mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-3xl font-bold text-blog-black">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
             <FormattedMessage
               id="favorites-page-title"
               description="Title for the favorites page"
@@ -183,7 +185,7 @@ export default function FavoritesPage() {
           <ProductSkeletonGrid />
         ) : (favorites && Array.isArray(favorites) && favorites.length > 0) ? (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-5">
               {favorites.map(favorite => {
                 // Check if products is an array (Supabase sometimes returns arrays for joins)
                 const productData = Array.isArray(favorite.products) 
@@ -194,8 +196,8 @@ export default function FavoritesPage() {
                 <ProductCardWithFavorites 
                   key={favorite.id} 
                   product={productData}
-                  showFavoriteButton={true}
-                  onFavoriteToggle={() => handleRemoveFavorite(favorite.product_id)}
+                  onQuickView={setQuickViewProduct}
+                  onRemoveFavorite={() => handleRemoveFavorite(favorite.product_id)}
                 />
                 );
               })}
@@ -208,13 +210,13 @@ export default function FavoritesPage() {
                   <button
                     onClick={() => handlePageChange(pagination.page - 1)}
                     disabled={pagination.page === 1}
-                    className="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 dark:bg-fun-blue-600 text-gray-700 dark:text-blog-white transition-colors hover:bg-hit-pink-100 dark:hover:bg-fun-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-11 h-11 rounded-full flex items-center justify-center border border-[var(--border-subtle)] bg-[var(--surface-raised)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] disabled:opacity-50 disabled:cursor-not-allowed"
                     aria-label="Previous page"
                   >
                     <FontAwesomeIcon icon={faChevronLeft} />
                   </button>
                   
-                  <div className="flex space-x-2">
+                  <div className="flex gap-1 sm:gap-2">
                     {Array.from({ length: Math.min(5, pagination.totalPages) }, (_, i) => {
                       // Show pages around the current page
                       let pageNum;
@@ -232,10 +234,10 @@ export default function FavoritesPage() {
                         <button
                           key={pageNum}
                           onClick={() => handlePageChange(pageNum)}
-                          className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
+                          className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors ${
                             pageNum === pagination.page
                               ? 'bg-hit-pink-500 text-white'
-                              : 'bg-gray-100 dark:bg-fun-blue-600 text-gray-700 dark:text-blog-white hover:bg-hit-pink-100 dark:hover:bg-fun-blue-700'
+                              : 'border border-[var(--border-subtle)] bg-[var(--surface-raised)] text-[var(--text-primary)] hover:border-[var(--accent-ink)]'
                           }`}
                         >
                           {pageNum}
@@ -247,7 +249,7 @@ export default function FavoritesPage() {
                   <button
                     onClick={() => handlePageChange(pagination.page + 1)}
                     disabled={pagination.page === pagination.totalPages}
-                    className="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 dark:bg-fun-blue-600 text-gray-700 dark:text-blog-white transition-colors hover:bg-hit-pink-100 dark:hover:bg-fun-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-11 h-11 rounded-full flex items-center justify-center border border-[var(--border-subtle)] bg-[var(--surface-raised)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] disabled:opacity-50 disabled:cursor-not-allowed"
                     aria-label="Next page"
                   >
                     <FontAwesomeIcon icon={faChevronRight} />
@@ -258,7 +260,7 @@ export default function FavoritesPage() {
           </>
         ) : (
           <div className="text-center py-12">
-            <p className="text-xl text-blog-black dark:text-blog-white mb-6">
+            <p className="text-lg sm:text-xl text-[var(--text-primary)] mb-6">
               <FormattedMessage
                 id="favorites-empty-message"
                 description="Message shown when user has no favorite products"
@@ -278,6 +280,7 @@ export default function FavoritesPage() {
           </div>
         )}
       </main>
+      <ProductQuickView isOpen={!!quickViewProduct} onRequestClose={() => setQuickViewProduct(null)} product={quickViewProduct} />
     </div>
   );
 }

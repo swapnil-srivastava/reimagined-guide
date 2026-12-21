@@ -331,6 +331,8 @@
   "favorite-button-add": "Add to favorites",
   "favorite-button-remove": "Remove from favorites",
   "favorites-browse-products-button": "Browse Products",
+  "favorites-card-digital": "Digital download",
+  "favorites-card-out-of-stock-badge": "Out of stock",
   "favorites-empty-message": "You haven't added any products to your favorites yet.",
   "favorites-fetch-error": "Failed to load favorites",
   "favorites-page-title": "My Favorite Products",
