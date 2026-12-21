@@ -251,14 +251,12 @@ const Products: NextPage = () => {
               <div className="flex flex-wrap gap-4 items-center">
                 {/* Toggle Filters Button */}
                 <button
+                  type="button"
+                  aria-expanded={showFilters}
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     setShowFilters(!showFilters);
-                  }}
-                  onTouchEnd={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
                   }}
                   className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-black active:bg-gray-50 dark:active:bg-gray-600 focus:ring-2 focus:ring-blue-500 shadow-md dark:shadow-lg dark:shadow-black/20 transition-all duration-200 cursor-pointer touch-manipulation md:hover:bg-gray-50 md:dark:hover:bg-fun-blue-600 md:hover:shadow-lg"
                 >
@@ -360,10 +358,6 @@ const Products: NextPage = () => {
                         setFilterCategory('all');
                         setPriceRange('all');
                         setSearchTerm('');
-                      }}
-                      onTouchEnd={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
                       }}
                       className="w-full px-4 py-2 bg-red-500 text-white rounded-lg font-medium transition-colors shadow-md active:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 touch-manipulation md:hover:bg-red-600 md:hover:shadow-lg"
                     >
