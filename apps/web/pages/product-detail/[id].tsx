@@ -16,6 +16,7 @@ import Metatags from '../../components/Metatags';
 import HeartButton from '../../components/ProductHeartButton';
 import SimpleQuantityComponent from '../../components/SimpleQuantityComponent';
 import { clampQuantity, productStock } from '../../lib/product/view';
+import { formatFileSize, isDigital } from '../../lib/product/digital';
 import { startCheckout } from '../../lib/product/checkout';
 
 // Define ProductWithQuantity interface for cart items
@@ -44,6 +45,8 @@ export default function ProductDetail() {
   const [quantity, setQuantity] = useState(1);
   const [addingToCart, setAddingToCart] = useState(false);
   const [buying, setBuying] = useState(false);
+  // Downloads only: the EU withdrawal waiver, needed for Buy now
+  const [waiver, setWaiver] = useState(false);
 
   // Fetch product data
   useEffect(() => {
@@ -123,7 +126,7 @@ export default function ProductDetail() {
       // Clone the product object and add the quantity property
       const productWithQuantity: ProductWithQuantity = {
         ...product,
-        quantity: clampQuantity(quantity, product.stock ?? 0)
+        quantity: isDigital(product) ? 1 : clampQuantity(quantity, product.stock ?? 0)
       };
       
       dispatch(addToCartInsert(productWithQuantity));
@@ -154,10 +157,14 @@ export default function ProductDetail() {
     if (!product || buying) return;
     setBuying(true);
     try {
-      await startCheckout([{ id: product.id, quantity: clampQuantity(quantity, product.stock ?? 0) }]);
-    } catch (error) {
+      if (isDigital(product)) {
+        await startCheckout([{ id: product.id, quantity: 1 }], { withdrawalWaiver: waiver });
+      } else {
+        await startCheckout([{ id: product.id, quantity: clampQuantity(quantity, product.stock ?? 0) }]);
+      }
+    } catch (error: any) {
       console.error(error);
-      toast.error(intl.formatMessage({ id: 'checkout-error', defaultMessage: 'Error starting checkout' }));
+      toast.error(error?.response?.data?.message || intl.formatMessage({ id: 'checkout-error', defaultMessage: 'Error starting checkout' }));
       setBuying(false);
     }
   };
@@ -205,10 +212,19 @@ export default function ProductDetail() {
   // The page selects *, so the low-stock threshold is on the row even though PRODUCT leaves it out
   const lowStockThreshold = (product as PRODUCT & { low_stock_threshold?: number | null }).low_stock_threshold;
   const stock = productStock(product.stock, lowStockThreshold ?? undefined);
-  const soldOut = stock.status === 'out';
+  const digital = isDigital(product);
+  // A file never runs out
+  const soldOut = !digital && stock.status === 'out';
+  const fileFacts = [product.file_format, formatFileSize(product.file_size_bytes)].filter(Boolean).join(' · ');
 
-  const stockText =
-    stock.status === 'out' ? (
+  const stockText = digital ? (
+      <FormattedMessage
+        id="product-detail-digital-badge"
+        description="Badge on a downloadable product, with its file type and size when known"
+        defaultMessage="Digital download{facts, select, none {} other { · {facts}}}"
+        values={{ facts: fileFacts || 'none' }}
+      />
+    ) : stock.status === 'out' ? (
       <FormattedMessage id="product-detail-out-of-stock" description="Out of stock badge" defaultMessage="Out of Stock" />
     ) : stock.status === 'low' ? (
       <FormattedMessage
@@ -220,8 +236,9 @@ export default function ProductDetail() {
     ) : (
       <FormattedMessage id="product-detail-in-stock" description="In stock badge" defaultMessage="In Stock" />
     );
-  const stockTone =
-    stock.status === 'out' ? 'var(--status-danger)' : stock.status === 'low' ? 'var(--status-warning)' : 'var(--status-success)';
+  const stockTone = digital
+    ? 'var(--accent-ink)'
+    : stock.status === 'out' ? 'var(--status-danger)' : stock.status === 'low' ? 'var(--status-warning)' : 'var(--status-success)';
 
   const addLabel = addingToCart ? (
     <>
@@ -294,7 +311,42 @@ export default function ProductDetail() {
 
                 <hr className="border-[var(--border-subtle)] my-2" />
 
-                {!soldOut && (
+                {digital && (
+                  <div className="flex flex-col gap-3 text-sm">
+                    <p className="text-[var(--text-muted)]">
+                      <FormattedMessage
+                        id="product-detail-digital-delivery"
+                        description="How a downloadable product is delivered"
+                        defaultMessage="After payment we email you a download link (5 downloads, no expiry). Signed in? It's also under My orders."
+                      />
+                    </p>
+                    {product.licence_text && (
+                      <p className="text-[var(--text-muted)] whitespace-pre-line">
+                        <span className="text-[var(--text-primary)]">
+                          <FormattedMessage id="product-detail-licence" description="Label before the licence text of a download" defaultMessage="Licence:" />
+                        </span>{' '}
+                        {product.licence_text}
+                      </p>
+                    )}
+                    <label className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-inset)] p-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={waiver}
+                        onChange={(e) => setWaiver(e.target.checked)}
+                        className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--accent-ink)]"
+                      />
+                      <span>
+                        <FormattedMessage
+                          id="checkout-withdrawal-waiver"
+                          description="Checkbox the buyer must tick before buying a download (EU digital content rule)"
+                          defaultMessage="I want my download straight away. I agree that it starts before the 14-day withdrawal period ends, and I understand that I lose my right of withdrawal once it starts."
+                        />
+                      </span>
+                    </label>
+                  </div>
+                )}
+
+                {!soldOut && !digital && (
                   <div>
                     <div className="flex justify-between items-center mb-2">
                       <span id="product-quantity-label" className="text-sm">
@@ -350,7 +402,7 @@ export default function ProductDetail() {
                   <button type="button" onClick={handleAddToCart} disabled={addingToCart || soldOut} className={`${mainButton} flex-1`}>
                     {soldOut ? stockText : addLabel}
                   </button>
-                  <button type="button" onClick={handleBuyNow} disabled={buying || soldOut} aria-busy={buying} className={`${outlineButton} flex-1`}>
+                  <button type="button" onClick={handleBuyNow} disabled={buying || soldOut || (digital && !waiver)} aria-busy={buying} className={`${outlineButton} flex-1`}>
                     {buyLabel}
                   </button>
                 </div>
@@ -412,7 +464,7 @@ export default function ProductDetail() {
             <button type="button" onClick={handleAddToCart} disabled={addingToCart || soldOut} className={`${mainButton} flex-1`}>
               {soldOut ? stockText : addLabel}
             </button>
-            <button type="button" onClick={handleBuyNow} disabled={buying || soldOut} aria-busy={buying} className={`${outlineButton} px-4`}>
+            <button type="button" onClick={handleBuyNow} disabled={buying || soldOut || (digital && !waiver)} aria-busy={buying} className={`${outlineButton} px-4`}>
               {buyLabel}
             </button>
           </div>

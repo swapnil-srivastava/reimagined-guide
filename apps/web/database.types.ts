@@ -973,6 +973,87 @@ export type Database = {
           },
         ]
       }
+      product_files: {
+        Row: {
+          id: string
+          product_id: string
+          storage_path: string
+          file_name: string
+          size_bytes: number
+          content_type: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          product_id: string
+          storage_path: string
+          file_name: string
+          size_bytes: number
+          content_type?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          product_id?: string
+          storage_path?: string
+          file_name?: string
+          size_bytes?: number
+          content_type?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      download_grants: {
+        Row: {
+          id: string
+          order_id: string
+          order_item_id: string
+          product_id: string
+          user_id: string | null
+          email: string
+          token_hash: string
+          max_downloads: number
+          downloads_used: number
+          last_download_at: string | null
+          email_sent_at: string | null
+          revoked_at: string | null
+          revoked_reason: "refund" | "dispute" | "admin" | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          order_id: string
+          order_item_id: string
+          product_id: string
+          user_id?: string | null
+          email: string
+          token_hash: string
+          max_downloads?: number
+          downloads_used?: number
+          last_download_at?: string | null
+          email_sent_at?: string | null
+          revoked_at?: string | null
+          revoked_reason?: "refund" | "dispute" | "admin" | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          order_id?: string
+          order_item_id?: string
+          product_id?: string
+          user_id?: string | null
+          email?: string
+          token_hash?: string
+          max_downloads?: number
+          downloads_used?: number
+          last_download_at?: string | null
+          email_sent_at?: string | null
+          revoked_at?: string | null
+          revoked_reason?: "refund" | "dispute" | "admin" | null
+          created_at?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           created_at: string | null
@@ -980,6 +1061,10 @@ export type Database = {
           id: string
           image_url: string | null
           low_stock_threshold: number
+          kind: "physical" | "digital"
+          file_format: string | null
+          file_size_bytes: number | null
+          licence_text: string | null
           name: string
           price: number
           stock: number
@@ -991,6 +1076,10 @@ export type Database = {
           id?: string
           image_url?: string | null
           low_stock_threshold?: number
+          kind?: "physical" | "digital"
+          file_format?: string | null
+          file_size_bytes?: number | null
+          licence_text?: string | null
           name: string
           price: number
           stock: number
@@ -1002,6 +1091,10 @@ export type Database = {
           id?: string
           image_url?: string | null
           low_stock_threshold?: number
+          kind?: "physical" | "digital"
+          file_format?: string | null
+          file_size_bytes?: number | null
+          licence_text?: string | null
           name?: string
           price?: number
           stock?: number
@@ -1553,6 +1646,14 @@ export type Database = {
         Args: { p_order_id: string; p_items: Json }
         Returns: Json
       }
+      use_download: {
+        Args: { p_grant_id: string }
+        Returns: Database["public"]["Tables"]["download_grants"]["Row"][]
+      }
+      revoke_order_downloads: {
+        Args: { p_order_id: string; p_reason: string }
+        Returns: number
+      }
       unpublish_post: {
         Args: { p_post_id: string }
         Returns: Database["public"]["Tables"]["posts"]["Row"]
@@ -1758,7 +1859,8 @@ export type Enums<
       | "price"
       | "stock"
       | "image_url"
-    >;
+    > &
+      Partial<Pick<PRODUCTS_ROW["Row"], "kind" | "file_format" | "file_size_bytes" | "licence_text" | "low_stock_threshold">>;
 
     type ADDRESSES_TABLE = Pick<TABLES["Tables"], "addresses">;
     type ADDRESSES_ROW = Pick<ADDRESSES_TABLE["addresses"], "Row">;

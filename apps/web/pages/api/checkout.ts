@@ -7,6 +7,7 @@ import {
   CURRENCY,
   SERVICE_PACKAGES,
   PricingError,
+  WAIVER_REQUIRED_MESSAGE,
   parseCartItems,
   priceCart,
 } from '../../lib/server/pricing';
@@ -28,7 +29,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const { priceId, items, deliveryOptionId, promoCode } = req.body || {};
+    const { priceId, items, deliveryOptionId, promoCode, withdrawalWaiver } = req.body || {};
 
     // A Buy now from the shop works without signing in, but a token that is
     // sent must be valid, so nobody can attach an order to another account
@@ -61,6 +62,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       metadata.package_id = servicePackage.package_id;
     } else if (items !== undefined) {
       const cart = await priceCart(parseCartItems(items), deliveryOptionId);
+      // EU rule for digital content: the buyer agrees that delivery starts
+      // now and gives up the 14-day withdrawal right. Saved on the order.
+      if (cart.hasDigital) {
+        if (withdrawalWaiver !== true) {
+          return res.status(400).json({ message: WAIVER_REQUIRED_MESSAGE });
+        }
+        metadata.has_digital = 'true';
+        metadata.withdrawal_waiver = new Date().toISOString();
+      }
       order_type = 'cart';
       line_items = cart.items.map((item) => ({
         price_data: {
@@ -114,7 +124,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       // Codes are made in the Stripe dashboard (Products → Coupons). The
       // webhook saves the discount and code on the order.
       allow_promotion_codes: true,
-      success_url: `${req.headers.origin}/success`,
+      // ?download=1 makes the success page say the download link is on its way by email
+      success_url: `${req.headers.origin}/success${metadata.has_digital === 'true' ? '?download=1' : ''}`,
       cancel_url: `${req.headers.origin}/cancel`,
     };
 

@@ -7,6 +7,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 
 import { addToCartInsert } from "../redux/actions/actions";
 import { startCheckout } from "../lib/product/checkout";
+import { isDigital } from "../lib/product/digital";
 import { isCloseKey, nextFocusIndex, productStock } from "../lib/product/view";
 
 interface ProductQuickViewProps {
@@ -67,7 +68,9 @@ export default function ProductQuickView({ isOpen, onRequestClose, product }: Pr
   if (!visible) return null;
 
   const stock = productStock(product.stock, product.low_stock_threshold ?? undefined);
-  const soldOut = stock.status === "out";
+  const digital = isDigital(product);
+  // A file never runs out
+  const soldOut = !digital && stock.status === "out";
 
   const handleAddToCart = () => {
     if (soldOut) return;
@@ -98,8 +101,17 @@ export default function ProductQuickView({ isOpen, onRequestClose, product }: Pr
     }
   };
 
-  const stockBadge =
-    stock.status === "out"
+  const stockBadge = digital
+    ? {
+        cls: "border-[color-mix(in_srgb,var(--accent-ink)_55%,transparent)]",
+        dot: "bg-[var(--accent-ink)]",
+        text: intl.formatMessage({
+          id: "product-quick-view-digital",
+          description: "Quick view badge on a downloadable product",
+          defaultMessage: "Digital download",
+        }),
+      }
+    : stock.status === "out"
       ? {
           cls: "border-[color-mix(in_srgb,var(--status-danger)_55%,transparent)]",
           dot: "bg-[var(--status-danger)]",
@@ -205,19 +217,22 @@ export default function ProductQuickView({ isOpen, onRequestClose, product }: Pr
                     defaultMessage="Add to cart"
                   />
                 </button>
-                <button
-                  type="button"
-                  onClick={handleBuyNow}
-                  disabled={soldOut || buying}
-                  aria-busy={buying}
-                  className="flex-1 min-h-[44px] px-4 rounded-xl font-poppins font-normal border border-[var(--accent-ink)] text-[color-mix(in_srgb,var(--accent-ink)_45%,var(--text-primary))] bg-transparent hover:bg-[color-mix(in_srgb,var(--accent-ink)_10%,transparent)] disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)]"
-                >
-                  <FormattedMessage
-                    id="product-quick-view-buy-now"
-                    description="Quick view button that goes straight to checkout"
-                    defaultMessage="Buy now"
-                  />
-                </button>
+                {/* A download needs the withdrawal tick, which lives on the product page and at checkout */}
+                {!digital && (
+                  <button
+                    type="button"
+                    onClick={handleBuyNow}
+                    disabled={soldOut || buying}
+                    aria-busy={buying}
+                    className="flex-1 min-h-[44px] px-4 rounded-xl font-poppins font-normal border border-[var(--accent-ink)] text-[color-mix(in_srgb,var(--accent-ink)_45%,var(--text-primary))] bg-transparent hover:bg-[color-mix(in_srgb,var(--accent-ink)_10%,transparent)] disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)]"
+                  >
+                    <FormattedMessage
+                      id="product-quick-view-buy-now"
+                      description="Quick view button that goes straight to checkout"
+                      defaultMessage="Buy now"
+                    />
+                  </button>
+                )}
               </div>
               <Link
                 href={`/product-detail/${product.id}`}

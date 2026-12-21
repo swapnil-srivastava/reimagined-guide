@@ -1,6 +1,7 @@
 // pages/api/paypal-capture.ts
 import type { NextApiRequest, NextApiResponse } from 'next';
 import paypal from '@paypal/checkout-server-sdk';
+import { grantOrderDownloads } from '../../lib/server/downloads';
 import { supaServerClient } from '../../supa-server-client';
 import { getAuthedRequest } from '../../lib/server/supabase-user';
 import { ADMIN_EMAIL, escapeHtml, sendMail } from '../../lib/server/mailer';
@@ -184,6 +185,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         lowStock = saved.lowStock;
         itemsSaved = true;
         console.log('Order items created and stock updated');
+        // Download links for digital products; no-op for other orders.
+        // PayPal checkout refused a download without the withdrawal waiver.
+        try {
+          const granted = await grantOrderDownloads(orderData.id, { email: payerEmail || null, userId: userId || null });
+          if (granted.created > 0) {
+            // Read first: save_order_items may have added stock notes
+            const { data: saved } = await supaServerClient!.from('orders').select('metadata').eq('id', orderData.id).single();
+            await supaServerClient!
+              .from('orders')
+              .update({ metadata: { ...(saved?.metadata ?? {}), has_digital: true, withdrawal_waiver: new Date().toISOString() } })
+              .eq('id', orderData.id);
+          }
+        } catch (grantError) {
+          console.error(`Download links for order ${orderData.id} failed:`, grantError);
+        }
         if (stockShortfalls.length > 0) {
           console.warn(`⚠️ Order ${orderData.id} oversold:`, stockShortfalls);
         }

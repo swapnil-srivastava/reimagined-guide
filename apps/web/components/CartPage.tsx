@@ -21,6 +21,7 @@ import { ADDRESS, PRODUCT } from "../database.types";
 
 // Components
 import QuantityComponent from "./QuantityComponent";
+import { isDigital } from "../lib/product/digital";
 import CurrencyPriceComponent from "./CurrencyPriceComponent";
 import AuthCheck from "./AuthCheck";
 import AddressForm, { addressJSON } from "./AddressForm";
@@ -71,6 +72,9 @@ const CartPage : React.FC<CartPageProps> = ({ cartItems, profile, address }) => 
     const [fetchedAddress, setFetchedAddress] = useState<ADDRESS | null>(null);
 
     // Calculate total quantity of all items in cart
+    // Downloads only: nothing ships, so no address or delivery choice
+    const onlyDigital = (cartItems?.length ?? 0) > 0 && cartItems.every((item) => isDigital(item));
+
     const totalItemsCount = cartItems?.reduce((total, item) => total + (item.quantity || 0), 0) || 0;
 
     useEffect(() => {
@@ -195,6 +199,7 @@ const CartPage : React.FC<CartPageProps> = ({ cartItems, profile, address }) => 
                   />
 
                 {/* Address Section */}
+                {!onlyDigital && (
                 <AddressSection 
                   address={fetchedAddress || address}
                   profile={profile}
@@ -202,9 +207,10 @@ const CartPage : React.FC<CartPageProps> = ({ cartItems, profile, address }) => 
                   editSavedAddress={editSavedAddress}
                   setEditSavedAddress={setEditSavedAddress}
                 />
+                )}
 
                   {/* Delivery Options */}
-                  <DeliverySection />
+                  {!onlyDigital && <DeliverySection />}
                 </div>
               </div>
             </div>
@@ -260,9 +266,20 @@ function CartItemCard({ cartItem, onDelete }: {
           {/* Quantity and Price */}
           <div className="flex items-center justify-between mt-4">
             <div className="flex items-center gap-4">
-              <QuantityComponent product={cartItem}>
-                {cartItem.quantity}
-              </QuantityComponent>
+              {isDigital(cartItem) ? (
+                <span className="font-poppins inline-flex items-center gap-2 text-sm" style={{ color: "var(--text-primary)" }}>
+                  <span aria-hidden="true" className="w-2 h-2 rounded-full" style={{ background: "var(--accent-ink)" }} />
+                  <FormattedMessage
+                    id="cart-item-digital-download"
+                    description="Shown instead of quantity buttons for a downloadable product in the cart"
+                    defaultMessage="Digital download"
+                  />
+                </span>
+              ) : (
+                <QuantityComponent product={cartItem}>
+                  {cartItem.quantity}
+                </QuantityComponent>
+              )}
             </div>
             
             <div className="text-right">
@@ -334,6 +351,7 @@ function OrderSummary({
   cartItems: ProductWithQuantity[];
 }) {
   if (!cartItems || cartItems.length === 0) return null;
+  const onlyDigital = cartItems.every((item) => isDigital(item));
 
   return (
     <div className="bg-white card--white dark:bg-fun-blue-800 rounded-2xl shadow-lg border border-gray-200 dark:border-fun-blue-600 p-6">
@@ -380,7 +398,8 @@ function OrderSummary({
           </span>
         </div>
 
-        {/* Delivery Cost */}
+        {/* Delivery Cost: none for a cart of downloads only */}
+        {!onlyDigital && (
         <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-fun-blue-600">
           <span className="text-gray-600 dark:text-blog-white font-medium">
             <FormattedMessage
@@ -393,6 +412,7 @@ function OrderSummary({
             € {deliveryCost?.toFixed(2)}
           </span>
         </div>
+        )}
 
         {/* Total */}
         <div className="flex justify-between items-center py-3 bg-gradient-to-r from-fun-blue-500/10 to-fun-blue-600/10 dark:from-fun-blue-500/20 dark:to-fun-blue-600/20 rounded-lg px-4 mt-4">

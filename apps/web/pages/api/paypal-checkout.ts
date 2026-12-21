@@ -3,7 +3,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import paypal from '@paypal/checkout-server-sdk';
 import { getAuthedRequest } from '../../lib/server/supabase-user';
 import Stripe from 'stripe';
-import { CURRENCY, PricingError, parseCartItems, priceCart } from '../../lib/server/pricing';
+import { CURRENCY, PricingError, WAIVER_REQUIRED_MESSAGE, parseCartItems, priceCart } from '../../lib/server/pricing';
 import { PromoError, findPromo, promoDiscount } from '../../lib/server/promo';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
@@ -39,7 +39,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const { items, deliveryOptionId, promoCode } = req.body || {};
+    const { items, deliveryOptionId, promoCode, withdrawalWaiver } = req.body || {};
 
     // The buyer comes from their session token, never from the body. A token
     // that is sent must be valid.
@@ -54,6 +54,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     // Prices, tax and delivery come from the products table and server constants
     const cart = await priceCart(parseCartItems(items), deliveryOptionId);
+    // Downloads need the withdrawal waiver, as with card checkout. The
+    // capture records it on the order once the download grants are made.
+    if (cart.hasDigital && withdrawalWaiver !== true) {
+      return res.status(400).json({ message: WAIVER_REQUIRED_MESSAGE });
+    }
     const currency = CURRENCY;
 
     // Promo codes live in Stripe for card and PayPal alike; PayPal gets the
@@ -129,7 +134,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         brand_name: "Swapnil's Odyssey",
         landing_page: 'BILLING',
         user_action: 'PAY_NOW',
-        return_url: `${req.headers.origin}/success`,
+        return_url: `${req.headers.origin}/success${cart.hasDigital ? '?download=1' : ''}`,
         cancel_url: `${req.headers.origin}/cancel`,
       },
     });

@@ -77,6 +77,12 @@ function Checkout() {
   const totalCost = useSelector((state : RootState) => state.subtotal?.totalCost) || 0;
 
   const [isProcessing, setIsProcessing] = useState(false);
+  // EU rule for downloads: the buyer agrees delivery starts now and waives the 14-day withdrawal right
+  const [withdrawalWaiver, setWithdrawalWaiver] = useState(false);
+  const hasDigital = (cartItems || []).some((item) => item.kind === 'digital');
+  // Downloads only: nothing is shipped, so no address, delivery method or delivery cost
+  const onlyDigital = (cartItems || []).length > 0 && (cartItems || []).every((item) => item.kind === 'digital');
+  const waiverMissing = hasDigital && !withdrawalWaiver;
   const [promo, setPromo] = useState<AppliedPromo | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [showCaptcha, setShowCaptcha] = useState(false);
@@ -177,6 +183,7 @@ function Checkout() {
           items: cartRequestItems(),
           deliveryOptionId: selectedDeliveryId || null,
           promoCode: promo?.code || undefined,
+          withdrawalWaiver: hasDigital ? withdrawalWaiver : undefined,
         }),
       });
 
@@ -292,7 +299,7 @@ function Checkout() {
               </div>
 
               {/* Delivery Address */}
-              {customerAddress && (
+              {customerAddress && !onlyDigital && (
                 <div className="bg-white card--white dark:bg-fun-blue-800 rounded-2xl shadow-lg border border-gray-200 dark:border-fun-blue-600 p-6">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 bg-fun-blue-300/20 dark:bg-fun-blue-500/30 rounded-full flex items-center justify-center">
@@ -318,6 +325,7 @@ function Checkout() {
               )}
 
               {/* Delivery Method */}
+              {!onlyDigital && (
               <div className="bg-white card--white dark:bg-fun-blue-800 rounded-2xl shadow-lg border border-gray-200 dark:border-fun-blue-600 p-6">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 bg-orange-100 dark:bg-orange-900 rounded-full flex items-center justify-center">
@@ -349,6 +357,7 @@ function Checkout() {
                   </span>
                 </div>
               </div>
+              )}
             </div>
 
             {/* Right Column - Payment Summary */}
@@ -398,6 +407,7 @@ function Checkout() {
                   </div>
 
                   {/* Delivery Cost */}
+                  {!onlyDigital && (
                   <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-fun-blue-600">
                     <span className="text-gray-600 dark:text-blog-white font-medium">
                       <FormattedMessage
@@ -414,6 +424,7 @@ function Checkout() {
                       )}
                     </span>
                   </div>
+                  )}
 
                   {/* Promo code */}
                   <PromoCodeField applied={promo} onApply={setPromo} check={checkPromo} disabled={isProcessing || !cartItems || cartItems.length === 0} />
@@ -441,6 +452,25 @@ function Checkout() {
                   </div>
                 </div>
 
+                {/* Withdrawal waiver: only when the cart has a download */}
+                {hasDigital && (
+                  <label className="flex items-start gap-3 mb-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-inset)] p-4 text-sm text-[var(--text-primary)] font-poppins cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={withdrawalWaiver}
+                      onChange={(e) => setWithdrawalWaiver(e.target.checked)}
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--accent-ink)]"
+                    />
+                    <span>
+                      <FormattedMessage
+                        id="checkout-withdrawal-waiver"
+                        description="Checkbox the buyer must tick before buying a download (EU digital content rule)"
+                        defaultMessage="I want my download straight away. I agree that it starts before the 14-day withdrawal period ends, and I understand that I lose my right of withdrawal once it starts."
+                      />
+                    </span>
+                  </label>
+                )}
+
                 {/* Payment Buttons */}
                 <div className="space-y-4">
                   {/* hCaptcha Widget - shown only when needed for anonymous checkout */}
@@ -459,7 +489,7 @@ function Checkout() {
                   {/* Stripe Payment Button */}
                   <button
                     onClick={handleStripeCheckout}
-                    disabled={isProcessing || !cartItems || cartItems.length === 0 || (showCaptcha && !captchaToken)}
+                    disabled={isProcessing || !cartItems || cartItems.length === 0 || (showCaptcha && !captchaToken) || waiverMissing}
                     className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 hover:brightness-110 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105 disabled:transform-none"
                   >
                     <div className="flex items-center justify-center gap-3">
@@ -508,8 +538,9 @@ function Checkout() {
                     cartItems={cartItems}
                     deliveryOptionId={selectedDeliveryId || null}
                     promoCode={promo?.code}
-                    disabled={isProcessing || !cartItems || cartItems.length === 0}
-                    onSuccess={() => router.push('/success')}
+                    withdrawalWaiver={hasDigital ? withdrawalWaiver : undefined}
+                    disabled={isProcessing || !cartItems || cartItems.length === 0 || waiverMissing}
+                    onSuccess={() => router.push(hasDigital ? '/success?download=1' : '/success')}
                     currency="EUR"
                   />
                 </div>

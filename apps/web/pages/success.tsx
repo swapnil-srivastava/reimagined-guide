@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { FormattedMessage } from "react-intl";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { 
   faCheckCircle, 
   faHome, 
   faShoppingBag,
-  faEnvelope
+  faEnvelope,
+  faDownload
 } from "@fortawesome/free-solid-svg-icons";
 import type { NextPage } from 'next';
 
@@ -19,6 +21,9 @@ import { useAnonymousAuth } from "../lib/use-anonymous-auth";
 const Success: NextPage = () => {
   const { isAnonymous } = useAnonymousAuth();
   const [showConvertPrompt, setShowConvertPrompt] = useState(true);
+  // Set by checkout when the order has a download: the links come by email only
+  const router = useRouter();
+  const hasDownload = router.query.download === '1';
   
   return (
     <div className="font-poppins [&_button]:font-poppins min-h-screen bg-blog-white flex items-center justify-center p-4 text-blog-black">
@@ -72,6 +77,22 @@ const Success: NextPage = () => {
                   onCancel={() => setShowConvertPrompt(false)}
                   className="border border-hit-pink-200 dark:border-fun-blue-500"
                 />
+              </div>
+            )}
+
+            {/* Download notice: links are sent by email, never shown here */}
+            {hasDownload && (
+              <div className="bg-blue-50 rounded-xl p-4 mb-4 flex items-center gap-4">
+                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                  <FontAwesomeIcon icon={faDownload} className="w-6 h-6 text-blue-600" />
+                </div>
+                <p className="text-sm text-blue-700">
+                  <FormattedMessage
+                    id="success-download-email-notice"
+                    description="Success page: the download link for a digital product is sent by email"
+                    defaultMessage="Your download link is on its way to your email. It works 5 times and doesn't expire. Signed in? You'll also find it under My orders."
+                  />
+                </p>
               </div>
             )}
 

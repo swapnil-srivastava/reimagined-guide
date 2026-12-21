@@ -575,6 +575,162 @@
       "value": "Writing Tips"
     }
   ],
+  "admin-order-download-done": [
+    {
+      "type": 0,
+      "value": "Done."
+    }
+  ],
+  "admin-order-download-email": [
+    {
+      "type": 0,
+      "value": "Send to a different email"
+    }
+  ],
+  "admin-order-download-email-failed": [
+    {
+      "type": 0,
+      "value": "The links were renewed but the email didn't send. Try again."
+    }
+  ],
+  "admin-order-download-failed": [
+    {
+      "type": 0,
+      "value": "That didn't work. Try again."
+    }
+  ],
+  "admin-order-download-live": [
+    {
+      "type": 0,
+      "value": "Live"
+    }
+  ],
+  "admin-order-download-none": [
+    {
+      "type": 0,
+      "value": "This order has downloads but no links were made (the payment step failed to make them)."
+    }
+  ],
+  "admin-order-download-not-sent": [
+    {
+      "type": 0,
+      "value": "Email NOT sent to "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    }
+  ],
+  "admin-order-download-resend": [
+    {
+      "type": 0,
+      "value": "Resend links"
+    }
+  ],
+  "admin-order-download-resend-hint": [
+    {
+      "type": 0,
+      "value": "Sends new links; the old ones stop working. Leave the email empty to use the one above."
+    }
+  ],
+  "admin-order-download-revoked": [
+    {
+      "type": 0,
+      "value": "Off ("
+    },
+    {
+      "options": {
+        "dispute": {
+          "value": [
+            {
+              "type": 0,
+              "value": "dispute"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "by you"
+            }
+          ]
+        },
+        "refund": {
+          "value": [
+            {
+              "type": 0,
+              "value": "refund"
+            }
+          ]
+        }
+      },
+      "type": 5,
+      "value": "reason"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "admin-order-download-send-missing": [
+    {
+      "type": 0,
+      "value": "Make and send links"
+    }
+  ],
+  "admin-order-download-sent": [
+    {
+      "type": 0,
+      "value": "Emailed to "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    }
+  ],
+  "admin-order-download-turn-off": [
+    {
+      "type": 0,
+      "value": "Turn off"
+    }
+  ],
+  "admin-order-download-turn-on": [
+    {
+      "type": 0,
+      "value": "Turn on"
+    }
+  ],
+  "admin-order-download-used": [
+    {
+      "type": 1,
+      "value": "used"
+    },
+    {
+      "type": 0,
+      "value": " of "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": " downloads used"
+    }
+  ],
+  "admin-order-download-used-up": [
+    {
+      "type": 0,
+      "value": "Used up"
+    }
+  ],
+  "admin-order-downloads": [
+    {
+      "type": 0,
+      "value": "Downloads"
+    }
+  ],
   "admin-post-created-success": [
     {
       "type": 0,
@@ -1353,6 +1509,12 @@
       "value": "Continue Shopping"
     }
   ],
+  "cart-item-digital-download": [
+    {
+      "type": 0,
+      "value": "Digital download"
+    }
+  ],
   "cart-items-count": [
     {
       "type": 1,
@@ -1635,6 +1797,12 @@
       "value": "Complete verification above"
     }
   ],
+  "checkout-withdrawal-waiver": [
+    {
+      "type": 0,
+      "value": "I want my download straight away. I agree that it starts before the 14-day withdrawal period ends, and I understand that I lose my right of withdrawal once it starts."
+    }
+  ],
   "checkoutbutton-anonymous-checkout-info": [
     {
       "type": 0,
@@ -1887,6 +2055,140 @@
     {
       "type": 0,
       "value": "Doctor name"
+    }
+  ],
+  "download-button": [
+    {
+      "type": 0,
+      "value": "Download"
+    }
+  ],
+  "download-error-no-file": [
+    {
+      "type": 0,
+      "value": "The file isn't ready yet. Please try again later; nothing was counted."
+    }
+  ],
+  "download-error-not-found": [
+    {
+      "type": 0,
+      "value": "This download link isn't valid."
+    }
+  ],
+  "download-error-rate-limited": [
+    {
+      "type": 0,
+      "value": "Too many tries. Please wait a minute."
+    }
+  ],
+  "download-error-revoked": [
+    {
+      "type": 0,
+      "value": "This download is no longer available."
+    }
+  ],
+  "download-error-server": [
+    {
+      "type": 0,
+      "value": "Something went wrong. Please try again."
+    }
+  ],
+  "download-error-used-up": [
+    {
+      "type": 0,
+      "value": "All downloads of this link are used. Reply to your order email if you need another."
+    }
+  ],
+  "download-page-account-hint": [
+    {
+      "type": 0,
+      "value": "Signed in with the same email? Your downloads are also under "
+    },
+    {
+      "type": 1,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "download-page-invalid-body": [
+    {
+      "type": 0,
+      "value": "It may have been replaced by a newer link. Check your latest email, or reply to your order email for help."
+    }
+  ],
+  "download-page-invalid-title": [
+    {
+      "type": 0,
+      "value": "This link isn't valid"
+    }
+  ],
+  "download-page-kicker": [
+    {
+      "type": 0,
+      "value": "Your download"
+    }
+  ],
+  "download-page-left": [
+    {
+      "offset": 0,
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "No downloads left"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " download left"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " downloads left"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "left"
+    },
+    {
+      "type": 0,
+      "value": " of "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    }
+  ],
+  "download-page-my-orders": [
+    {
+      "type": 0,
+      "value": "My orders"
+    }
+  ],
+  "download-page-revoked": [
+    {
+      "type": 0,
+      "value": "This download is no longer available, for example because the order was refunded."
     }
   ],
   "dummylogin-email-label": [
@@ -2671,6 +2973,58 @@
       "value": "My Tutorial"
     }
   ],
+  "orders-download-left": [
+    {
+      "offset": 0,
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "no downloads left"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " download left"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " downloads left"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "left"
+    }
+  ],
+  "orders-download-revoked": [
+    {
+      "type": 0,
+      "value": "No longer available"
+    }
+  ],
+  "orders-downloads-title": [
+    {
+      "type": 0,
+      "value": "Your downloads"
+    }
+  ],
   "paypal-cancelled": [
     {
       "type": 0,
@@ -3271,6 +3625,40 @@
       "value": "Buy now"
     }
   ],
+  "product-detail-digital-badge": [
+    {
+      "type": 0,
+      "value": "Digital download"
+    },
+    {
+      "options": {
+        "none": {
+          "value": [
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "facts"
+            }
+          ]
+        }
+      },
+      "type": 5,
+      "value": "facts"
+    }
+  ],
+  "product-detail-digital-delivery": [
+    {
+      "type": 0,
+      "value": "After payment we email you a download link (5 downloads, no expiry). Signed in? It's also under My orders."
+    }
+  ],
   "product-detail-fetch-error": [
     {
       "type": 0,
@@ -3287,6 +3675,12 @@
     {
       "type": 0,
       "value": "In Stock"
+    }
+  ],
+  "product-detail-licence": [
+    {
+      "type": 0,
+      "value": "Licence:"
     }
   ],
   "product-detail-low-stock": [
@@ -3429,6 +3823,12 @@
       "value": "View full details"
     }
   ],
+  "product-quick-view-digital": [
+    {
+      "type": 0,
+      "value": "Digital download"
+    }
+  ],
   "product-quick-view-in-stock": [
     {
       "type": 0,
@@ -3479,6 +3879,116 @@
     {
       "type": 0,
       "value": "Product Created!!"
+    }
+  ],
+  "products-admin-digital-current": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " · uploaded "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "products-admin-digital-failed": [
+    {
+      "type": 0,
+      "value": "That didn't work ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": ")."
+    }
+  ],
+  "products-admin-digital-file": [
+    {
+      "type": 0,
+      "value": "File"
+    }
+  ],
+  "products-admin-digital-heading": [
+    {
+      "type": 0,
+      "value": "Download"
+    }
+  ],
+  "products-admin-digital-licence": [
+    {
+      "type": 0,
+      "value": "Licence (shown on the product page)"
+    }
+  ],
+  "products-admin-digital-licence-hint": [
+    {
+      "type": 0,
+      "value": "For example: personal use only, no resale."
+    }
+  ],
+  "products-admin-digital-no-file": [
+    {
+      "type": 0,
+      "value": "No file yet. Buyers can't download until you upload one."
+    }
+  ],
+  "products-admin-digital-save": [
+    {
+      "type": 0,
+      "value": "Save download settings"
+    }
+  ],
+  "products-admin-digital-saved": [
+    {
+      "type": 0,
+      "value": "Saved."
+    }
+  ],
+  "products-admin-digital-toggle": [
+    {
+      "type": 0,
+      "value": "Sell as a download (no stock, no delivery, quantity 1)"
+    }
+  ],
+  "products-admin-digital-too-big": [
+    {
+      "type": 0,
+      "value": "This file is "
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": ". The limit is 50 MB."
+    }
+  ],
+  "products-admin-digital-upload": [
+    {
+      "type": 0,
+      "value": "Up to 50 MB. A new file replaces the old one for every buyer, also on links already sent."
+    }
+  ],
+  "products-admin-digital-uploading": [
+    {
+      "type": 0,
+      "value": "Uploading…"
     }
   ],
   "products-category-label": [
@@ -4045,6 +4555,12 @@
     {
       "type": 0,
       "value": "Continue Shopping"
+    }
+  ],
+  "success-download-email-notice": [
+    {
+      "type": 0,
+      "value": "Your download link is on its way to your email. It works 5 times and doesn't expire. Signed in? You'll also find it under My orders."
     }
   ],
   "success-email-notice": [

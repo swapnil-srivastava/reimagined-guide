@@ -278,7 +278,7 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
         }
 
         // Check stock availability - let's be more lenient for testing
-        if (product.stock !== undefined && product.stock !== null && product.stock <= 0) {
+        if (product.kind !== 'digital' && product.stock !== undefined && product.stock !== null && product.stock <= 0) {
             toast.error(
                 intl.formatMessage({
                     id: "product-card-out-of-stock",
@@ -393,7 +393,7 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
                                     className="object-cover w-full h-48"
                                 />
                                 {/* Badge */}
-                                {(product?.stock === 0 || product?.stock === null) ? (
+                                {product?.kind !== 'digital' && (product?.stock === 0 || product?.stock === null) ? (
                                     <span className="absolute left-3 top-3 bg-red-500 text-white text-xs font-medium px-2 py-1 rounded-md shadow-lg z-20">Out of stock</span>
                                 ) : (product as any)?.isNew || new Date(product?.created_at).getTime() > Date.now() - (7 * 24 * 60 * 60 * 1000) ? (
                                     <span className="absolute left-3 top-3 bg-green-500 text-white text-xs font-medium px-2 py-1 rounded-md shadow-lg z-20">New</span>
@@ -454,15 +454,15 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
                                             active:scale-95
                                             ${addingToCart[product.id] 
                                                 ? 'bg-green-600 border-green-600 focus:ring-green-400' 
-                                                : !product.stock || product.stock <= 0 
+                                                : (product.kind !== 'digital' && (!product.stock || product.stock <= 0)) 
                                                     ? 'bg-gray-400 border-gray-400 focus:ring-gray-400' 
                                                     : 'bg-hit-pink-500 border-hit-pink-500 focus:ring-hit-pink-400 md:hover:bg-hit-pink-600'
                                             }
                                         `}
-                                        disabled={addingToCart[product.id] || !product.stock || product.stock <= 0}
+                                        disabled={addingToCart[product.id] || (product.kind !== 'digital' && (!product.stock || product.stock <= 0))}
                                         onClick={(e) => {
                                             e.stopPropagation();
-                                            if (!addingToCart[product.id] && product.stock && product.stock > 0) {
+                                            if (!addingToCart[product.id] && (product.kind === 'digital' || (product.stock && product.stock > 0))) {
                                                 handleAddProduct(product);
                                             }
                                         }}
@@ -476,7 +476,7 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
                                                 <FontAwesomeIcon icon={faCheck} className="text-sm" />
                                                 <FormattedMessage id="product-card-added" description="Added!" defaultMessage="Added!" />
                                             </>
-                                        ) : !product.stock || product.stock <= 0 ? (
+                                        ) : (product.kind !== 'digital' && (!product.stock || product.stock <= 0)) ? (
                                             <>
                                                 <FontAwesomeIcon icon={faCircleXmark} className="text-sm" />
                                                 <FormattedMessage id="product-card-out-of-stock" description="Out of Stock" defaultMessage="Out of Stock" />

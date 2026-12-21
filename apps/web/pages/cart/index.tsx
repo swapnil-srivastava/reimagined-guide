@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 // Components
 import CartPage from "../../components/CartPage";
 import { RootState } from "../../lib/interfaces/interface";
+import { isDigital } from "../../lib/product/digital";
 import { updateDeliveryCost, updateSubtotal, updateTax, updateTotalCost } from "../../redux/actions/actions";
 
 const Cart: NextPage = () => {
@@ -23,7 +24,10 @@ const Cart: NextPage = () => {
   const selectAddress = (state: RootState) => state.address;
   const { customerAddress } = useSelector(selectAddress);
 
-  const deliveryCost = useSelector((state: RootState) => state.deliveryType?.deliveryType?.deliveryOption?.deliveryPrice) || 0; // it need to zero otherwise total cost won"t be calcualted
+  const chosenDeliveryCost = useSelector((state: RootState) => state.deliveryType?.deliveryType?.deliveryOption?.deliveryPrice) || 0; // it need to zero otherwise total cost won"t be calcualted
+  // A cart of downloads only ships nothing, and the server charges no delivery for it
+  const onlyDigital = cartItems.length > 0 && cartItems.every((item) => isDigital(item));
+  const deliveryCost = onlyDigital ? 0 : chosenDeliveryCost;
 
   useEffect(() => {
       const subtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);

@@ -5,13 +5,17 @@ import { supaClient } from "../../supa-client";
 // Starts a card checkout for the given items. The server prices every item
 // from the products table; a signed-in buyer is attached from their session
 // token. Resolves once the browser is on its way to Stripe; throws on failure.
-export async function startCheckout(items: { id: string | number; quantity: number }[]): Promise<void> {
+export async function startCheckout(
+  items: { id: string | number; quantity: number }[],
+  options: { withdrawalWaiver?: boolean } = {}
+): Promise<void> {
   const {
     data: { session },
   } = await supaClient.auth.getSession();
+  // A rejected request (e.g. a download without the waiver) throws with the server's message
   const { data } = await axios.post(
     "/api/checkout",
-    { items },
+    { items, ...(options.withdrawalWaiver !== undefined ? { withdrawalWaiver: options.withdrawalWaiver } : {}) },
     {
       headers: {
         "Content-Type": "application/json",

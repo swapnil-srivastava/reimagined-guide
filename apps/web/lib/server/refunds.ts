@@ -1,4 +1,5 @@
 import type Stripe from "stripe";
+import { revokeOrderDownloads } from "./downloads";
 import { supaServerClient } from "../../supa-server-client";
 import type { Booking } from "../booking/types";
 import { customerEmail, orderNumber } from "../orders";
@@ -136,10 +137,18 @@ export async function recordRefund(input: RefundInput): Promise<void> {
       );
     }
     if ((result.links_revoked ?? 0) > 0) lines.push("Their booking link is switched off.");
+    // A retried event returns early above, so a failure here is reported, not thrown
+    try {
+      const downloadsOff = await revokeOrderDownloads(order.id, "refund");
+      if (downloadsOff > 0) lines.push(downloadsOff === 1 ? "Their download link is switched off." : `Their ${downloadsOff} download links are switched off.`);
+    } catch (revokeError) {
+      console.error(`Turning off downloads for order ${order.id} failed:`, revokeError);
+      lines.push("Turning off their download links FAILED: turn them off on the order page.");
+    }
   } else {
     lines.push(
       `Order ${number} was partly refunded: ${euro(refunded)} of ${euro(paid)} so far. It now shows as Partly refunded.`,
-      `Stock and bookings were not changed, because ${provider} doesn't say which items were refunded. Adjust stock on the products page if needed.`
+      `Stock, bookings and downloads were not changed, because ${provider} doesn't say which items were refunded. Adjust stock on the products page, and turn off a refunded download on the order page, if needed.`
     );
   }
 
@@ -153,9 +162,7 @@ export async function recordRefund(input: RefundInput): Promise<void> {
       ["Payment", `${paymentRef} (${provider})`],
     ],
     button:
-      result.status === "refunded"
-        ? { label: "Open order", href: `${SITE_URL}/admin/orders/${order.id}` }
-        : { label: "Open products", href: `${SITE_URL}/admin/products` },
+      { label: "Open order", href: `${SITE_URL}/admin/orders/${order.id}` },
   });
 }
 

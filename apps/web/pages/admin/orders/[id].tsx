@@ -11,6 +11,7 @@ import Metatags from "../../../components/Metatags";
 import OrderItems from "../../../components/OrderItems";
 import AdminGate, { ListSkeleton, NotAdmin } from "../../../components/admin/AdminGate";
 import { Panel } from "../../../components/booking/admin/ui";
+import OrderDownloads from "../../../components/admin/OrderDownloads";
 import { supaClient } from "../../../supa-client";
 import { dayLabel, inZone, timeLabel } from "../../../lib/booking/format";
 import {
@@ -234,6 +235,8 @@ function OrderDetail() {
       <Panel title={intl.formatMessage(m.items)}>
         <OrderItems order={order} />
       </Panel>
+
+      <OrderDownloads orderId={order.id} hasDigital={order.metadata?.has_digital === true} />
 
       <Panel title={intl.formatMessage(m.details)}>
         <dl className="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-x-4 gap-y-1 sm:gap-y-3 text-sm">

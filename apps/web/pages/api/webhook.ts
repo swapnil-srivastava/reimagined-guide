@@ -4,6 +4,7 @@ import Stripe from 'stripe';
 import { NextApiRequest, NextApiResponse } from 'next';
 import * as postmark from "postmark";
 import { supaServerClient } from '../../supa-server-client';
+import { grantOrderDownloads } from '../../lib/server/downloads';
 import { 
   OrderType, 
   OrderItemData, 
@@ -172,6 +173,11 @@ const handler = async (
           customer_email: customerEmail,
           is_anonymous: isAnonymousOrder,
         };
+        // Saved for the EU withdrawal rule on digital content (see /api/checkout)
+        if (sessionMetadata.has_digital === 'true') {
+          orderMetadata.has_digital = true;
+          orderMetadata.withdrawal_waiver = sessionMetadata.withdrawal_waiver || null;
+        }
         if (discount > 0) {
           orderMetadata.discount = discount;
           if (promoCode) orderMetadata.promo_code = promoCode;
@@ -281,6 +287,17 @@ const handler = async (
             console.log('Order items created and stock updated');
             if (stockShortfalls.length > 0) {
               console.warn(`⚠️ Order ${orderData.id} oversold:`, stockShortfalls);
+            }
+
+            // Download links for digital products, by email. Never fails the
+            // webhook: the order is saved, and the admin can send the links
+            // from the order page (grantOrderDownloads is safe to repeat).
+            if (sessionMetadata.has_digital === 'true') {
+              try {
+                await grantOrderDownloads(orderData.id, { email: customerEmail || null, userId });
+              } catch (grantError) {
+                console.error(`❌ Download links for order ${orderData.id} failed:`, grantError);
+              }
             }
           }
         }

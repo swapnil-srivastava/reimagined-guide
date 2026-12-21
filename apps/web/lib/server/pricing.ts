@@ -52,6 +52,8 @@ export interface PricedItem {
   quantity: number;
   /** Unit price in euros, from the products table */
   price: number;
+  /** A downloadable file: no stock, no delivery, always quantity 1 */
+  digital: boolean;
 }
 
 export interface PricedCart {
@@ -60,7 +62,13 @@ export interface PricedCart {
   tax: number;
   delivery: number;
   total: number;
+  /** At least one downloadable product: the buyer must waive the 14-day withdrawal right */
+  hasDigital: boolean;
 }
+
+/** Shown when a cart with a download is sent without the withdrawal waiver */
+export const WAIVER_REQUIRED_MESSAGE =
+  "Please confirm that the download starts straight away and that you lose your 14-day right of withdrawal.";
 
 /** Thrown for requests the caller can fix; the message is safe to show */
 export class PricingError extends Error {}
@@ -102,7 +110,7 @@ export async function priceCart(
 
   const { data: products, error } = await supaServerClient
     .from("products")
-    .select("id, name, description, image_url, price, stock")
+    .select("id, name, description, image_url, price, stock, kind")
     .in(
       "id",
       requested.map((item) => item.id)
@@ -113,7 +121,8 @@ export async function priceCart(
   const items: PricedItem[] = requested.map(({ id, quantity }) => {
     const product = products?.find((p) => p.id === id);
     if (!product) throw new PricingError("A product in your cart is no longer available");
-    if (product.stock < quantity) {
+    const digital = product.kind === "digital";
+    if (!digital && product.stock < quantity) {
       throw new PricingError(`Only ${product.stock} of ${product.name} left in stock`);
     }
     return {
@@ -121,13 +130,17 @@ export async function priceCart(
       name: product.name,
       description: product.description || "",
       image_url: product.image_url,
-      quantity,
+      // One copy of a file is all anyone needs
+      quantity: digital ? 1 : quantity,
       price: Number(product.price),
+      digital,
     };
   });
+  const hasDigital = items.some((item) => item.digital);
 
   let delivery = 0;
-  if (deliveryOptionId) {
+  // Nothing to ship when every item is a download
+  if (deliveryOptionId && items.some((item) => !item.digital)) {
     const option = deliveryOptions.find((o) => o.id === deliveryOptionId);
     if (!option) throw new PricingError("Unknown delivery option");
     delivery = option.deliveryPrice;
@@ -137,5 +150,5 @@ export async function priceCart(
   const tax = round2(subtotal * TAX_RATE);
   const total = round2(subtotal + tax + delivery);
 
-  return { items, subtotal, tax, delivery, total };
+  return { items, subtotal, tax, delivery, total, hasDigital };
 }

@@ -11,6 +11,7 @@ import Metatags from "../../components/Metatags";
 import { supaClient } from "../../supa-client";
 import { Button, ChipGroup, Field, Notice, Panel, Pill, inputClass } from "../../components/booking/admin/ui";
 import { formatEuro } from "../../lib/orders";
+import DigitalFilePanel from "../../components/admin/DigitalFilePanel";
 import {
   FieldError,
   MAX_DESCRIPTION,
@@ -403,6 +404,7 @@ function ProductItem({
         )}
       </div>
       {editing && <EditForm product={product} onClose={onClose} onRefresh={onRefresh} onDirty={onDirty} onSaved={onSaved} onGone={onGone} />}
+      {editing && <DigitalFilePanel productId={product.id} />}
     </article>
   );
 }
