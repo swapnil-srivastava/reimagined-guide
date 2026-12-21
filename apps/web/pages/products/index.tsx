@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { useSelector } from "react-redux";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faShoppingCart, faFilter, faSearch } from "@fortawesome/free-solid-svg-icons";
@@ -32,6 +33,14 @@ const Products: NextPage = () => {
   const [filterCategory, setFilterCategory] = useState<string>("all");
   const [priceRange, setPriceRange] = useState<string>("all");
   const [showFilters, setShowFilters] = useState<boolean>(false);
+  const router = useRouter();
+
+  // /products?category=downloads (the links page) opens with downloads only
+  useEffect(() => {
+    if (router.isReady && router.query.category === 'downloads') {
+      setFilterCategory('downloads');
+    }
+  }, [router.isReady, router.query.category]);
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -73,6 +82,8 @@ const Products: NextPage = () => {
           filteredProducts = filteredProducts.filter(product => {
             const productText = `${product.name} ${product.description}`.toLowerCase();
             switch (filterCategory) {
+              case 'downloads':
+                return product.kind === 'digital';
               case 'electronics': 
                 return productText.includes('electronic') || productText.includes('device') || 
                        productText.includes('tech') || productText.includes('digital');
@@ -240,14 +251,12 @@ const Products: NextPage = () => {
               <div className="flex flex-wrap gap-4 items-center">
                 {/* Toggle Filters Button */}
                 <button
+                  type="button"
+                  aria-expanded={showFilters}
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     setShowFilters(!showFilters);
-                  }}
-                  onTouchEnd={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
                   }}
                   className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-black active:bg-gray-50 dark:active:bg-gray-600 focus:ring-2 focus:ring-blue-500 shadow-md dark:shadow-lg dark:shadow-black/20 transition-all duration-200 cursor-pointer touch-manipulation md:hover:bg-gray-50 md:dark:hover:bg-fun-blue-600 md:hover:shadow-lg"
                 >
@@ -293,6 +302,9 @@ const Products: NextPage = () => {
                     >
                       <option value="all">
                         {intl.formatMessage({ id: "products-filter-all", defaultMessage: "All Categories" })}
+                      </option>
+                      <option value="downloads">
+                        {intl.formatMessage({ id: "products-filter-downloads", defaultMessage: "Digital downloads" })}
                       </option>
                       <option value="electronics">
                         {intl.formatMessage({ id: "products-filter-electronics", defaultMessage: "Electronics" })}
@@ -346,10 +358,6 @@ const Products: NextPage = () => {
                         setFilterCategory('all');
                         setPriceRange('all');
                         setSearchTerm('');
-                      }}
-                      onTouchEnd={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
                       }}
                       className="w-full px-4 py-2 bg-red-500 text-white rounded-lg font-medium transition-colors shadow-md active:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 touch-manipulation md:hover:bg-red-600 md:hover:shadow-lg"
                     >

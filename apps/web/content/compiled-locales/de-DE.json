@@ -1521,6 +1521,12 @@
       "value": "Gesamt:"
     }
   ],
+  "checkout-withdrawal-waiver": [
+    {
+      "type": 0,
+      "value": "Ich möchte meinen Download sofort erhalten. Ich stimme zu, dass die Lieferung vor Ablauf der 14-tägigen Widerrufsfrist beginnt, und mir ist bekannt, dass ich mein Widerrufsrecht damit verliere."
+    }
+  ],
   "checkoutbutton-login-required": [
     {
       "type": 0,
@@ -2181,6 +2187,34 @@
     {
       "type": 0,
       "value": "Bevorstehende Ereignisse"
+    }
+  ],
+  "links-digital-downloads-buy": [
+    {
+      "type": 0,
+      "value": "Kaufen "
+    },
+    {
+      "type": 1,
+      "value": "price"
+    }
+  ],
+  "links-digital-downloads-description": [
+    {
+      "type": 0,
+      "value": "Wallpaper & Dateien, direkt in dein Postfach"
+    }
+  ],
+  "links-digital-downloads-see-all": [
+    {
+      "type": 0,
+      "value": "Alle Downloads ansehen"
+    }
+  ],
+  "links-digital-downloads-title": [
+    {
+      "type": 0,
+      "value": "Digitale Downloads"
     }
   ],
   "load_more_button": [
@@ -3009,6 +3043,12 @@
     {
       "type": 0,
       "value": "Kleidung"
+    }
+  ],
+  "products-filter-downloads": [
+    {
+      "type": 0,
+      "value": "Digitale Downloads"
     }
   ],
   "products-filter-electronics": [

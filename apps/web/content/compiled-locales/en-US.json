@@ -2965,6 +2965,34 @@
       "value": "Next.js • React • Spring Boot • Kafka • GCP • Azure • AWS"
     }
   ],
+  "links-digital-downloads-buy": [
+    {
+      "type": 0,
+      "value": "Buy "
+    },
+    {
+      "type": 1,
+      "value": "price"
+    }
+  ],
+  "links-digital-downloads-description": [
+    {
+      "type": 0,
+      "value": "Wallpapers & files, sent to your inbox"
+    }
+  ],
+  "links-digital-downloads-see-all": [
+    {
+      "type": 0,
+      "value": "See all downloads"
+    }
+  ],
+  "links-digital-downloads-title": [
+    {
+      "type": 0,
+      "value": "Digital Downloads"
+    }
+  ],
   "links-email-input-label": [
     {
       "type": 0,
@@ -4177,6 +4205,12 @@
     {
       "type": 0,
       "value": "Clothing"
+    }
+  ],
+  "products-filter-downloads": [
+    {
+      "type": 0,
+      "value": "Digital downloads"
     }
   ],
   "products-filter-electronics": [

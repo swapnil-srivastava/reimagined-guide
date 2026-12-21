@@ -14,6 +14,7 @@ import {
   faLink,
   faPlayCircle,
   faShoppingCart,
+  faDownload,
 } from "@fortawesome/free-solid-svg-icons";
 import { faGithub, faInstagram, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { supaClient } from "../supa-client";
@@ -39,6 +40,8 @@ interface PageStats {
 const KNOWN_LINKS: { id: string; name: string; icon: IconDefinition }[] = [
   { id: "consultation", name: "Book 1:1 Call", icon: faCalendarCheck },
   { id: "website-pricing", name: "Website Development", icon: faBriefcase },
+  { id: "digital-downloads", name: "Digital Downloads", icon: faDownload },
+  { id: "digital-downloads-buy", name: "Digital Downloads: Buy", icon: faDownload },
   { id: "affiliate-gear", name: "My Tech Gear", icon: faShoppingCart },
   { id: "youtube-latest", name: "Latest YouTube Video", icon: faPlayCircle },
   { id: "social_linkedin", name: "LinkedIn", icon: faLinkedin },

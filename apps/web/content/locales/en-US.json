@@ -741,5 +741,10 @@
   "admin-order-line-refund-failed": "{error, select, provider_failed {Stripe or PayPal refused the refund. Nothing was refunded; try again or check their dashboard.} already_refunded {This product was already refunded.} nothing_left {Nothing is left to refund on this order.} order_closed {This order is refunded or disputed, so it can't be refunded by product.} other {That didn't work. Try again.}}",
   "admin-order-line-refunded": "Refunded {amount}",
   "admin-order-line-refunds": "Refund a product",
-  "admin-order-line-refunds-hint": "Gives back this product's share of the payment, tax included and delivery not. A shipped product goes back into stock and a download is switched off."
+  "admin-order-line-refunds-hint": "Gives back this product's share of the payment, tax included and delivery not. A shipped product goes back into stock and a download is switched off.",
+  "links-digital-downloads-title": "Digital Downloads",
+  "links-digital-downloads-description": "Wallpapers & files, sent to your inbox",
+  "products-filter-downloads": "Digital downloads",
+  "links-digital-downloads-see-all": "See all downloads",
+  "links-digital-downloads-buy": "Buy {price}"
 }

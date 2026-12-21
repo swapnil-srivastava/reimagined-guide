@@ -7,6 +7,8 @@ import { GetStaticProps } from 'next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import CheckoutButton from '../components/CheckoutButton';
 import { recordLinkClick, recordPageView } from '../lib/pageEvents';
+import { createClient } from '@supabase/supabase-js';
+import { formatFileSize } from '../lib/product/digital';
 import {
   faCalendarCheck,
   faShoppingCart,
@@ -15,6 +17,7 @@ import {
   faEnvelope,
   faArrowRight,
   faExternalLinkAlt,
+  faDownload,
 } from '@fortawesome/free-solid-svg-icons';
 import {
   faLinkedin,
@@ -36,8 +39,17 @@ interface LinkItem {
   isPrimary: boolean;
 }
 
+interface DigitalProduct {
+  id: string;
+  name: string;
+  price: number;
+  file_format: string | null;
+  file_size_bytes: number | null;
+}
+
 interface LinksPageProps {
   locale: string;
+  digitalProducts: DigitalProduct[];
 }
 
 // ============================================================================
@@ -63,6 +75,15 @@ const LINKS: LinkItem[] = [
     description: 'Custom website solutions & pricing',
     url: '/pricing',
     icon: faBriefcase,
+    isAffiliate: false,
+    isPrimary: false,
+  },
+  {
+    id: 'digital-downloads',
+    title: 'Digital Downloads',
+    description: 'Wallpapers & files, sent to your inbox',
+    url: '/products?category=downloads',
+    icon: faDownload,
     isAffiliate: false,
     isPrimary: false,
   },
@@ -204,10 +225,32 @@ const trackLinkClick = (linkId: string) => {
 // SSG: STATIC SITE GENERATION
 // ============================================================================
 
+// Downloads you can buy straight from this page. Read at build time and
+// every hour after (revalidate), so a new download shows within the hour.
+async function loadDigitalProducts(): Promise<DigitalProduct[]> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return [];
+  try {
+    const { data, error } = await createClient(url, key, { auth: { persistSession: false } })
+      .from('products')
+      .select('id, name, price, file_format, file_size_bytes')
+      .eq('kind', 'digital')
+      .order('created_at', { ascending: false })
+      .limit(3);
+    if (error) throw error;
+    return (data ?? []) as DigitalProduct[];
+  } catch (error) {
+    console.error('links: digital products not loaded', error);
+    return [];
+  }
+}
+
 export const getStaticProps: GetStaticProps<LinksPageProps> = async ({ locale }) => {
   return {
     props: {
       locale: locale || 'en-US',
+      digitalProducts: await loadDigitalProducts(),
     },
     revalidate: 3600, // Revalidate every hour for fresh content
   };
@@ -217,7 +260,7 @@ export const getStaticProps: GetStaticProps<LinksPageProps> = async ({ locale })
 // COMPONENT
 // ============================================================================
 
-export default function LinksPage({ locale }: LinksPageProps) {
+export default function LinksPage({ locale, digitalProducts = [] }: LinksPageProps) {
   // en-US is the default locale and has no prefix
   const pageUrl = `https://swapnilsrivastava.eu${locale && locale !== 'en-US' ? `/${locale}` : ''}/links`;
   const intl = useIntl();
@@ -449,6 +492,19 @@ export default function LinksPage({ locale }: LinksPageProps) {
                     <CheckoutButton priceId={'price_1PepBzRomQdDoc7IMPkYqS78'} />
                   </div>
                 </div>
+              );
+            }
+
+            // Downloads: buy straight from here, the same way as the 1:1 call
+            // (captcha, guest account, Stripe). Priced on the server.
+            if (link.id === 'digital-downloads' && digitalProducts.length > 0) {
+              return (
+                <DigitalDownloadsCard
+                  key={link.id}
+                  link={link}
+                  products={digitalProducts}
+                  delayMs={index * 100}
+                />
               );
             }
 
@@ -705,5 +761,92 @@ export default function LinksPage({ locale }: LinksPageProps) {
         </p>
       </main>
     </>
+  );
+}
+
+// ============================================================================
+// DIGITAL DOWNLOADS CARD
+// ============================================================================
+
+function DigitalDownloadsCard({ link, products, delayMs }: { link: LinkItem; products: DigitalProduct[]; delayMs: number }) {
+  return (
+    <div
+      className="flex flex-col gap-3 w-full p-4 rounded-xl drop-shadow-lg bg-white card--white text-blog-black"
+      style={{ animationDelay: `${delayMs}ms` }}
+    >
+      <div className="flex items-center gap-4">
+        <div className="flex items-center justify-center w-12 h-12 rounded-full flex-shrink-0 bg-fun-blue-100 text-fun-blue-600">
+          <FontAwesomeIcon icon={link.icon} className="w-5 h-5" />
+        </div>
+        <div className="flex-1 text-left">
+          <h2 className="font-semibold text-base">
+            <FormattedMessage id={`links-${link.id}-title`} description={`Link title for ${link.id}`} defaultMessage={link.title} />
+          </h2>
+          <p className="text-sm text-gray-600">
+            <FormattedMessage id={`links-${link.id}-description`} description={`Link description for ${link.id}`} defaultMessage={link.description} />
+          </p>
+        </div>
+      </div>
+
+      {products.map((product) => (
+        <DigitalBuyRow key={product.id} product={product} />
+      ))}
+
+      <Link
+        href={link.url}
+        onClick={() => trackLinkClick(link.id)}
+        className="self-start inline-flex items-center gap-2 text-sm font-medium underline underline-offset-2 py-2"
+      >
+        <FormattedMessage id="links-digital-downloads-see-all" description="Link from the links page to all downloads in the shop" defaultMessage="See all downloads" />
+        <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3" />
+      </Link>
+    </div>
+  );
+}
+
+function DigitalBuyRow({ product }: { product: DigitalProduct }) {
+  const intl = useIntl();
+  const [waiver, setWaiver] = useState(false);
+  const price = intl.formatNumber(product.price, { style: 'currency', currency: 'EUR' });
+  const facts = [product.file_format, formatFileSize(product.file_size_bytes)].filter(Boolean).join(' · ');
+  const tickId = `links-waiver-${product.id}`;
+
+  return (
+    <div className="rounded-lg border border-gray-200 p-3 flex flex-col gap-2">
+      <div className="flex items-baseline justify-between gap-3">
+        <Link href={`/product-detail/${product.id}`} className="font-medium hover:underline underline-offset-2">
+          {product.name}
+        </Link>
+        <span className="font-semibold whitespace-nowrap">{price}</span>
+      </div>
+      {facts && <p className="text-xs text-gray-600">{facts}</p>}
+      <label htmlFor={tickId} className="flex items-start gap-2 text-xs text-gray-700 cursor-pointer">
+        <input
+          id={tickId}
+          type="checkbox"
+          checked={waiver}
+          onChange={(e) => setWaiver(e.target.checked)}
+          className="mt-0.5 h-5 w-5 flex-shrink-0 accent-fun-blue-600"
+        />
+        <span>
+          <FormattedMessage
+            id="checkout-withdrawal-waiver"
+            description="Checkbox the buyer must tick before buying a download (EU digital content rule)"
+            defaultMessage="I want my download straight away. I agree that it starts before the 14-day withdrawal period ends, and I understand that I lose my right of withdrawal once it starts."
+          />
+        </span>
+      </label>
+      <div className="w-full" onClickCapture={() => waiver && trackLinkClick('digital-downloads-buy')}>
+        <CheckoutButton
+          items={[{ id: product.id, quantity: 1 }]}
+          withdrawalWaiver={waiver}
+          disabled={!waiver}
+          text={intl.formatMessage(
+            { id: 'links-digital-downloads-buy', description: 'Buy button for a download on the links page', defaultMessage: 'Buy {price}' },
+            { price }
+          )}
+        />
+      </div>
+    </div>
   );
 }
