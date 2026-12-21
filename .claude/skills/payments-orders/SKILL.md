@@ -18,6 +18,8 @@ live keys is a deferred go-live task; don't do it unasked.
 | PayPal create / capture / webhook | `pages/api/paypal-checkout.ts`, `paypal-capture.ts`, `paypal-webhook.ts`, `lib/server/paypal.ts` |
 | Save order items + lower stock (one RPC) | `lib/server/stock.ts` → `save_order_items` |
 | Refunds (full: Refunded + restock once + cancel upcoming calls) | `lib/server/refunds.ts` |
+| Refund one product (admin button; amount from `lib/lineRefund.ts`, provider calls behind `lib/server/paymentRefunds.ts`) | `lib/server/lineRefunds.ts`, `pages/api/admin/refund-line.ts`, `components/admin/OrderLineRefunds.tsx` |
+| Digital downloads (grants, emails, revoke on refund) | `lib/server/downloads.ts` |
 | Disputes (Stripe + PayPal) | `lib/server/disputes.ts` |
 | Promo codes (validated against Stripe promotion codes) | `lib/server/promo.ts`, `pages/api/promo-code.ts`, `components/PromoCodeField.tsx` |
 | Orders UI | `pages/orders.tsx`, `pages/admin/orders/`, `components/AdminOrdersCard.tsx` |

@@ -77,5 +77,21 @@ export interface PaypalCapture {
   amount: { value: string; currency_code: string };
 }
 
+export interface PaypalRefund {
+  id: string;
+  status: string;
+}
+
+/**
+ * Refunds part of a capture. PayPal-Request-Id makes a retry with the same key
+ * return the first refund instead of refunding again.
+ */
+export const refundPaypalCapture = (captureId: string, amount: number, requestId: string, note: string) =>
+  paypalFetch<PaypalRefund>(`/v2/payments/captures/${encodeURIComponent(captureId)}/refund`, {
+    method: "POST",
+    headers: { "PayPal-Request-Id": requestId, Prefer: "return=representation" },
+    body: JSON.stringify({ amount: { value: amount.toFixed(2), currency_code: "EUR" }, note_to_payer: note.slice(0, 255) }),
+  });
+
 export const getPaypalCapture = (captureId: string) =>
   paypalFetch<PaypalCapture>(`/v2/payments/captures/${encodeURIComponent(captureId)}`);

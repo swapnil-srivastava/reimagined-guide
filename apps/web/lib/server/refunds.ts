@@ -146,9 +146,22 @@ export async function recordRefund(input: RefundInput): Promise<void> {
       lines.push("Turning off their download links FAILED: turn them off on the order page.");
     }
   } else {
+    // Refunds made with the per-product Refund button already emailed the
+    // admin and handled stock and downloads; only a refund made elsewhere
+    // (the Stripe or PayPal dashboard) needs this email.
+    const { data: refundedLines } = await supaServerClient
+      .from("order_items")
+      .select("refunded_amount")
+      .eq("order_id", order.id)
+      .not("refunded_at", "is", null);
+    const byLine = (refundedLines ?? []).reduce((sum, l) => sum + Number(l.refunded_amount ?? 0), 0);
+    if (Math.abs(byLine - refunded) < 0.01) {
+      console.log(`Refund for order ${order.id}: made per product on the site`);
+      return;
+    }
     lines.push(
       `Order ${number} was partly refunded: ${euro(refunded)} of ${euro(paid)} so far. It now shows as Partly refunded.`,
-      `Stock, bookings and downloads were not changed, because ${provider} doesn't say which items were refunded. Adjust stock on the products page, and turn off a refunded download on the order page, if needed.`
+      `Stock, bookings and downloads were not changed, because ${provider} doesn't say which items were refunded. To refund one product with its stock and download handled, use Refund on the order page instead. For this refund, adjust stock on the products page and turn off a refunded download on the order page, if needed.`
     );
   }
 

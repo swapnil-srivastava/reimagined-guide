@@ -731,6 +731,142 @@
       "value": "Downloads"
     }
   ],
+  "admin-order-line-refund": [
+    {
+      "type": 0,
+      "value": "Refund "
+    },
+    {
+      "type": 1,
+      "value": "amount"
+    }
+  ],
+  "admin-order-line-refund-cancel": [
+    {
+      "type": 0,
+      "value": "Cancel"
+    }
+  ],
+  "admin-order-line-refund-confirm": [
+    {
+      "type": 0,
+      "value": "Yes, refund "
+    },
+    {
+      "type": 1,
+      "value": "amount"
+    },
+    {
+      "type": 0,
+      "value": " to the "
+    },
+    {
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "card"
+            }
+          ]
+        },
+        "paypal": {
+          "value": [
+            {
+              "type": 0,
+              "value": "PayPal account"
+            }
+          ]
+        }
+      },
+      "type": 5,
+      "value": "provider"
+    }
+  ],
+  "admin-order-line-refund-done": [
+    {
+      "type": 0,
+      "value": "Refunded "
+    },
+    {
+      "type": 1,
+      "value": "amount"
+    },
+    {
+      "type": 0,
+      "value": ". The order shows as Partly refunded once Stripe or PayPal confirms it, usually within a minute."
+    }
+  ],
+  "admin-order-line-refund-failed": [
+    {
+      "options": {
+        "already_refunded": {
+          "value": [
+            {
+              "type": 0,
+              "value": "This product was already refunded."
+            }
+          ]
+        },
+        "nothing_left": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Nothing is left to refund on this order."
+            }
+          ]
+        },
+        "order_closed": {
+          "value": [
+            {
+              "type": 0,
+              "value": "This order is refunded or disputed, so it can't be refunded by product."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "That didn't work. Try again."
+            }
+          ]
+        },
+        "provider_failed": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Stripe or PayPal refused the refund. Nothing was refunded; try again or check their dashboard."
+            }
+          ]
+        }
+      },
+      "type": 5,
+      "value": "error"
+    }
+  ],
+  "admin-order-line-refunded": [
+    {
+      "type": 0,
+      "value": "Refunded "
+    },
+    {
+      "type": 1,
+      "value": "amount"
+    }
+  ],
+  "admin-order-line-refunds": [
+    {
+      "type": 0,
+      "value": "Refund a product"
+    }
+  ],
+  "admin-order-line-refunds-hint": [
+    {
+      "type": 0,
+      "value": "Gives back this product's share of the payment, tax included and delivery not. A shipped product goes back into stock and a download is switched off."
+    }
+  ],
   "admin-post-created-success": [
     {
       "type": 0,
