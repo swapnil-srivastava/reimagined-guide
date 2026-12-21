@@ -1521,6 +1521,12 @@
       "value": "Total :"
     }
   ],
+  "checkout-withdrawal-waiver": [
+    {
+      "type": 0,
+      "value": "Je veux mon téléchargement tout de suite. J'accepte qu'il commence avant la fin du délai de rétractation de 14 jours et je comprends que je perds mon droit de rétractation dès qu'il commence."
+    }
+  ],
   "checkoutbutton-login-required": [
     {
       "type": 0,
@@ -2183,10 +2189,26 @@
       "value": "Événements à Venir"
     }
   ],
+  "links-digital-downloads-buy": [
+    {
+      "type": 0,
+      "value": "Acheter "
+    },
+    {
+      "type": 1,
+      "value": "price"
+    }
+  ],
   "links-digital-downloads-description": [
     {
       "type": 0,
       "value": "Fonds d'écran et fichiers, envoyés dans votre boîte mail"
+    }
+  ],
+  "links-digital-downloads-see-all": [
+    {
+      "type": 0,
+      "value": "Voir tous les téléchargements"
     }
   ],
   "links-digital-downloads-title": [

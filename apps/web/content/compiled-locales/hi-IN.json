@@ -1517,6 +1517,12 @@
       "value": "कुल:"
     }
   ],
+  "checkout-withdrawal-waiver": [
+    {
+      "type": 0,
+      "value": "मुझे अपना डाउनलोड तुरंत चाहिए। मैं सहमत हूँ कि यह 14 दिन की वापसी अवधि खत्म होने से पहले शुरू होगा, और मैं समझता/समझती हूँ कि शुरू होते ही मेरा वापसी का अधिकार खत्म हो जाएगा।"
+    }
+  ],
   "checkoutbutton-login-required": [
     {
       "type": 0,
@@ -2179,10 +2185,26 @@
       "value": "आगामी कार्यक्रम"
     }
   ],
+  "links-digital-downloads-buy": [
+    {
+      "type": 0,
+      "value": "खरीदें "
+    },
+    {
+      "type": 1,
+      "value": "price"
+    }
+  ],
   "links-digital-downloads-description": [
     {
       "type": 0,
       "value": "वॉलपेपर और फ़ाइलें, सीधे आपके ईमेल में"
+    }
+  ],
+  "links-digital-downloads-see-all": [
+    {
+      "type": 0,
+      "value": "सभी डाउनलोड देखें"
     }
   ],
   "links-digital-downloads-title": [

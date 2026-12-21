@@ -744,5 +744,7 @@
   "admin-order-line-refunds-hint": "Gives back this product's share of the payment, tax included and delivery not. A shipped product goes back into stock and a download is switched off.",
   "links-digital-downloads-title": "Digital Downloads",
   "links-digital-downloads-description": "Wallpapers & files, sent to your inbox",
-  "products-filter-downloads": "Digital downloads"
+  "products-filter-downloads": "Digital downloads",
+  "links-digital-downloads-see-all": "See all downloads",
+  "links-digital-downloads-buy": "Buy {price}"
 }

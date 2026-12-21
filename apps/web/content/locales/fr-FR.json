@@ -595,5 +595,8 @@
   "userprofile-anonymous-user": "Utilisateur Anonyme",
   "links-digital-downloads-title": "Téléchargements numériques",
   "links-digital-downloads-description": "Fonds d'écran et fichiers, envoyés dans votre boîte mail",
-  "products-filter-downloads": "Téléchargements numériques"
+  "products-filter-downloads": "Téléchargements numériques",
+  "links-digital-downloads-see-all": "Voir tous les téléchargements",
+  "links-digital-downloads-buy": "Acheter {price}",
+  "checkout-withdrawal-waiver": "Je veux mon téléchargement tout de suite. J'accepte qu'il commence avant la fin du délai de rétractation de 14 jours et je comprends que je perds mon droit de rétractation dès qu'il commence."
 }

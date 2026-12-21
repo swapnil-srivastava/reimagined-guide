@@ -21,7 +21,12 @@ const stripePromise = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
 interface CheckoutButtonProps {
   // A Stripe price listed in SERVICE_PACKAGES (lib/server/pricing.ts), which
   // also holds the package's name and id
-  priceId: string;
+  priceId?: string;
+  // Or products from the products table, priced on the server (no Stripe
+  // price needed). A download also needs the buyer's withdrawal waiver.
+  items?: { id: string; quantity: number }[];
+  withdrawalWaiver?: boolean;
+  disabled?: boolean;
   text?: string;
 
   // Allow anonymous checkout (will auto sign-in anonymously if needed)
@@ -30,6 +35,9 @@ interface CheckoutButtonProps {
 
 const CheckoutButton = ({ 
   priceId, 
+  items,
+  withdrawalWaiver,
+  disabled = false,
   text = "Let's get started",
   allowAnonymous = true, // Enable anonymous checkout by default for service_package
 }: CheckoutButtonProps) => {
@@ -115,7 +123,7 @@ const CheckoutButton = ({
       
       // The server prices the package from priceId and reads the buyer from
       // the session token, so only those two go over the wire
-      if (!priceId) {
+      if (!priceId && !items?.length) {
         toast.error(intl.formatMessage({
           id: "checkoutbutton-invalid-config",
           description: "Invalid checkout configuration",
@@ -129,7 +137,7 @@ const CheckoutButton = ({
 
       const { data: axiosData } = await axios.post(
         "/api/checkout",
-        { priceId },
+        priceId ? { priceId } : { items, withdrawalWaiver: withdrawalWaiver === true },
         {
           headers: {
             "Content-Type": "application/json",
@@ -199,7 +207,7 @@ const CheckoutButton = ({
       
       <button
         type="button"
-        disabled={isLoading}
+        disabled={isLoading || disabled}
         className="font-poppins w-full sm:w-auto bg-hit-pink-500 text-black
         rounded-lg px-4 py-2 m-2
         transition-filter duration-500 hover:filter hover:brightness-125 
