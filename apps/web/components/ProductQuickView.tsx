@@ -69,8 +69,8 @@ export default function ProductQuickView({ isOpen, onRequestClose, product }: Pr
 
   const stock = productStock(product.stock, product.low_stock_threshold ?? undefined);
   const digital = isDigital(product);
-  // A file never runs out
-  const soldOut = !digital && stock.status === "out";
+  // Downloads have limited copies too, so stock counts for both
+  const soldOut = stock.status === "out";
 
   const handleAddToCart = () => {
     if (soldOut) return;
@@ -101,7 +101,7 @@ export default function ProductQuickView({ isOpen, onRequestClose, product }: Pr
     }
   };
 
-  const stockBadge = digital
+  const stockBadge = digital && !soldOut
     ? {
         cls: "border-[color-mix(in_srgb,var(--accent-ink)_55%,transparent)]",
         dot: "bg-[var(--accent-ink)]",

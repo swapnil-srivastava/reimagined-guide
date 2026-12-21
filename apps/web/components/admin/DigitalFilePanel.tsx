@@ -13,7 +13,7 @@ const BUCKET = "product-files";
 
 const m = defineMessages({
   heading: { id: "products-admin-digital-heading", description: "Admin: section for download settings of a product", defaultMessage: "Download" },
-  kindLabel: { id: "products-admin-digital-toggle", description: "Admin: checkbox that sells a product as a download", defaultMessage: "Sell as a download (no stock, no delivery, quantity 1)" },
+  kindLabel: { id: "products-admin-digital-toggle", description: "Admin: checkbox that sells a product as a download", defaultMessage: "Sell as a download (no delivery, one per order; In stock is the number of copies left)" },
   file: { id: "products-admin-digital-file", description: "Admin: label for the uploaded file", defaultMessage: "File" },
   noFile: { id: "products-admin-digital-no-file", description: "Admin: no file uploaded yet", defaultMessage: "No file yet. Buyers can't download until you upload one." },
   current: { id: "products-admin-digital-current", description: "Admin: the file buyers get now", defaultMessage: "{name} · {size} · uploaded {date}" },

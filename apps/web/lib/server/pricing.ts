@@ -122,7 +122,8 @@ export async function priceCart(
     const product = products?.find((p) => p.id === id);
     if (!product) throw new PricingError("A product in your cart is no longer available");
     const digital = product.kind === "digital";
-    if (!digital && product.stock < quantity) {
+    // Downloads have a limited number of copies too (stock counts for both)
+    if (product.stock < (digital ? 1 : quantity)) {
       throw new PricingError(`Only ${product.stock} of ${product.name} left in stock`);
     }
     return {
