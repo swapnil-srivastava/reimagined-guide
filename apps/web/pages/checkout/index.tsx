@@ -80,6 +80,8 @@ function Checkout() {
   // EU rule for downloads: the buyer agrees delivery starts now and waives the 14-day withdrawal right
   const [withdrawalWaiver, setWithdrawalWaiver] = useState(false);
   const hasDigital = (cartItems || []).some((item) => item.kind === 'digital');
+  // Downloads only: nothing is shipped, so no address, delivery method or delivery cost
+  const onlyDigital = (cartItems || []).length > 0 && (cartItems || []).every((item) => item.kind === 'digital');
   const waiverMissing = hasDigital && !withdrawalWaiver;
   const [promo, setPromo] = useState<AppliedPromo | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
@@ -297,7 +299,7 @@ function Checkout() {
               </div>
 
               {/* Delivery Address */}
-              {customerAddress && (
+              {customerAddress && !onlyDigital && (
                 <div className="bg-white card--white dark:bg-fun-blue-800 rounded-2xl shadow-lg border border-gray-200 dark:border-fun-blue-600 p-6">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 bg-fun-blue-300/20 dark:bg-fun-blue-500/30 rounded-full flex items-center justify-center">
@@ -323,6 +325,7 @@ function Checkout() {
               )}
 
               {/* Delivery Method */}
+              {!onlyDigital && (
               <div className="bg-white card--white dark:bg-fun-blue-800 rounded-2xl shadow-lg border border-gray-200 dark:border-fun-blue-600 p-6">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 bg-orange-100 dark:bg-orange-900 rounded-full flex items-center justify-center">
@@ -354,6 +357,7 @@ function Checkout() {
                   </span>
                 </div>
               </div>
+              )}
             </div>
 
             {/* Right Column - Payment Summary */}
@@ -403,6 +407,7 @@ function Checkout() {
                   </div>
 
                   {/* Delivery Cost */}
+                  {!onlyDigital && (
                   <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-fun-blue-600">
                     <span className="text-gray-600 dark:text-blog-white font-medium">
                       <FormattedMessage
@@ -419,6 +424,7 @@ function Checkout() {
                       )}
                     </span>
                   </div>
+                  )}
 
                   {/* Promo code */}
                   <PromoCodeField applied={promo} onApply={setPromo} check={checkPromo} disabled={isProcessing || !cartItems || cartItems.length === 0} />
@@ -534,7 +540,7 @@ function Checkout() {
                     promoCode={promo?.code}
                     withdrawalWaiver={hasDigital ? withdrawalWaiver : undefined}
                     disabled={isProcessing || !cartItems || cartItems.length === 0 || waiverMissing}
-                    onSuccess={() => router.push('/success')}
+                    onSuccess={() => router.push(hasDigital ? '/success?download=1' : '/success')}
                     currency="EUR"
                   />
                 </div>

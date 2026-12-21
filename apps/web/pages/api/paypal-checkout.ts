@@ -134,7 +134,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         brand_name: "Swapnil's Odyssey",
         landing_page: 'BILLING',
         user_action: 'PAY_NOW',
-        return_url: `${req.headers.origin}/success`,
+        return_url: `${req.headers.origin}/success${cart.hasDigital ? '?download=1' : ''}`,
         cancel_url: `${req.headers.origin}/cancel`,
       },
     });

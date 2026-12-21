@@ -729,5 +729,7 @@
   "user-profile-tab-about": "About",
   "user-profile-tab-posts": "Posts",
   "user-profile-website": "Website",
-  "userprofile-anonymous-user": "Anonymous User"
+  "userprofile-anonymous-user": "Anonymous User",
+  "cart-item-digital-download": "Digital download",
+  "success-download-email-notice": "Your download link is on its way to your email. It works 5 times and doesn't expire. Signed in? You'll also find it under My orders."
 }

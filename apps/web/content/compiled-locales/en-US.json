@@ -1509,6 +1509,12 @@
       "value": "Continue Shopping"
     }
   ],
+  "cart-item-digital-download": [
+    {
+      "type": 0,
+      "value": "Digital download"
+    }
+  ],
   "cart-items-count": [
     {
       "type": 1,
@@ -4549,6 +4555,12 @@
     {
       "type": 0,
       "value": "Continue Shopping"
+    }
+  ],
+  "success-download-email-notice": [
+    {
+      "type": 0,
+      "value": "Your download link is on its way to your email. It works 5 times and doesn't expire. Signed in? You'll also find it under My orders."
     }
   ],
   "success-email-notice": [

@@ -124,7 +124,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       // Codes are made in the Stripe dashboard (Products → Coupons). The
       // webhook saves the discount and code on the order.
       allow_promotion_codes: true,
-      success_url: `${req.headers.origin}/success`,
+      // ?download=1 makes the success page say the download link is on its way by email
+      success_url: `${req.headers.origin}/success${metadata.has_digital === 'true' ? '?download=1' : ''}`,
       cancel_url: `${req.headers.origin}/cancel`,
     };
 
