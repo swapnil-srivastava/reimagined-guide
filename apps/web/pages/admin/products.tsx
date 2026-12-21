@@ -12,6 +12,7 @@ import { supaClient } from "../../supa-client";
 import { Button, ChipGroup, Field, Notice, Panel, Pill, inputClass } from "../../components/booking/admin/ui";
 import { formatEuro } from "../../lib/orders";
 import DigitalFilePanel from "../../components/admin/DigitalFilePanel";
+import { refreshLinksPage } from "../../lib/admin/refreshLinks";
 import {
   FieldError,
   MAX_DESCRIPTION,
@@ -525,6 +526,8 @@ function EditForm({
       setGone(true);
       return;
     }
+    // Name, price or stock of a download may show on /links
+    refreshLinksPage();
     onSaved(row);
   };
 

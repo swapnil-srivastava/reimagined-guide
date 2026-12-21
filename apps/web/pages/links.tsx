@@ -233,7 +233,8 @@ const trackLinkClick = (linkId: string) => {
 // ============================================================================
 
 // Downloads you can buy straight from this page. Read at build time and
-// every hour after (revalidate), so a new download shows within the hour.
+// every hour after (revalidate). Saving a product in the admin forms also
+// rebuilds the page at once (pages/api/admin/refresh-links.ts).
 async function loadDigitalProducts(): Promise<DigitalProduct[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

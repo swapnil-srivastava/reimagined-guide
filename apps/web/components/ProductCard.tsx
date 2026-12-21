@@ -312,8 +312,8 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
 
                 {/* Create Product Form (expanded) */}
                 {isAdmin && createProduct && (
-                    <div key="create-form" className="col-span-1 sm:col-span-2 md:col-span-2 lg:col-span-2 w-full pb-5 rounded-3xl shadow-lg overflow-visible">
-                        <div className="font-poppins w-full p-4 sm:p-6 bg-[var(--surface-raised)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-3xl">
+                    <div key="create-form" className="col-span-1 sm:col-span-2 md:col-span-2 lg:col-span-2 w-full pb-5 overflow-visible">
+                        <div className="font-poppins w-full p-4 sm:p-6 bg-[var(--surface-raised)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-3xl shadow-lg">
                             <div className="flex justify-end">
                                 {/* A real button: an onTouchEnd preventDefault on the icon
                                     stopped the tap from ever becoming a click on iPhone */}
