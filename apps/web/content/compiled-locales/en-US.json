@@ -2393,6 +2393,18 @@
       "value": "Browse Products"
     }
   ],
+  "favorites-card-digital": [
+    {
+      "type": 0,
+      "value": "Digital download"
+    }
+  ],
+  "favorites-card-out-of-stock-badge": [
+    {
+      "type": 0,
+      "value": "Out of stock"
+    }
+  ],
   "favorites-empty-message": [
     {
       "type": 0,

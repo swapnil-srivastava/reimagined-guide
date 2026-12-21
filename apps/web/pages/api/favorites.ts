@@ -113,7 +113,10 @@ async function getFavorites(userId: string, res: NextApiResponse, req: NextApiRe
           stock,
           image_url,
           user_id,
-          created_at
+          created_at,
+          kind,
+          file_format,
+          file_size_bytes
         )
       `)
       .eq('user_id', userId)
