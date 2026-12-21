@@ -55,6 +55,9 @@ export default function OrderDownloads({ orderId, hasDigital }: { orderId: strin
   const intl = useIntl();
   const emailId = useId();
   const [grants, setGrants] = useState<Grant[] | null>(null);
+  // The order's own items, not only the webhook's has_digital flag: an order
+  // saved by older code or a failed webhook has a download but no flag
+  const [itemsHaveDigital, setItemsHaveDigital] = useState(false);
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ tone: "success" | "danger"; text: string } | null>(null);
@@ -66,6 +69,13 @@ export default function OrderDownloads({ orderId, hasDigital }: { orderId: strin
       .eq("order_id", orderId)
       .order("created_at");
     setGrants((data ?? []) as unknown as Grant[]);
+    const { data: digitalItems } = await supaClient
+      .from("order_items")
+      .select("id, products!inner(kind)")
+      .eq("order_id", orderId)
+      .eq("products.kind", "digital")
+      .limit(1);
+    setItemsHaveDigital((digitalItems ?? []).length > 0);
   }, [orderId]);
 
   useEffect(() => {
@@ -83,7 +93,7 @@ export default function OrderDownloads({ orderId, hasDigital }: { orderId: strin
     await load();
   };
 
-  if (!grants || (grants.length === 0 && !hasDigital)) return null;
+  if (!grants || (grants.length === 0 && !hasDigital && !itemsHaveDigital)) return null;
 
   return (
     <Panel title={intl.formatMessage(m.title)}>
