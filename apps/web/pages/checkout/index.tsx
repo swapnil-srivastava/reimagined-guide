@@ -240,7 +240,7 @@ function Checkout() {
                 
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
-                    <FontAwesomeIcon icon={faLock} className="w-4 h-4 text-white" />
+                    <FontAwesomeIcon icon={faLock} className="w-4 h-4 on-accent text-white" />
                   </div>
                   <h1 className="text-2xl font-bold text-blog-black dark:text-blog-white">
                     <FormattedMessage
@@ -490,7 +490,7 @@ function Checkout() {
                   <button
                     onClick={handleStripeCheckout}
                     disabled={isProcessing || !cartItems || cartItems.length === 0 || (showCaptcha && !captchaToken) || waiverMissing}
-                    className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 hover:brightness-110 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105 disabled:transform-none"
+                    className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 hover:brightness-110 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed on-accent text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105 disabled:transform-none"
                   >
                     <div className="flex items-center justify-center gap-3">
                       <FontAwesomeIcon icon={faCreditCard} className="w-5 h-5" />
@@ -580,7 +580,7 @@ function CheckoutItemCard({ cartItem }: { cartItem: ProductWithQuantity }) {
             />
           </div>
           {/* Quantity Badge */}
-          <div className="absolute -top-2 -right-2 w-6 h-6 bg-fun-blue-500 text-white text-xs font-bold rounded-full flex items-center justify-center shadow-lg">
+          <div className="absolute -top-2 -right-2 w-6 h-6 on-accent font-poppins bg-fun-blue-500 text-white text-xs font-bold rounded-full flex items-center justify-center shadow-lg">
             {cartItem.quantity}
           </div>
         </div>

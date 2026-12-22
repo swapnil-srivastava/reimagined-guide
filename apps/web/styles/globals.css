@@ -923,6 +923,13 @@ button.btn-logo {
 .card--white * {
   color: #0a0a0a;
 }
+/* White text on a coloured badge or button inside a white card
+   (e.g. the blue quantity badge at checkout). More specific than the
+   rule above, so it wins without !important. */
+.card--white .on-accent,
+.card--white .on-accent * {
+  color: #ffffff;
+}
 
 /* CSSTransition classes  */
 
