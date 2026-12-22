@@ -3,6 +3,8 @@ import { defineMessages, useIntl } from "react-intl";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTag, faXmark } from "@fortawesome/free-solid-svg-icons";
 
+// Sits on the white checkout card, which stays white in every theme, so it
+// uses fixed light colours rather than the theme variables.
 export interface AppliedPromo {
   code: string;
   /** In euros */
@@ -61,7 +63,7 @@ export default function PromoCodeField({
 
   if (applied) {
     return (
-      <div role="status" className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-3 py-2 text-sm text-[var(--text-primary)]">
+      <div role="status" className="flex items-center justify-between gap-3 rounded-lg border border-gray-300 bg-gray-50 px-3 py-2 text-sm text-[#0a0a0a]">
         <span className="flex items-center gap-2 min-w-0">
           <FontAwesomeIcon icon={faTag} className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span className="break-words">{intl.formatMessage(m.applied, { code: applied.code, amount: euro(applied.discount) })}</span>
@@ -71,7 +73,7 @@ export default function PromoCodeField({
           onClick={() => onApply(null)}
           disabled={disabled}
           aria-label={intl.formatMessage(m.remove, { code: applied.code })}
-          className="shrink-0 inline-flex items-center justify-center w-11 h-11 -my-2 -mr-2 rounded-lg hover:bg-[var(--surface-raised)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text-primary)]"
+          className="shrink-0 inline-flex items-center justify-center w-11 h-11 -my-2 -mr-2 rounded-lg hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-fun-blue-500"
         >
           <FontAwesomeIcon icon={faXmark} className="w-4 h-4" aria-hidden="true" />
         </button>
@@ -81,7 +83,7 @@ export default function PromoCodeField({
 
   return (
     <form onSubmit={apply} noValidate className="flex flex-col gap-1">
-      <label htmlFor={`${id}-code`} className="text-sm font-medium text-[var(--text-primary)]">
+      <label htmlFor={`${id}-code`} className="text-sm font-medium text-[#0a0a0a]">
         {intl.formatMessage(m.label)}
       </label>
       <div className="flex gap-2">
@@ -98,18 +100,18 @@ export default function PromoCodeField({
           maxLength={64}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="font-poppins min-w-0 flex-1 min-h-[44px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-primary)] px-3 uppercase placeholder:normal-case focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text-primary)]"
+          className="font-poppins min-w-0 flex-1 min-h-[44px] rounded-lg border border-gray-300 bg-white text-[#0a0a0a] px-3 uppercase placeholder:normal-case placeholder:text-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-fun-blue-500"
         />
         <button
           type="submit"
           disabled={disabled || checking || !code.trim()}
-          className="font-poppins shrink-0 min-h-[44px] px-4 rounded-lg text-sm font-semibold border border-[var(--border-subtle)] bg-[var(--surface-inset)] text-[var(--text-primary)] hover:brightness-95 disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text-primary)]"
+          className="font-poppins shrink-0 min-h-[44px] px-4 rounded-lg text-sm font-semibold border border-gray-300 bg-gray-100 text-[#0a0a0a] hover:bg-gray-200 disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-fun-blue-500"
         >
           {intl.formatMessage(checking ? m.applying : m.apply)}
         </button>
       </div>
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-sm text-[var(--status-danger)]">
+        <p id={`${id}-error`} role="alert" className="text-sm text-red-700">
           {error}
         </p>
       )}
