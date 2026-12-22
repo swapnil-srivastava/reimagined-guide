@@ -430,7 +430,7 @@ function OrderSummary({
       </div>
 
       <Link href="/checkout" className="block">
-        <button className="w-full bg-gradient-to-r from-hit-pink-500 to-hit-pink-600 hover:from-hit-pink-600 hover:to-hit-pink-500 hover:brightness-110 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-hit-pink-400 focus:ring-offset-2 text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105">
+        <button className="w-full bg-gradient-to-r from-hit-pink-500 to-hit-pink-600 hover:from-hit-pink-600 hover:to-hit-pink-500 hover:brightness-110 on-accent text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-hit-pink-400 focus:ring-offset-2 text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105">
           <FormattedMessage 
             id="cart-page-checkout-btn"
             description="Checkout"
@@ -526,7 +526,7 @@ function AddressSection({
           </p>
           <button
             onClick={() => setEditSavedAddress(true)}
-            className="bg-hit-pink-500 hover:brightness-110 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105"
+            className="bg-hit-pink-500 hover:brightness-110 on-accent text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105"
           >
             <FormattedMessage
               id="cart-add-address"
