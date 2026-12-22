@@ -454,12 +454,12 @@ function Checkout() {
 
                 {/* Withdrawal waiver: only when the cart has a download */}
                 {hasDigital && (
-                  <label className="flex items-start gap-3 mb-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-inset)] p-4 text-sm text-[var(--text-primary)] font-poppins cursor-pointer">
+                  <label className="flex items-start gap-3 mb-4 rounded-xl border border-gray-300 bg-gray-50 p-4 text-sm text-[#0a0a0a] font-poppins cursor-pointer">
                     <input
                       type="checkbox"
                       checked={withdrawalWaiver}
                       onChange={(e) => setWithdrawalWaiver(e.target.checked)}
-                      className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--accent-ink)]"
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-fun-blue-600"
                     />
                     <span>
                       <FormattedMessage

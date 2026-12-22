@@ -37,21 +37,26 @@ const QuantityComponent: React.FC<QuantityComponentProps> = ({ product, children
         <div className="flex flex-row items-center gap-3">
             {/* Minus Button */}
             <button
+              type="button"
               onClick={decrement}
-              className="w-8 h-8 bg-gray-100 dark:bg-fun-blue-600 hover:bg-gray-200 dark:hover:bg-fun-blue-700 rounded-full flex items-center justify-center transition-colors duration-200 text-gray-600 dark:text-white"
+              aria-label="Remove one"
+              className="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-200 text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-fun-blue-500"
             >
               <FontAwesomeIcon icon={faCircleMinus} className="w-4 h-4" />
             </button>
             
             {/* Quantity */}
-            <div className="min-w-[2rem] text-center bg-blog-white dark:bg-fun-blue-700 text-blog-black dark:text-blog-white px-3 py-1 rounded-lg font-medium text-sm border border-gray-200 dark:border-fun-blue-500">
+            {/* The cart cards stay white in every theme, so fixed light colours here */}
+            <div aria-live="polite" className="font-poppins min-w-[2.5rem] text-center bg-white text-[#0a0a0a] px-3 py-1.5 rounded-lg text-sm tabular-nums border border-gray-300">
               {children}
             </div>
             
             {/* Plus Button */}
             <button
+              type="button"
               onClick={increment}
-              className="w-8 h-8 bg-gray-100 dark:bg-fun-blue-600 hover:bg-gray-200 dark:hover:bg-fun-blue-700 rounded-full flex items-center justify-center transition-colors duration-200 text-gray-600 dark:text-white"
+              aria-label="Add one"
+              className="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-200 text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-fun-blue-500"
             >
               <FontAwesomeIcon icon={faCirclePlus} className="w-4 h-4" />
             </button>

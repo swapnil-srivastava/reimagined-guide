@@ -267,8 +267,8 @@ function CartItemCard({ cartItem, onDelete }: {
           <div className="flex items-center justify-between mt-4">
             <div className="flex items-center gap-4">
               {isDigital(cartItem) ? (
-                <span className="font-poppins inline-flex items-center gap-2 text-sm" style={{ color: "var(--text-primary)" }}>
-                  <span aria-hidden="true" className="w-2 h-2 rounded-full" style={{ background: "var(--accent-ink)" }} />
+                <span className="font-poppins inline-flex items-center gap-2 text-sm text-gray-700">
+                  <span aria-hidden="true" className="w-2 h-2 rounded-full bg-fun-blue-500" />
                   <FormattedMessage
                     id="cart-item-digital-download"
                     description="Shown instead of quantity buttons for a downloadable product in the cart"
