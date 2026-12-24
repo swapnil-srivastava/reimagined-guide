@@ -1,5 +1,6 @@
 'use client';
 
+import { useAddToCart } from './useAddToCart';
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import Link from "next/link";
@@ -28,12 +29,13 @@ interface ProductWithQuantity extends PRODUCT {
 }
 
 // Redux 
-import { addToCartDelete, addToCartInsert } from '../redux/actions/actions';
+import { addToCartDelete } from '../redux/actions/actions';
 
 // Product list to be used only with products page
 const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoadMore = false }) => {
 
     const dispatch = useDispatch();
+    const addToCart = useAddToCart();
 
     const [ createProduct, setCreateProduct] = useState<boolean>(false);
     // Only admins can add products (RLS checks is_admin() too), so only they see the card
@@ -85,8 +87,8 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
                 ...product,
                 quantity: 1
             };
-            const action = addToCartInsert(productWithQuantity);
-            dispatch(action);
+            // Never more than the units in stock; the hook explains when it can't add
+            if (addToCart(productWithQuantity, 1) < 1) return;
             
             // Show success toast with product name
             toast.success(

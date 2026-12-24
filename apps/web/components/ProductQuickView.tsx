@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
+import { RootState } from "../lib/interfaces/interface";
+import { useAddToCart } from './useAddToCart';
+import { addableQuantity, quantityInCart } from '../lib/cart/stock';
 import Image from "next/image";
 import Link from "next/link";
 import toast from "react-hot-toast";
-import { useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import { FormattedMessage, useIntl } from "react-intl";
 
-import { addToCartInsert } from "../redux/actions/actions";
 import { useRouter } from "next/router";
 import { isDigital } from "../lib/product/digital";
 import { isCloseKey, nextFocusIndex, productStock } from "../lib/product/view";
@@ -24,7 +26,8 @@ const FOCUSABLE =
 export default function ProductQuickView({ isOpen, onRequestClose, product }: ProductQuickViewProps) {
   const router = useRouter();
   const intl = useIntl();
-  const dispatch = useDispatch();
+  const addToCart = useAddToCart();
+  const cartItems = useSelector((state: RootState) => state.cart?.cartItems);
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -75,7 +78,8 @@ export default function ProductQuickView({ isOpen, onRequestClose, product }: Pr
 
   const handleAddToCart = () => {
     if (soldOut) return;
-    dispatch(addToCartInsert({ ...product, quantity: 1 }));
+    // Never more than the units in stock; the hook explains when it can't add
+    if (addToCart(product, 1) < 1) return;
     toast.success(
       intl.formatMessage(
         {
@@ -95,7 +99,10 @@ export default function ProductQuickView({ isOpen, onRequestClose, product }: Pr
   const handleBuyNow = async () => {
     if (soldOut || buying) return;
     setBuying(true);
-    dispatch(addToCartInsert({ ...product, quantity: 1 }));
+    // Already holding every unit in stock: just open the cart
+    if (addableQuantity(product.stock, quantityInCart(cartItems, product.id), 1) > 0) {
+      addToCart(product, 1);
+    }
     onRequestClose();
     await router.push("/cart");
   };

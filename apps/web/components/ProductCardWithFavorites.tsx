@@ -1,14 +1,14 @@
 import { useState } from "react";
+import { useAddToCart } from './useAddToCart';
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/router";
-import { useDispatch } from "react-redux";
+
 import { FormattedMessage, useIntl } from "react-intl";
 import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faCircleXmark, faEye, faHeart, faShoppingCart } from "@fortawesome/free-solid-svg-icons";
 import CurrencyPriceComponent from "./CurrencyPriceComponent";
-import { addToCartInsert } from "../redux/actions/actions";
 
 interface ProductCardProps {
   product: any;
@@ -22,7 +22,7 @@ interface ProductCardProps {
 const ProductCardWithFavorites = ({ product, onQuickView, onRemoveFavorite }: ProductCardProps) => {
   const intl = useIntl();
   const router = useRouter();
-  const dispatch = useDispatch();
+  const addProductToCart = useAddToCart();
   const [added, setAdded] = useState(false);
 
   if (!product) return null;
@@ -32,7 +32,8 @@ const ProductCardWithFavorites = ({ product, onQuickView, onRemoveFavorite }: Pr
 
   const addToCart = () => {
     if (outOfStock || added) return;
-    dispatch(addToCartInsert({ ...product, quantity: 1 }));
+    // Never more than the units in stock; the hook explains when it can't add
+    if (addProductToCart(product, 1) < 1) return;
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
     toast.success(

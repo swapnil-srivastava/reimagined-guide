@@ -1,5 +1,6 @@
 import * as types from '../actions/types';
 import { PRODUCT_INITIAL_QUANTITY, PRODUCT_QUANTITY_INCREMENT, PRODUCT_QUANTITY_DECREMENT } from '../../lib/library';
+import { capAtStock } from '../../lib/cart/stock';
 
 // INITIAL STATE USER 
 export const initialStoreState = {
@@ -20,12 +21,13 @@ export const cartReducer = (state = initialStoreState, { type, product }) => {
           return {
             ...state,
             cartItems : state.cartItems.map(item =>
-                item.id === product.id ? { ...item, quantity: item.quantity + quantityToAdd } : item
+                // Never more than the units in stock (lib/cart/stock.ts)
+                item.id === product.id ? { ...item, quantity: capAtStock(item.quantity + quantityToAdd, product.stock ?? item.stock) } : item
               )
             };
         } else {
           // If product doesn't exist, use the specified quantity or default to 1
-          const quantity = product.kind === 'digital' ? 1 : product.quantity || 1;
+          const quantity = product.kind === 'digital' ? 1 : capAtStock(product.quantity || 1, product.stock);
           return {
             ...state,
             cartItems: [...state.cartItems, { ...product, quantity }],
@@ -43,7 +45,7 @@ export const cartReducer = (state = initialStoreState, { type, product }) => {
         const newState = {
             ...state,
             cartItems: state.cartItems.map(item =>
-                item.id === product.id && item.kind !== 'digital' ? { ...item, quantity: item.quantity + PRODUCT_QUANTITY_INCREMENT } : item
+                item.id === product.id && item.kind !== 'digital' ? { ...item, quantity: capAtStock(item.quantity + PRODUCT_QUANTITY_INCREMENT, item.stock) } : item
               ),
         }
         return newState;

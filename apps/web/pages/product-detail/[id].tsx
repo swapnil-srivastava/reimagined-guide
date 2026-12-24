@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { useAddToCart } from '../../components/useAddToCart';
+import { addableQuantity, quantityInCart } from '../../lib/cart/stock';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,7 +8,6 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { supaClient } from '../../supa-client';
 import { PRODUCT } from '../../database.types';
 import { useDispatch, useSelector } from 'react-redux';
-import { addToCartInsert } from '../../redux/actions/actions';
 import { RootState } from '../../lib/interfaces/interface';
 import toast from 'react-hot-toast';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -34,6 +35,8 @@ export default function ProductDetail() {
   const { id } = router.query;
   const intl = useIntl();
   const dispatch = useDispatch();
+  const addToCart = useAddToCart();
+  const cartItems = useSelector((state: RootState) => state.cart?.cartItems);
   
   const selectUser = (state: RootState) => state.users;
   const { userInfo } = useSelector(selectUser);
@@ -129,8 +132,10 @@ export default function ProductDetail() {
         quantity: isDigital(product) ? 1 : clampQuantity(quantity, product.stock ?? 0)
       };
       
-      dispatch(addToCartInsert(productWithQuantity));
-      
+      // Never more than the units in stock; the hook explains when it can't add
+      const added = addToCart(productWithQuantity, productWithQuantity.quantity);
+      if (added < productWithQuantity.quantity) return;
+
       toast.success(
         intl.formatMessage({
           id: 'product-detail-added-to-cart',
@@ -161,7 +166,16 @@ export default function ProductDetail() {
       if (isDigital(product)) {
         await startCheckout([{ id: product.id, quantity: 1 }], { withdrawalWaiver: waiver });
       } else {
-        dispatch(addToCartInsert({ ...product, quantity: clampQuantity(quantity, product.stock ?? 0) }));
+        // Already holding every unit in stock: just open the cart
+        const wanted = clampQuantity(quantity, product.stock ?? 0);
+        const room = addableQuantity(product.stock, quantityInCart(cartItems, product.id), wanted);
+        if (room > 0) {
+          addToCart(product, wanted);
+        } else if (quantityInCart(cartItems, product.id) === 0) {
+          addToCart(product, wanted); // shows "sold out"
+          setBuying(false);
+          return;
+        }
         await router.push('/cart');
       }
     } catch (error: any) {
