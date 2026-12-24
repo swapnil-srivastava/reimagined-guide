@@ -45,6 +45,8 @@ export interface SavedOrder {
   id: string;
   total: number;
   payment_method: string | null;
+  /** payment_released is set when a held card payment was released (S18) */
+  metadata?: Record<string, unknown> | null;
   order_items: { name: string | null; quantity: number; price: number; product_id: string | null; products?: { name: string } | null }[];
 }
 
@@ -52,7 +54,7 @@ export interface SavedOrder {
 export function receiptFromOrder(order: SavedOrder): Receipt {
   const items = [...order.order_items.filter((i) => i.product_id), ...order.order_items.filter((i) => !i.product_id)];
   return {
-    status: "paid",
+    status: order.metadata?.payment_released ? "not_paid" : "paid",
     number: order.id.slice(0, 8).toUpperCase(),
     method: order.payment_method === "paypal" ? "paypal" : "card",
     total: money(order.total),
@@ -77,6 +79,8 @@ export interface StripeLineLike {
 export function receiptFromStripeSession(
   session: {
     payment_status?: string | null;
+    /** "complete" also covers a card reserved for capture after the stock check (S18) */
+    status?: string | null;
     amount_total?: number | null;
     line_items?: { data?: StripeLineLike[] } | null;
     /** Delivery is a Stripe shipping rate (shop audit S12) */
@@ -85,7 +89,10 @@ export function receiptFromStripeSession(
   savedNumber: string | null
 ): Receipt {
   return {
-    status: session.payment_status === "paid" || session.payment_status === "no_payment_required" ? "paid" : "not_paid",
+    status:
+      session.payment_status === "paid" || session.payment_status === "no_payment_required" || session.status === "complete"
+        ? "paid"
+        : "not_paid",
     number: savedNumber,
     method: "card",
     total: money((session.amount_total ?? 0) / 100),

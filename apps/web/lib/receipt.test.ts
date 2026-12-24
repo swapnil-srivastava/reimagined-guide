@@ -43,3 +43,9 @@ test("delivery sent as a Stripe shipping rate shows as its own line", () => {
   const r = receiptFromStripeSession({ payment_status: "paid", amount_total: 2761, shipping_cost: { amount_total: 500 }, line_items: { data: [{ description: "Batman", quantity: 1, amount_total: 2261 }] } }, null);
   assert.deepEqual(r.lines.at(-1), { name: "Delivery", quantity: 1, amount: 5 });
 });
+
+test("a card reserved until the stock check counts as paid; a released one doesn't", () => {
+  assert.equal(receiptFromStripeSession({ payment_status: "unpaid", status: "complete", amount_total: 100 }, null).status, "paid");
+  const released = receiptFromOrder({ id: "abcdef12-0000", total: 10, payment_method: "card", metadata: { payment_released: "sold_out" }, order_items: [] });
+  assert.equal(released.status, "not_paid");
+});
