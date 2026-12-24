@@ -48,6 +48,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     let line_items: Stripe.Checkout.SessionCreateParams.LineItem[];
     let order_type: OrderType;
     const metadata: Record<string, string> = {};
+    let shippingOptions: Stripe.Checkout.SessionCreateParams.ShippingOption[] | undefined;
 
     if (priceId !== undefined) {
       const servicePackage = SERVICE_PACKAGES[priceId];
@@ -109,15 +110,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         });
       }
 
+      // Delivery goes as a Stripe shipping rate, not a line item, so promo
+      // codes never discount postage (shop audit S12). The webhook saves it as
+      // the order's Delivery row from session.shipping_cost.
       if (cart.delivery > 0) {
-        line_items.push({
-          price_data: {
-            currency,
-            product_data: { name: 'Delivery', description: 'Shipping and handling' },
-            unit_amount: Math.round(cart.delivery * 100),
+        shippingOptions = [{
+          shipping_rate_data: {
+            type: 'fixed_amount',
+            display_name: 'Delivery',
+            fixed_amount: { amount: Math.round(cart.delivery * 100), currency },
           },
-          quantity: 1,
-        });
+        }];
       }
     } else {
       return res.status(400).json({ message: 'Invalid request: provide priceId or items' });
@@ -131,6 +134,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       metadata,
       payment_method_types: ['card'],
       line_items,
+      ...(shippingOptions ? { shipping_options: shippingOptions } : {}),
       mode: 'payment',
       // Codes are made in the Stripe dashboard (Products → Coupons). The
       // webhook saves the discount and code on the order.

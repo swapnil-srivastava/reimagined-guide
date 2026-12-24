@@ -23,7 +23,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const { code, items, deliveryOptionId } = req.body || {};
     const cart = await priceCart(parseCartItems(items), deliveryOptionId);
     const promo = await findPromo(stripe, code);
-    const discount = promoDiscount(promo, cart.total);
+    const discount = promoDiscount(promo, cart.total, cart.delivery);
     return res.status(200).json({ code: promo.code, discount, total: Math.round((cart.total - discount) * 100) / 100 });
   } catch (error: any) {
     if (error instanceof PromoError || error instanceof PricingError) {

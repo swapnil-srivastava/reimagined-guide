@@ -134,6 +134,23 @@ const handler = async (
           orderItemsText += `${productName} x${quantity} - €${itemTotal.toFixed(2)}\n`;
         });
 
+        // Delivery comes as Stripe's shipping cost (see /api/checkout), saved
+        // like before as an order row without a product. Older sessions had it
+        // as a line item above and have no shipping cost.
+        const shippingCost = (session.shipping_cost?.amount_total || 0) / 100;
+        if (shippingCost > 0) {
+          orderItemsData.push({ name: 'Delivery', quantity: 1, price: shippingCost });
+          orderItemsHtml += `
+            <tr>
+              <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">Delivery</td>
+              <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">1</td>
+              <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right;">€${shippingCost.toFixed(2)}</td>
+              <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right;">€${shippingCost.toFixed(2)}</td>
+            </tr>
+          `;
+          orderItemsText += `Delivery x1 - €${shippingCost.toFixed(2)}\n`;
+        }
+
         // Line prices are before the discount; this row explains the total
         if (discount > 0) {
           const label = promoCode ? `Discount (${promoCode})` : 'Discount';

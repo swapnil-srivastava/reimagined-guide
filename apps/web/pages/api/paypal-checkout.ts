@@ -70,7 +70,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // same discount in its breakdown, and the code in reference_id so the
     // capture can save it on the order
     const promo = promoCode ? await findPromo(stripe, promoCode) : null;
-    const discount = promo ? promoDiscount(promo, cart.total) : 0;
+    const discount = promo ? promoDiscount(promo, cart.total, cart.delivery) : 0;
     const total = Math.round((cart.total - discount) * 100) / 100;
     if (total <= 0) {
       return res.status(400).json({ message: 'PayPal needs something to pay. Use Pay with Card for this code.' });

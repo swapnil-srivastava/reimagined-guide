@@ -21,3 +21,12 @@ test("an order below the minimum is refused", () => {
   assert.throws(() => promoDiscount(promo({ percentOff: 10, minimumAmount: 100 }), 99.99), PromoError);
   assert.equal(promoDiscount(promo({ percentOff: 10, minimumAmount: 100 }), 100), 10);
 });
+
+test("codes never cover delivery: a 100% code still charges postage", () => {
+  // €19 product + €3.61 tax + €5 DHL
+  assert.equal(promoDiscount(promo({ percentOff: 100 }), 27.61, 5), 22.61);
+  assert.equal(promoDiscount(promo({ percentOff: 10 }), 27.61, 5), 2.26);
+  assert.equal(promoDiscount(promo({ amountOff: 50 }), 27.61, 5), 22.61);
+  // The minimum is checked without delivery, like Stripe
+  assert.throws(() => promoDiscount(promo({ percentOff: 10, minimumAmount: 25 }), 27.61, 5), PromoError);
+});
