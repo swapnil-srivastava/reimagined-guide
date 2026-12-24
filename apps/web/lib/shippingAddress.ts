@@ -22,24 +22,51 @@ const FIELDS: { key: keyof ShippingAddress; required: boolean; max: number }[] =
   { key: "address_line1", required: true, max: 255 },
   { key: "address_line2", required: false, max: 255 },
   { key: "city", required: true, max: 100 },
-  { key: "postal_code", required: true, max: 20 },
+  { key: "postal_code", required: true, max: 10 },
   { key: "state", required: false, max: 100 },
   { key: "country", required: true, max: 100 },
 ];
 
+// Postcodes in the countries we sell to (EU, UK, US, India, Australia, New
+// Zealand) are 3 to 10 letters, digits, spaces or hyphens and contain a digit.
+// No 5-digit rule: that only fits Germany and the shop sells abroad.
+const POSTCODE = /^[A-Za-z0-9][A-Za-z0-9 -]{1,8}[A-Za-z0-9]$/;
+export const isValidPostcode = (value: string) => POSTCODE.test(value) && /\d/.test(value);
+
+const HAS_LETTER = /\p{L}/u;
+
+export type AddressField = "address_line1" | "city" | "postal_code" | "country";
+
+/**
+ * The required fields that are missing or not valid yet, in form order.
+ * Empty means the address can be used.
+ */
+export function addressProblems(raw: unknown): AddressField[] {
+  const source = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  const text = (key: string) => (typeof source[key] === "string" ? (source[key] as string).trim() : "");
+  const problems: AddressField[] = [];
+  if (text("address_line1").length < 2) problems.push("address_line1");
+  if (!isValidPostcode(text("postal_code"))) problems.push("postal_code");
+  const city = text("city");
+  if (city.length < 2 || !HAS_LETTER.test(city)) problems.push("city");
+  const country = text("country");
+  if (country.length < 2 || !HAS_LETTER.test(country)) problems.push("country");
+  return problems;
+}
+
 /**
  * Returns a clean copy of the address, or null when a required field is
- * missing or a field is too long. Required fields need at least 2 characters.
+ * missing or not valid (see addressProblems) or a field is too long.
  */
 export function parseShippingAddress(raw: unknown): ShippingAddress | null {
   if (!raw || typeof raw !== "object") return null;
+  if (addressProblems(raw).length > 0) return null;
   const source = raw as Record<string, unknown>;
   const out: Record<string, string> = {};
-  for (const { key, required, max } of FIELDS) {
+  for (const { key, max } of FIELDS) {
     const value = source[key];
     const text = typeof value === "string" ? value.trim() : "";
     if (text.length > max) return null;
-    if (required && text.length < 2) return null;
     if (text) out[key] = text;
   }
   return out as unknown as ShippingAddress;

@@ -35,6 +35,40 @@
       "value": "Add the Address"
     }
   ],
+  "address-missing-city": [
+    {
+      "type": 0,
+      "value": "city"
+    }
+  ],
+  "address-missing-country": [
+    {
+      "type": 0,
+      "value": "country"
+    }
+  ],
+  "address-missing-fields": [
+    {
+      "type": 0,
+      "value": "Still needed: "
+    },
+    {
+      "type": 1,
+      "value": "fields"
+    }
+  ],
+  "address-missing-postcode": [
+    {
+      "type": 0,
+      "value": "postal code (like 10115 or SW1A 1AA)"
+    }
+  ],
+  "address-missing-street": [
+    {
+      "type": 0,
+      "value": "street and house number"
+    }
+  ],
   "addressform-address-saved-locally": [
     {
       "type": 0,
