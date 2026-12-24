@@ -160,7 +160,7 @@ const Home: NextPage<HomeProps> = ({ posts: initialPosts, tags, popular }) => {
       </div>
 
       {/* Text before list of technolgies */}
-      <div className="lg:text-xl text-sm flex justify-center text-center bg-blog-white mt-4 pt-4 [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-200px),transparent_100%)]">
+      <div id="technology" className="scroll-mt-20 lg:text-xl text-sm flex justify-center text-center bg-blog-white mt-4 pt-4 [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-200px),transparent_100%)]">
           <p className="font-poppins font-thin">
           <FormattedMessage
                 id="main_tagline"
