@@ -141,7 +141,7 @@ const Products: NextPage = () => {
 
   return (
     <>
-      <div className="min-h-screen bg-blog-white dark:bg-fun-blue-500">
+      <div className="font-poppins min-h-screen bg-blog-white dark:bg-fun-blue-500">
         {/* Hero Section */}
         <div className="bg-blog-white dark:bg-fun-blue-500 border-b border-gray-200 dark:border-gray-700">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

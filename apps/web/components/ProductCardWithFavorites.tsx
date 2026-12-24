@@ -46,7 +46,7 @@ const ProductCardWithFavorites = ({ product, onQuickView, onRemoveFavorite }: Pr
   };
 
   return (
-    <div className="w-full pb-5 cursor-pointer group" onClick={() => router.push(`/product-detail/${product.id}`)}>
+    <div className="font-poppins w-full pb-5 cursor-pointer group" onClick={() => router.push(`/product-detail/${product.id}`)}>
       <article className="relative flex flex-col bg-white text-black rounded-3xl overflow-hidden h-full shadow-lg transition-shadow duration-200 hover:shadow-xl">
         <div className="w-full h-48 relative overflow-hidden">
           <Image

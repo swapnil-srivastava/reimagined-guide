@@ -247,7 +247,7 @@ function Checkout() {
 
   return (
     <AuthCheck allowAnonymous={true}>
-      <div className="min-h-screen bg-blog-white dark:bg-fun-blue-500">
+      <div className="font-poppins min-h-screen bg-blog-white dark:bg-fun-blue-500">
         {/* Header */}
         <div className="bg-white card--white dark:bg-fun-blue-800 shadow-sm border-b border-gray-200 dark:border-fun-blue-600">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

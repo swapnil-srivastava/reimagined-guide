@@ -38,7 +38,7 @@ const Cart: NextPage = () => {
   }, [cartItems, deliveryCost, dispatch]);
 
   return (
-    <div className="bg-blog-white dark:bg-fun-blue-500 min-h-screen text-blog-black dark:text-blog-white">
+    <div className="font-poppins bg-blog-white dark:bg-fun-blue-500 min-h-screen text-blog-black dark:text-blog-white">
       <CartPage cartItems={cartItems} profile={profile} address={customerAddress} />
     </div>
   );
