@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { useSelector } from "react-redux";
 import Link from "next/link";
@@ -19,6 +19,7 @@ import { RootState } from "../../lib/interfaces/interface";
 
 // Supabase
 import { supaClient } from "../../supa-client";
+import { filterProducts } from "../../lib/product/listFilter";
 
 const Products: NextPage = () => {
   const intl = useIntl();
@@ -26,7 +27,7 @@ const Products: NextPage = () => {
   const selectUser = (state: RootState) => state.cart;
   const { cartItems } = useSelector(selectUser);
 
-  const [products, setProducts] = useState([]);
+  const [allProducts, setAllProducts] = useState([]);
   const [loadProducts, setLoadProducts] = useState<boolean>(false);
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [sortBy, setSortBy] = useState<string>("name");
@@ -42,102 +43,39 @@ const Products: NextPage = () => {
     }
   }, [router.isReady, router.query.category]);
 
+  // One database read per visit; search, filters and sort run on that list
+  // in the browser (shop audit S15). No "loaded" toast: only errors are shown.
   useEffect(() => {
+    let cancelled = false;
     const fetchProducts = async () => {
       try {
         setLoadProducts(true);
-        let query = supaClient
-          .from('products')
-          .select('*');
-
-        // Apply sorting
-        if (sortBy === 'price_low') {
-          query = query.order('price', { ascending: true });
-        } else if (sortBy === 'price_high') {
-          query = query.order('price', { ascending: false });
-        } else if (sortBy === 'newest') {
-          query = query.order('created_at', { ascending: false });
-        } else {
-          query = query.order('name', { ascending: true });
-        }
-
-        const { data, error } = await query;
-
-        if (error) {
-          throw error;
-        }
-
-        let filteredProducts = data || [];
-
-        // Apply search filter
-        if (searchTerm) {
-          filteredProducts = filteredProducts.filter(product =>
-            product.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            product.description?.toLowerCase().includes(searchTerm.toLowerCase())
-          );
-        }
-
-        // Apply category filter (temporary implementation using name/description patterns)
-        if (filterCategory !== 'all') {
-          filteredProducts = filteredProducts.filter(product => {
-            const productText = `${product.name} ${product.description}`.toLowerCase();
-            switch (filterCategory) {
-              case 'downloads':
-                return product.kind === 'digital';
-              case 'electronics': 
-                return productText.includes('electronic') || productText.includes('device') || 
-                       productText.includes('tech') || productText.includes('digital');
-              case 'clothing': 
-                return productText.includes('shirt') || productText.includes('clothing') || 
-                       productText.includes('apparel') || productText.includes('wear');
-              case 'home': 
-                return productText.includes('home') || productText.includes('garden') || 
-                       productText.includes('furniture') || productText.includes('decor');
-              case 'books': 
-                return productText.includes('book') || productText.includes('read') || 
-                       productText.includes('novel') || productText.includes('guide');
-              default: return true;
-            }
-          });
-        }
-
-        // Apply price range filter
-        if (priceRange !== 'all') {
-          filteredProducts = filteredProducts.filter(product => {
-            const price = product.price || 0;
-            switch (priceRange) {
-              case 'under-25': return price < 25;
-              case '25-50': return price >= 25 && price <= 50;
-              case '50-100': return price >= 50 && price <= 100;
-              case 'over-100': return price > 100;
-              default: return true;
-            }
-          });
-        }
-
-        setProducts(filteredProducts);
-        
-        // Only show success toast on initial load, not on filter/sort changes
-        if (!searchTerm && sortBy === 'name' && filterCategory === 'all') {
-          toast.success(intl.formatMessage({
-            id: "products-loaded-successfully",
-            description: "Products loaded successfully!",
-            defaultMessage: "Products loaded successfully!"
-          }));
-        }
+        const { data, error } = await supaClient.from('products').select('*');
+        if (error) throw error;
+        if (!cancelled) setAllProducts(data || []);
       } catch (error) {
-        toast.error(intl.formatMessage({
-          id: "products-error-loading",
-          description: "Error loading products",
-          defaultMessage: "Error loading products: {error}"
-        }, { error: error.message }));
+        if (!cancelled) {
+          toast.error(intl.formatMessage({
+            id: "products-error-loading",
+            description: "Error loading products",
+            defaultMessage: "Error loading products: {error}"
+          }, { error: error.message }));
+        }
       } finally {
-        setLoadProducts(false);
+        if (!cancelled) setLoadProducts(false);
       }
     };
 
     fetchProducts();
-  }, [searchTerm, sortBy, filterCategory, priceRange, intl]);
+    return () => {
+      cancelled = true;
+    };
+  }, [intl]);
+
+  const products = useMemo(
+    () => filterProducts(allProducts, { searchTerm, sortBy, filterCategory, priceRange }),
+    [allProducts, searchTerm, sortBy, filterCategory, priceRange]
+  );
 
   return (
     <>
