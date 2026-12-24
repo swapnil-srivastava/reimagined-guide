@@ -72,7 +72,7 @@ export default function Footer() {
             </Link>
             
             <Link 
-              href="/technology" 
+              href="/#technology" 
               className="flex items-center gap-1 text-xs text-[var(--text-primary)] opacity-70 hover:opacity-100 hover:text-[var(--color-primary)] transition-all duration-200"
             >
               <FontAwesomeIcon icon={faGlobe} className="w-3 h-3" />
