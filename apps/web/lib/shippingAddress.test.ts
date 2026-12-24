@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addressFromMetadata, addressLines, addressToMetadata, parseShippingAddress } from "./shippingAddress.ts";
+import { addressFromMetadata, addressLines, addressProblems, addressToMetadata, isValidPostcode, parseShippingAddress } from "./shippingAddress.ts";
 
 const valid = {
   address_line1: " Hauptstraße 1 ",
@@ -52,4 +52,20 @@ test("address lines skip empty parts", () => {
     "10115 Berlin",
     "Germany",
   ]);
+});
+
+test("postcodes from every launch country pass, junk doesn't", () => {
+  for (const code of ["10115", "75008", "SW1A 1AA", "EC1A1BB", "90210", "90210-1234", "110001", "2000", "6011", "D02 X285"]) {
+    assert.ok(isValidPostcode(code), code);
+  }
+  for (const code of ["", "1", "!!", "ab", "ABCDE", "12_45", "-1234", "12345678901"]) {
+    assert.ok(!isValidPostcode(code), code);
+  }
+});
+
+test("problems name each field still needed, in form order", () => {
+  assert.deepEqual(addressProblems({ state: "Berlin" }), ["address_line1", "postal_code", "city", "country"]);
+  assert.deepEqual(addressProblems({ ...valid, postal_code: "??", city: "123" }), ["postal_code", "city"]);
+  assert.deepEqual(addressProblems(valid), []);
+  assert.equal(parseShippingAddress({ ...valid, country: "12" }), null);
 });

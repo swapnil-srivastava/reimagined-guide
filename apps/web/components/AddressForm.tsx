@@ -1,6 +1,6 @@
 'use client';
 
-import { parseShippingAddress } from "../lib/shippingAddress";
+import { addressProblems, AddressField, parseShippingAddress } from "../lib/shippingAddress";
 import { useEffect, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import toast from "react-hot-toast";
@@ -206,6 +206,9 @@ const AddressForm : React.FC<AddressFormProps>= ({ profile, addressState, editSa
                     />
                 </div>
 
+                {/* Which required fields are still missing or not valid, once the customer has started typing */}
+                <MissingFields data={data} />
+
                 {/* Button Section */}
                 <div className="flex justify-center gap-3 mt-4">
                     <button type="submit"
@@ -237,3 +240,30 @@ const AddressForm : React.FC<AddressFormProps>= ({ profile, addressState, editSa
   };
   
   export default AddressForm;
+
+/** Lists the fields that still stop Save, e.g. "Still needed: postal code (like 10115 or SW1A 1AA)" */
+function MissingFields({ data }: { data: unknown }) {
+    const intl = useIntl();
+    const source = (data && typeof data === "object" ? data : {}) as Record<string, unknown>;
+    const started = Object.values(source).some((value) => typeof value === "string" && value.trim() !== "");
+    const problems = addressProblems(data);
+    if (!started || problems.length === 0) return null;
+
+    const label: Record<AddressField, string> = {
+        address_line1: intl.formatMessage({ id: "address-missing-street", description: "Address form: street field still needed", defaultMessage: "street and house number" }),
+        postal_code: intl.formatMessage({ id: "address-missing-postcode", description: "Address form: postal code still needed or not valid", defaultMessage: "postal code (like 10115 or SW1A 1AA)" }),
+        city: intl.formatMessage({ id: "address-missing-city", description: "Address form: city still needed", defaultMessage: "city" }),
+        country: intl.formatMessage({ id: "address-missing-country", description: "Address form: country still needed", defaultMessage: "country" }),
+    };
+    return (
+        <p className="mt-1 text-sm text-center" role="status" data-testid="address-missing">
+            <FormattedMessage
+                id="address-missing-fields"
+                description="Address form: which required fields are still missing before Save works"
+                defaultMessage="Still needed: {fields}"
+                values={{ fields: intl.formatList(problems.map((key) => label[key]), { type: "conjunction" }) }}
+            />
+        </p>
+    );
+}
+

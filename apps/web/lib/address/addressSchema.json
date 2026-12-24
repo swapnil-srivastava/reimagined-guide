@@ -8,7 +8,7 @@
     },
     "address_line2": {
       "type": "string",
-      "minLength": 2,
+      "minLength": 1,
       "maxLength": 255
     },
     "postal_code": {
@@ -23,7 +23,7 @@
     },
     "state": {
       "type": "string",
-      "minLength": 2,
+      "minLength": 1,
       "maxLength": 100
     },
     "country": {
@@ -32,5 +32,10 @@
       "maxLength": 100
     }
   },
-  "required": ["address_line1", "postal_code", "city", "country"]
+  "required": [
+    "address_line1",
+    "postal_code",
+    "city",
+    "country"
+  ]
 }
