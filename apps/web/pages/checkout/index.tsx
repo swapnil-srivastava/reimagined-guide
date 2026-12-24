@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { parseShippingAddress } from '../../lib/shippingAddress';
+import { ADDRESS_ORDER } from '../../lib/address/savedAddresses';
 import { FormattedMessage, useIntl } from "react-intl";
 import Image from "next/image";
 import Link from "next/link";
@@ -94,20 +95,33 @@ function Checkout() {
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [showCaptcha, setShowCaptcha] = useState(false);
   const captchaRef = useRef<HCaptcha>(null);
+  // Read (not watched) by the address load below
+  const customerAddressRef = useRef(customerAddress);
+  customerAddressRef.current = customerAddress;
 
   // Determine effective user ID (profile takes priority, then anonymous user)
   const effectiveUserId = profile?.id || anonymousUser?.id;
 
   useEffect(() => {
     const checkAddress = async () => {
-      if (profile) {
+      // Keep the address chosen in the cart; only when none is chosen yet
+      // (checkout opened directly) use the customer's newest saved address
+      if (profile && !parseShippingAddress(customerAddressRef.current)) {
         const { data, error } = await supaClient
           .from('addresses')
           .select('*')
-          .eq('user_id', profile.id);
+          .eq('user_id', profile.id)
+          .order(ADDRESS_ORDER.column, { ascending: ADDRESS_ORDER.ascending, nullsFirst: ADDRESS_ORDER.nullsFirst })
+          .order('created_at', { ascending: false })
+          .limit(1);
 
-          const [ supaBaseAddress ] = data ?? [];
-          dispatch(addToCartAddressCreate(supaBaseAddress));
+        if (error) {
+          // The page still works: without an address, payment stays blocked and says why
+          console.error('Error fetching address:', error);
+          return;
+        }
+        const [ supaBaseAddress ] = data ?? [];
+        if (supaBaseAddress) dispatch(addToCartAddressCreate(supaBaseAddress));
       }
     };
 

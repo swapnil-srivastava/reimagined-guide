@@ -13,7 +13,8 @@ import {
   faMapMarkerAlt,
   faTruck,
   faReceipt,
-  faArrowLeft
+  faArrowLeft,
+  faPlus
 } from "@fortawesome/free-solid-svg-icons";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -35,7 +36,9 @@ import { UserProfile } from "../lib/hooks";
 import { supaClient } from "../supa-client";
 
 // Redux
-import { addToCartAddressCreate, addToCartDelete } from "../redux/actions/actions";
+import { addToCartAddressCreate, addToCartAddressDelete, addToCartDelete } from "../redux/actions/actions";
+import { ADDRESS_ORDER, MAX_SAVED_ADDRESSES, pickSelectedAddress } from "../lib/address/savedAddresses";
+import toast from "react-hot-toast";
 import { RootState } from "../lib/interfaces/interface";
 
 export interface ProductWithQuantity extends PRODUCT {
@@ -70,7 +73,9 @@ const CartPage : React.FC<CartPageProps> = ({ cartItems, profile, address }) => 
 
     const [editSavedAddress , setEditSavedAddress] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState<boolean>(true);
-    const [fetchedAddress, setFetchedAddress] = useState<ADDRESS | null>(null);
+    // Signed-in customers' saved addresses, newest first (shop audit S11)
+    const [savedAddresses, setSavedAddresses] = useState<ADDRESS[]>([]);
+    const [loadFailed, setLoadFailed] = useState<boolean>(false);
 
     // Calculate total quantity of all items in cart
     // Downloads only: nothing ships, so no address or delivery choice
@@ -86,21 +91,22 @@ const CartPage : React.FC<CartPageProps> = ({ cartItems, profile, address }) => 
             const { data, error } = await supaClient
               .from('addresses')
               .select('*')
-              .eq('user_id', profile.id);
-    
-            if (error) {
-              console.error('Error fetching address:', error);
-              setIsLoading(false);
-              return;
-            }
+              .eq('user_id', profile.id)
+              .order(ADDRESS_ORDER.column, { ascending: ADDRESS_ORDER.ascending, nullsFirst: ADDRESS_ORDER.nullsFirst })
+              .order('created_at', { ascending: false })
+              .limit(MAX_SAVED_ADDRESSES);
 
-            const [ supaBaseAddress ] = data || [];
-            if (supaBaseAddress) {
-              dispatch(addToCartAddressCreate(supaBaseAddress));
-              setFetchedAddress(supaBaseAddress);
-            }
+            if (error) throw error;
+
+            const list = (data || []) as ADDRESS[];
+            setSavedAddresses(list);
+            setLoadFailed(false);
+            // Keep the address already chosen in this visit, else ship to the newest
+            const selected = pickSelectedAddress(list, address);
+            if (selected) dispatch(addToCartAddressCreate(selected));
           } catch (error) {
-            console.error('Error fetching address:', error);
+            console.error('Error fetching addresses:', error);
+            setLoadFailed(true);
           } finally {
             setIsLoading(false);
           }
@@ -111,6 +117,8 @@ const CartPage : React.FC<CartPageProps> = ({ cartItems, profile, address }) => 
       };
 
       checkAddress();
+      // Load once per signed-in customer; the chosen address is read, not watched
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [profile, dispatch]);
 
     const handleProductDelete = (product: PRODUCT) => {
@@ -202,7 +210,10 @@ const CartPage : React.FC<CartPageProps> = ({ cartItems, profile, address }) => 
                 {/* Address Section */}
                 {!onlyDigital && (
                 <AddressSection 
-                  address={fetchedAddress || address}
+                  address={address}
+                  savedAddresses={savedAddresses}
+                  setSavedAddresses={setSavedAddresses}
+                  loadFailed={loadFailed}
                   profile={profile}
                   isLoading={isLoading}
                   editSavedAddress={editSavedAddress}
@@ -490,39 +501,81 @@ function OrderSummary({
 }
 
 // Address Section Component
+// Guests keep one address for this order. Signed-in customers pick one of their
+// saved addresses, edit or delete it, or add another (shop audit S11).
 function AddressSection({
   address,
+  savedAddresses,
+  setSavedAddresses,
+  loadFailed,
   editSavedAddress,
   setEditSavedAddress,
   profile,
   isLoading
 }: {
   address: ADDRESS | null;
+  savedAddresses: ADDRESS[];
+  setSavedAddresses: (list: ADDRESS[]) => void;
+  loadFailed: boolean;
   editSavedAddress: boolean;
   setEditSavedAddress: (value: boolean) => void;
   profile: UserProfile | null;
   isLoading: boolean;
 }) {
+  const dispatch = useDispatch();
+  const intl = useIntl();
+  // Signed in: the saved address being edited, or null while adding a new one
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const signedIn = Boolean(profile?.id);
+
   // Check if we have a valid address with actual data (not just an empty object)
   const hasValidAddress = address && 
     address.address_line1 && 
     address.address_line1.trim() !== '';
 
+  const openForm = (id: number | null) => {
+    setEditingId(id);
+    setEditSavedAddress(true);
+  };
+
+  const handleSaved = (row: ADDRESS) => {
+    const rest = savedAddresses.filter((item) => item.id !== row.id);
+    setSavedAddresses([row, ...rest]);
+  };
+
+  const removeAddress = async (id: number) => {
+    if (!profile?.id) return;
+    const { error } = await supaClient.from('addresses').delete().eq('id', id).eq('user_id', profile.id);
+    if (error) {
+      toast.error(intl.formatMessage({ id: "cart-address-delete-failed", description: "Cart: a saved address could not be deleted", defaultMessage: "Could not delete the address. Please try again." }));
+      return;
+    }
+    const rest = savedAddresses.filter((item) => item.id !== id);
+    setSavedAddresses(rest);
+    if (address?.id === id) {
+      const next = pickSelectedAddress(rest, null);
+      dispatch(next ? addToCartAddressCreate(next) : addToCartAddressDelete(null));
+    }
+  };
+
   if (editSavedAddress) {
+    const editing = signedIn && editingId !== null ? savedAddresses.find((item) => item.id === editingId) : undefined;
     return (
     <div className="bg-white card--white dark:bg-fun-blue-800 rounded-2xl shadow-lg border border-gray-200 dark:border-fun-blue-600 p-6">
         <AddressForm
           profile={profile}
-          addressState={address}
+          // Adding another address starts empty; guests edit their one address
+          addressState={(signedIn ? editing : address) as unknown as addressJSON}
           editSavedAddress={editSavedAddress}
           setEditSavedAddress={setEditSavedAddress}
+          addressId={signedIn ? editingId : null}
+          onSaved={handleSaved}
         />
       </div>
     );
   }
 
-  return (
-  <div className="bg-white card--white dark:bg-fun-blue-800 rounded-2xl shadow-lg border border-gray-200 dark:border-fun-blue-600 p-6">
+  const heading = (
       <div className="flex items-center gap-3 mb-4">
         <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
           <FontAwesomeIcon icon={faMapMarkerAlt} className="w-5 h-5 text-blue-600 dark:text-blue-400" />
@@ -535,6 +588,40 @@ function AddressSection({
           />
         </h2>
       </div>
+  );
+
+  const addressText = (item: ADDRESS) => (
+          <div className="text-sm text-gray-600 dark:text-blog-white space-y-1 min-w-0 break-words">
+            <div>{item.address_line1}</div>
+            {item.address_line2 && <div>{item.address_line2}</div>}
+            <div>
+              {item.postal_code}, {item.city}
+            </div>
+            {item.state && <div>{item.state}</div>}
+            <div>{item.country}</div>
+          </div>
+  );
+
+  const addButton = (label: React.ReactNode) => (
+          <button
+            onClick={() => openForm(null)}
+            className="bg-hit-pink-500 hover:brightness-110 on-accent text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105"
+          >
+            {label}
+          </button>
+  );
+
+  const addLabel = (
+            <FormattedMessage
+              id="cart-add-address"
+              description="Add address"
+              defaultMessage="Add Address"
+            />
+  );
+
+  return (
+  <div className="bg-white card--white dark:bg-fun-blue-800 rounded-2xl shadow-lg border border-gray-200 dark:border-fun-blue-600 p-6">
+      {heading}
 
       {isLoading ? (
         <div className="animate-pulse">
@@ -542,22 +629,75 @@ function AddressSection({
           <div className="h-4 bg-gray-200 dark:bg-gray-600 rounded mb-2 w-3/4"></div>
           <div className="h-4 bg-gray-200 dark:bg-gray-600 rounded w-1/2"></div>
         </div>
-      ) : hasValidAddress ? (
+      ) : signedIn && loadFailed ? (
+        <p className="text-sm text-gray-600 dark:text-blog-white py-2" role="alert">
+          <FormattedMessage
+            id="cart-address-load-failed"
+            description="Cart: the customer's saved addresses could not be loaded"
+            defaultMessage="Your saved addresses could not be loaded. Please reload the page."
+          />
+        </p>
+      ) : signedIn && savedAddresses.length > 0 ? (
+        <div className="space-y-3">
+          <fieldset className="space-y-3" data-testid="saved-addresses">
+            <legend className="sr-only">
+              <FormattedMessage id="cart-address-choose" description="Cart: screen-reader label for choosing a saved delivery address" defaultMessage="Choose a delivery address" />
+            </legend>
+            {savedAddresses.map((item) => {
+              const selected = address?.id === item.id;
+              return (
+                <div
+                  key={item.id}
+                  className={`flex items-start gap-3 rounded-xl border p-3 ${selected ? 'border-hit-pink-500 ring-1 ring-hit-pink-500' : 'border-gray-200 dark:border-fun-blue-600'}`}
+                >
+                  <input
+                    type="radio"
+                    name="saved-address"
+                    id={`saved-address-${item.id}`}
+                    className="mt-1 shrink-0"
+                    checked={selected}
+                    onChange={() => dispatch(addToCartAddressCreate(item))}
+                  />
+                  <label htmlFor={`saved-address-${item.id}`} className="flex-1 min-w-0 cursor-pointer">
+                    {addressText(item)}
+                  </label>
+                  <div className="flex shrink-0">
+                    <button
+                      onClick={() => openForm(item.id)}
+                      className="p-2 text-gray-400 hover:text-hit-pink-500 transition-colors duration-200"
+                      aria-label={intl.formatMessage({ id: "cart-address-edit", description: "Cart: edit a saved address", defaultMessage: "Edit address" })}
+                    >
+                      <FontAwesomeIcon icon={faPenToSquare} className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => removeAddress(item.id)}
+                      className="p-2 text-gray-400 hover:text-hit-pink-500 transition-colors duration-200"
+                      aria-label={intl.formatMessage({ id: "cart-address-delete", description: "Cart: delete a saved address", defaultMessage: "Delete address" })}
+                    >
+                      <FontAwesomeIcon icon={faTrash} className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </fieldset>
+          {savedAddresses.length < MAX_SAVED_ADDRESSES && (
+            <button
+              onClick={() => openForm(null)}
+              className="flex items-center gap-2 text-sm font-semibold text-blog-black dark:text-blog-white hover:text-hit-pink-500 py-1"
+            >
+              <FontAwesomeIcon icon={faPlus} className="w-3 h-3" />
+              <FormattedMessage id="cart-add-another-address" description="Cart: add a second or further delivery address" defaultMessage="Add another address" />
+            </button>
+          )}
+        </div>
+      ) : !signedIn && hasValidAddress ? (
         <div className="flex justify-between items-start">
-          <div className="text-sm text-gray-600 dark:text-blog-white space-y-1">
-            <div>{address.address_line1}</div>
-            {address.address_line2 && <div>{address.address_line2}</div>}
-            <div>
-              {address.postal_code}, {address.city}
-            </div>
-            {address.state && <div>{address.state}</div>}
-            <div>{address.country}</div>
-          </div>
-          
+          {addressText(address)}
           <button
-            onClick={() => setEditSavedAddress(true)}
+            onClick={() => openForm(null)}
             className="p-2 text-gray-400 hover:text-hit-pink-500 dark:hover:text-hit-pink-400 transition-colors duration-200"
-            aria-label="Edit address"
+            aria-label={intl.formatMessage({ id: "cart-address-edit", description: "Cart: edit a saved address", defaultMessage: "Edit address" })}
           >
             <FontAwesomeIcon icon={faPenToSquare} className="w-4 h-4" />
           </button>
@@ -571,16 +711,7 @@ function AddressSection({
               defaultMessage="No delivery address added"
             />
           </p>
-          <button
-            onClick={() => setEditSavedAddress(true)}
-            className="bg-hit-pink-500 hover:brightness-110 on-accent text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105"
-          >
-            <FormattedMessage
-              id="cart-add-address"
-              description="Add address"
-              defaultMessage="Add Address"
-            />
-          </button>
+          {addButton(addLabel)}
         </div>
       )}
     </div>
