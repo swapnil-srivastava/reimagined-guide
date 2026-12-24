@@ -20,6 +20,8 @@ import {
   StockShortfall,
 } from '../../lib/server/stock';
 import { handleChargeRefunded } from '../../lib/server/refunds';
+import { releaseHeldOrder, stripeHold } from '../../lib/server/paymentHold';
+import { orderNumber } from '../../lib/orders';
 import { handleStripeDispute } from '../../lib/server/disputes';
 import { createBookingLink } from '../../lib/server/booking';
 import { escapeHtml } from '../../lib/server/mailer';
@@ -96,6 +98,10 @@ const handler = async (
             return;
           }
         }
+
+        // Shop carts reserve the card at checkout; the money is taken below,
+        // once save_order_items has confirmed the stock (shop audit S18)
+        const heldPayment = orderType === 'cart' && (await stripeHold.isHeld(paymentIntentId));
 
         // Line items with their products, and the promo code when there was a discount
         const discount = (session.total_details?.amount_discount || 0) / 100;
@@ -311,6 +317,32 @@ const handler = async (
             console.log('Order items created and stock updated');
             if (stockShortfalls.length > 0) {
               console.warn(`⚠️ Order ${orderData.id} oversold:`, stockShortfalls);
+            }
+
+            if (heldPayment) {
+              // Sold out while the buyer paid: release the card, never charge
+              let releaseReason: 'sold_out' | 'capture_failed' | null = stockShortfalls.length > 0 ? 'sold_out' : null;
+              if (!releaseReason) {
+                try {
+                  await stripeHold.capture(paymentIntentId);
+                } catch (captureError) {
+                  console.error(`❌ Capturing payment ${paymentIntentId} failed:`, captureError);
+                  releaseReason = 'capture_failed';
+                }
+              }
+              if (releaseReason) {
+                await releaseHeldOrder({
+                  hold: stripeHold,
+                  paymentRef: paymentIntentId,
+                  orderId: orderData.id,
+                  orderNumber: orderNumber(orderData),
+                  customerEmail: customerEmail || null,
+                  shortfalls: stockShortfalls,
+                  reason: releaseReason,
+                });
+                res.json({ received: true, released: releaseReason });
+                return;
+              }
             }
 
             // Download links for digital products, by email. Never fails the

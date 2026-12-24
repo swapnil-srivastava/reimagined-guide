@@ -135,6 +135,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       payment_method_types: ['card'],
       line_items,
       ...(shippingOptions ? { shipping_options: shippingOptions } : {}),
+      // Shop carts: the card is only reserved here; the webhook takes the money
+      // once stock is confirmed, or releases it if an item sold out meanwhile
+      // (shop audit S18). Service packages are charged straight away.
+      ...(order_type === 'cart' ? { payment_intent_data: { capture_method: 'manual' as const } } : {}),
       mode: 'payment',
       // Codes are made in the Stripe dashboard (Products → Coupons). The
       // webhook saves the discount and code on the order.

@@ -8,7 +8,7 @@ import { parseReceiptQuery, receiptFromOrder, receiptFromStripeSession, Receipt 
 // order number, item names, quantities and totals only; never the email or address.
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
-const RECEIPT_SELECT = 'id, total, payment_method, order_items(name, quantity, price, product_id, products(name))';
+const RECEIPT_SELECT = 'id, total, payment_method, metadata, order_items(name, quantity, price, product_id, products(name))';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse<Receipt | { message: string }>) {
   if (req.method !== 'GET') {

@@ -3,6 +3,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import paypal from '@paypal/checkout-server-sdk';
 import { grantOrderDownloads } from '../../lib/server/downloads';
 import { supaServerClient } from '../../supa-server-client';
+import { soldOutLines, stockShortfalls, type StockRow } from '../../lib/server/paymentHoldText';
 import { getAuthedRequest } from '../../lib/server/supabase-user';
 import { ADMIN_EMAIL, escapeHtml, sendMail } from '../../lib/server/mailer';
 import {
@@ -68,6 +69,25 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const authed = await getAuthedRequest(req);
       if (!authed || authed.user.id !== userId) {
         return res.status(403).json({ message: 'This order belongs to another account' });
+      }
+    }
+
+    // Check stock just before PayPal takes the money: if an item sold out
+    // while the buyer was in PayPal, don't capture, so they aren't charged
+    // (shop audit S18). save_order_items below still guards the last moment.
+    if (supaServerClient && paidItems.length > 0) {
+      const wanted = paidItems.map((item: any) => ({ product_id: (item?.sku as string) || null, quantity: parseInt(item?.quantity, 10) || 0 }));
+      const ids = wanted.map((item) => item.product_id).filter((id): id is string => Boolean(id));
+      const { data: stockRows, error: stockError } = await supaServerClient.from('products').select('id, name, stock').in('id', ids);
+      if (!stockError) {
+        const short = stockShortfalls(wanted, (stockRows ?? []) as StockRow[]);
+        if (short.length > 0) {
+          return res.status(409).json({
+            message: `Sorry, this sold out while you were paying: ${soldOutLines(short).join('; ')}. You have not been charged.`,
+          });
+        }
+      } else {
+        console.error('PayPal capture: stock check failed, capturing anyway:', stockError);
       }
     }
 
