@@ -38,3 +38,8 @@ test("a Stripe session not yet saved shows its lines without a number; unpaid is
   assert.deepEqual(paid.lines, [{ name: "Batman", quantity: 1, amount: 19 }]);
   assert.equal(receiptFromStripeSession({ payment_status: "unpaid", amount_total: 1000 }, null).status, "not_paid");
 });
+
+test("delivery sent as a Stripe shipping rate shows as its own line", () => {
+  const r = receiptFromStripeSession({ payment_status: "paid", amount_total: 2761, shipping_cost: { amount_total: 500 }, line_items: { data: [{ description: "Batman", quantity: 1, amount_total: 2261 }] } }, null);
+  assert.deepEqual(r.lines.at(-1), { name: "Delivery", quantity: 1, amount: 5 });
+});

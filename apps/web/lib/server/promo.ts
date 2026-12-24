@@ -59,15 +59,18 @@ export async function findPromo(stripe: Stripe, raw: unknown): Promise<Promo> {
 }
 
 /**
- * The discount in euros on an order of `total` (products, tax and delivery,
- * as Stripe applies it to every line), rounded to the cent like Stripe.
- * Throws a PromoError when the order is below the code's minimum.
+ * The discount in euros on an order of `total`, rounded to the cent like
+ * Stripe. Codes cover products and their tax, never delivery (shop audit S12):
+ * Stripe checkout sends delivery as a shipping rate, which coupons don't touch,
+ * so `delivery` is taken out first. The minimum order is checked on the same
+ * amount, as Stripe does. Throws a PromoError when the order is below it.
  */
-export function promoDiscount(promo: Promo, total: number): number {
-  if (promo.minimumAmount && total < promo.minimumAmount) {
+export function promoDiscount(promo: Promo, total: number, delivery = 0): number {
+  const base = Math.max(total - delivery, 0);
+  if (promo.minimumAmount && base < promo.minimumAmount) {
     throw new PromoError(`That promo code needs an order of at least €${promo.minimumAmount.toFixed(2)}.`);
   }
-  const cents = Math.round(total * 100);
+  const cents = Math.round(base * 100);
   const off = promo.percentOff ? Math.round((cents * promo.percentOff) / 100) : Math.round((promo.amountOff ?? 0) * 100);
   return Math.min(off, cents) / 100;
 }

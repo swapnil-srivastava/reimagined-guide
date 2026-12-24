@@ -75,7 +75,13 @@ export interface StripeLineLike {
  * webhook has saved the order. Amounts from Stripe are in cents.
  */
 export function receiptFromStripeSession(
-  session: { payment_status?: string | null; amount_total?: number | null; line_items?: { data?: StripeLineLike[] } | null },
+  session: {
+    payment_status?: string | null;
+    amount_total?: number | null;
+    line_items?: { data?: StripeLineLike[] } | null;
+    /** Delivery is a Stripe shipping rate (shop audit S12) */
+    shipping_cost?: { amount_total?: number | null } | null;
+  },
   savedNumber: string | null
 ): Receipt {
   return {
@@ -83,10 +89,15 @@ export function receiptFromStripeSession(
     number: savedNumber,
     method: "card",
     total: money((session.amount_total ?? 0) / 100),
-    lines: (session.line_items?.data ?? []).map((line) => ({
-      name: line.description || "Item",
-      quantity: line.quantity ?? 1,
-      amount: money((line.amount_total ?? 0) / 100),
-    })),
+    lines: [
+      ...(session.line_items?.data ?? []).map((line) => ({
+        name: line.description || "Item",
+        quantity: line.quantity ?? 1,
+        amount: money((line.amount_total ?? 0) / 100),
+      })),
+      ...((session.shipping_cost?.amount_total ?? 0) > 0
+        ? [{ name: "Delivery", quantity: 1, amount: money((session.shipping_cost!.amount_total ?? 0) / 100) }]
+        : []),
+    ],
   };
 }
