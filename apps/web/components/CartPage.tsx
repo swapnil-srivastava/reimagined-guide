@@ -1,5 +1,6 @@
 'use client';
 
+import { parseShippingAddress } from '../lib/shippingAddress';
 import { FormattedMessage, useIntl } from "react-intl";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -352,10 +353,14 @@ function OrderSummary({
 }) {
   // Read before the early return so the hook order never changes
   const selectedDeliveryId = useSelector((state: RootState) => state.deliveryType?.deliveryType?.deliveryOption?.id);
+  const customerAddress = useSelector((state: RootState) => state.address?.customerAddress);
   if (!cartItems || cartItems.length === 0) return null;
   const onlyDigital = cartItems.every((item) => isDigital(item));
-  // Something to ship: the buyer must pick how before checking out (the server refuses it too)
-  const needsDelivery = !onlyDigital && !selectedDeliveryId;
+  // Something to ship: the buyer must say where and how before checking out
+  // (the server refuses it too)
+  const deliveryMissing = !onlyDigital && !selectedDeliveryId;
+  const addressMissing = !onlyDigital && !parseShippingAddress(customerAddress);
+  const needsDelivery = deliveryMissing || addressMissing;
 
   return (
     <div className="bg-white card--white dark:bg-fun-blue-800 rounded-2xl shadow-lg border border-gray-200 dark:border-fun-blue-600 p-6">
@@ -448,11 +453,25 @@ function OrderSummary({
             />
           </button>
           <p id="cart-delivery-needed" role="status" className="font-poppins mt-3 text-sm text-center text-[#b91c1c]">
+            {addressMissing && deliveryMissing ? (
+              <FormattedMessage
+                id="cart-address-and-delivery-first"
+                description="Cart: shown under the disabled checkout button until an address is added and a delivery option is picked"
+                defaultMessage="Add a delivery address and choose a delivery option below to continue."
+              />
+            ) : addressMissing ? (
+              <FormattedMessage
+                id="cart-add-address-first"
+                description="Cart: shown under the disabled checkout button until a delivery address is added"
+                defaultMessage="Add a delivery address below to continue."
+              />
+            ) : (
             <FormattedMessage
               id="cart-choose-delivery-first"
               description="Cart: shown under the disabled checkout button until a delivery option is picked"
               defaultMessage="Choose a delivery option below to continue."
             />
+            )}
           </p>
         </>
       ) : (

@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
+import { parseShippingAddress } from '../../lib/shippingAddress';
 import { FormattedMessage, useIntl } from "react-intl";
 import Image from "next/image";
 import Link from "next/link";
@@ -86,6 +87,9 @@ function Checkout() {
   // Something to ship but no delivery option picked (e.g. typed /checkout, or came
   // straight here): the buyer goes back to the cart; the server refuses it as well
   const deliveryMissing = (cartItems || []).length > 0 && !onlyDigital && !selectedDeliveryId;
+  // Same for the address: a parcel needs somewhere to go, and the order keeps it
+  const shippingAddress = onlyDigital ? null : parseShippingAddress(customerAddress);
+  const addressMissing = (cartItems || []).length > 0 && !onlyDigital && !shippingAddress;
   const [promo, setPromo] = useState<AppliedPromo | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [showCaptcha, setShowCaptcha] = useState(false);
@@ -102,7 +106,7 @@ function Checkout() {
           .select('*')
           .eq('user_id', profile.id);
 
-          const [ supaBaseAddress ] = data;
+          const [ supaBaseAddress ] = data ?? [];
           dispatch(addToCartAddressCreate(supaBaseAddress));
       }
     };
@@ -185,6 +189,7 @@ function Checkout() {
         body: JSON.stringify({
           items: cartRequestItems(),
           deliveryOptionId: selectedDeliveryId || null,
+          shippingAddress: shippingAddress || undefined,
           promoCode: promo?.code || undefined,
           withdrawalWaiver: hasDigital ? withdrawalWaiver : undefined,
         }),
@@ -302,7 +307,7 @@ function Checkout() {
               </div>
 
               {/* Delivery Address */}
-              {customerAddress && !onlyDigital && (
+              {!onlyDigital && (
                 <div className="bg-white card--white dark:bg-fun-blue-800 rounded-2xl shadow-lg border border-gray-200 dark:border-fun-blue-600 p-6">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 bg-fun-blue-300/20 dark:bg-fun-blue-500/30 rounded-full flex items-center justify-center">
@@ -317,13 +322,32 @@ function Checkout() {
                     </h2>
                   </div>
                   
+                  {shippingAddress ? (
                   <div className="text-sm text-gray-600 dark:text-blog-white space-y-1">
-                    <div>{customerAddress.address_line1}</div>
-                    {customerAddress.address_line2 && <div>{customerAddress.address_line2}</div>}
-                    <div>{customerAddress.postal_code}, {customerAddress.city}</div>
-                    {customerAddress.state && <div>{customerAddress.state}</div>}
-                    <div>{customerAddress.country}</div>
+                    <div>{shippingAddress.address_line1}</div>
+                    {shippingAddress.address_line2 && <div>{shippingAddress.address_line2}</div>}
+                    <div>{shippingAddress.postal_code}, {shippingAddress.city}</div>
+                    {shippingAddress.state && <div>{shippingAddress.state}</div>}
+                    <div>{shippingAddress.country}</div>
                   </div>
+                  ) : (
+                  <div role="alert" className="font-poppins text-sm text-[#b91c1c]">
+                    <p className="mb-3">
+                      <FormattedMessage
+                        id="checkout-address-missing"
+                        description="Checkout: no delivery address for a cart with physical products"
+                        defaultMessage="We don't have a delivery address yet. Please add one in your cart before paying."
+                      />
+                    </p>
+                    <Link href="/cart" className="inline-block rounded-lg bg-hit-pink-500 px-4 py-2 font-semibold text-[#0a0a0a] hover:brightness-110">
+                      <FormattedMessage
+                        id="checkout-address-missing-back"
+                        description="Checkout: button back to the cart to add a delivery address"
+                        defaultMessage="Add address"
+                      />
+                    </Link>
+                  </div>
+                  )}
                 </div>
               )}
 
@@ -515,7 +539,7 @@ function Checkout() {
                   {/* Stripe Payment Button */}
                   <button
                     onClick={handleStripeCheckout}
-                    disabled={isProcessing || !cartItems || cartItems.length === 0 || (showCaptcha && !captchaToken) || waiverMissing || deliveryMissing}
+                    disabled={isProcessing || !cartItems || cartItems.length === 0 || (showCaptcha && !captchaToken) || waiverMissing || deliveryMissing || addressMissing}
                     className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 hover:brightness-110 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed on-accent text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105 disabled:transform-none"
                   >
                     <div className="flex items-center justify-center gap-3">
@@ -563,9 +587,10 @@ function Checkout() {
                     totalCost={promo ? promo.total : totalCost}
                     cartItems={cartItems}
                     deliveryOptionId={selectedDeliveryId || null}
+                    shippingAddress={shippingAddress}
                     promoCode={promo?.code}
                     withdrawalWaiver={hasDigital ? withdrawalWaiver : undefined}
-                    disabled={isProcessing || !cartItems || cartItems.length === 0 || waiverMissing || deliveryMissing}
+                    disabled={isProcessing || !cartItems || cartItems.length === 0 || waiverMissing || deliveryMissing || addressMissing}
                     onSuccess={() => router.push(hasDigital ? '/success?download=1' : '/success')}
                     currency="EUR"
                   />

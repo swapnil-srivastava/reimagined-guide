@@ -1,4 +1,5 @@
 import React from 'react';
+import type { ShippingAddress } from '../lib/shippingAddress';
 import { FormattedMessage } from 'react-intl';
 import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
 import toast from 'react-hot-toast';
@@ -17,6 +18,8 @@ interface PayPalCheckoutButtonProps {
   totalCost: number;
   cartItems: any[];
   deliveryOptionId: string | null;
+  // Required by the server when something ships; saved on the order at capture
+  shippingAddress?: ShippingAddress | null;
   /** A promo code checked on the checkout page; the server checks it again */
   promoCode?: string | null;
   /** Ticked on the checkout page when the cart has a download */
@@ -30,6 +33,7 @@ const PayPalCheckoutButton: React.FC<PayPalCheckoutButtonProps> = ({
   totalCost,
   cartItems,
   deliveryOptionId,
+  shippingAddress = null,
   promoCode = null,
   withdrawalWaiver,
   disabled,
@@ -49,6 +53,7 @@ const PayPalCheckoutButton: React.FC<PayPalCheckoutButtonProps> = ({
         body: JSON.stringify({
           items: cartItems.map((item) => ({ id: item.id, quantity: item.quantity })),
           deliveryOptionId,
+          shippingAddress: shippingAddress || undefined,
           promoCode,
           withdrawalWaiver,
         }),
@@ -84,6 +89,7 @@ const PayPalCheckoutButton: React.FC<PayPalCheckoutButtonProps> = ({
         },
         body: JSON.stringify({
           orderId: data.orderID,
+          shippingAddress: shippingAddress || undefined,
         }),
       });
 

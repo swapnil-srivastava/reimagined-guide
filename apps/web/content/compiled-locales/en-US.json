@@ -1243,6 +1243,12 @@
       "value": "Put back into stock"
     }
   ],
+  "admin-order-ship-to": [
+    {
+      "type": 0,
+      "value": "Ship to"
+    }
+  ],
   "admin-order-signed-in": [
     {
       "type": 0,
@@ -4343,6 +4349,18 @@
       "value": "Add Address"
     }
   ],
+  "cart-add-address-first": [
+    {
+      "type": 0,
+      "value": "Add a delivery address below to continue."
+    }
+  ],
+  "cart-address-and-delivery-first": [
+    {
+      "type": 0,
+      "value": "Add a delivery address and choose a delivery option below to continue."
+    }
+  ],
   "cart-choose-delivery-first": [
     {
       "type": 0,
@@ -4451,6 +4469,18 @@
     {
       "type": 0,
       "value": "Shopping Cart"
+    }
+  ],
+  "checkout-address-missing": [
+    {
+      "type": 0,
+      "value": "We don't have a delivery address yet. Please add one in your cart before paying."
+    }
+  ],
+  "checkout-address-missing-back": [
+    {
+      "type": 0,
+      "value": "Add address"
     }
   ],
   "checkout-anonymous-signin-failed": [
