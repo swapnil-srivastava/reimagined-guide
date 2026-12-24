@@ -4355,10 +4355,46 @@
       "value": "Add a delivery address below to continue."
     }
   ],
+  "cart-added-up-to-stock": [
+    {
+      "type": 0,
+      "value": "Only "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " in stock, so your cart now has "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "cart-address-and-delivery-first": [
     {
       "type": 0,
       "value": "Add a delivery address and choose a delivery option below to continue."
+    }
+  ],
+  "cart-all-stock-in-cart": [
+    {
+      "type": 0,
+      "value": "Only "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " in stock, and they're all in your cart already."
     }
   ],
   "cart-choose-delivery-first": [
@@ -4371,6 +4407,12 @@
     {
       "type": 0,
       "value": "Continue Shopping"
+    }
+  ],
+  "cart-download-already-in": [
+    {
+      "type": 0,
+      "value": "This download is already in your cart."
     }
   ],
   "cart-item-digital-download": [
@@ -4469,6 +4511,26 @@
     {
       "type": 0,
       "value": "Shopping Cart"
+    }
+  ],
+  "cart-sold-out": [
+    {
+      "type": 0,
+      "value": "Sorry, this is sold out."
+    }
+  ],
+  "cart-stock-limit": [
+    {
+      "type": 0,
+      "value": "Only "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " in stock"
     }
   ],
   "checkout-address-missing": [
