@@ -152,7 +152,8 @@ export default function ProductDetail() {
     }
   };
 
-  // Straight to checkout with the chosen quantity; the server prices it
+  // A download goes straight to payment. Something to ship goes to the cart
+  // first, where the buyer picks a delivery option (never shipped for free).
   const handleBuyNow = async () => {
     if (!product || buying) return;
     setBuying(true);
@@ -160,7 +161,8 @@ export default function ProductDetail() {
       if (isDigital(product)) {
         await startCheckout([{ id: product.id, quantity: 1 }], { withdrawalWaiver: waiver });
       } else {
-        await startCheckout([{ id: product.id, quantity: clampQuantity(quantity, product.stock ?? 0) }]);
+        dispatch(addToCartInsert({ ...product, quantity: clampQuantity(quantity, product.stock ?? 0) }));
+        await router.push('/cart');
       }
     } catch (error: any) {
       console.error(error);
@@ -252,7 +254,7 @@ export default function ProductDetail() {
     </>
   );
   const buyLabel = (
-    <FormattedMessage id="product-detail-buy-now" description="Product page button that goes straight to checkout" defaultMessage="Buy now" />
+    <FormattedMessage id="product-detail-buy-now" description="Product page button: a download goes straight to payment, other items open the cart" defaultMessage="Buy now" />
   );
 
   return (
