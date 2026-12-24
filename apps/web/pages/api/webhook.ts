@@ -23,6 +23,7 @@ import { handleChargeRefunded } from '../../lib/server/refunds';
 import { handleStripeDispute } from '../../lib/server/disputes';
 import { createBookingLink } from '../../lib/server/booking';
 import { escapeHtml } from '../../lib/server/mailer';
+import { addressFromMetadata, addressLines, SavedShippingAddress } from '../../lib/shippingAddress';
 
 /**
  * Removes an order whose items failed to save, so Stripe's retry can write
@@ -177,6 +178,12 @@ const handler = async (
         if (sessionMetadata.has_digital === 'true') {
           orderMetadata.has_digital = true;
           orderMetadata.withdrawal_waiver = sessionMetadata.withdrawal_waiver || null;
+        }
+        // Where to send the parcel (see /api/checkout), with the buyer's name
+        const shippingAddress = addressFromMetadata(sessionMetadata);
+        if (shippingAddress) {
+          const name = session.customer_details?.name;
+          orderMetadata.shipping_address = { ...(name ? { name } : {}), ...shippingAddress };
         }
         if (discount > 0) {
           orderMetadata.discount = discount;
@@ -471,6 +478,11 @@ const handler = async (
                   <p style="color: #374151; margin: 5px 0;"><strong>Email:</strong> ${customerEmail || 'Not provided'}</p>
                   <p style="color: #374151; margin: 5px 0;"><strong>User ID:</strong> ${userId || 'Guest'}</p>
                 </div>
+                ${orderMetadata.shipping_address ? `
+                <div style="background-color: #fff7ed; border-radius: 12px; padding: 20px; margin-bottom: 20px; border-left: 4px solid #ea580c;">
+                  <h2 style="color: #ea580c; margin: 0 0 10px 0; font-size: 18px;">🚚 Ship to</h2>
+                  <p style="color: #374151; margin: 0; line-height: 1.6;">${addressLines(orderMetadata.shipping_address as SavedShippingAddress).map(escapeHtml).join('<br>')}</p>
+                </div>` : ''}
                 <div style="background-color: #f0f9ff; border-radius: 12px; padding: 20px; margin-bottom: 20px; border-left: 4px solid #5469d4;">
                   <h2 style="color: #5469d4; margin: 0 0 15px 0; font-size: 18px;">💳 Payment Information</h2>
                   <div style="margin-bottom: 10px;">

@@ -65,6 +65,8 @@ export interface PricedCart {
   total: number;
   /** At least one downloadable product: the buyer must waive the 14-day withdrawal right */
   hasDigital: boolean;
+  /** At least one physical product: needs a delivery option and a shipping address */
+  ships: boolean;
 }
 
 /** Shown when a cart with a download is sent without the withdrawal waiver */
@@ -142,8 +144,9 @@ export async function priceCart(
 
   // Something to ship needs a delivery option: a missing one is refused, never
   // priced as free. Nothing to ship when every item is a download.
-  const charge = deliveryCharge(deliveryOptionId, items.some((item) => !item.digital));
-  if (!charge.ok) {
+  const ships = items.some((item) => !item.digital);
+  const charge = deliveryCharge(deliveryOptionId, ships);
+  if (charge.ok === false) {
     throw new PricingError(charge.reason === "missing" ? DELIVERY_REQUIRED_MESSAGE : "Unknown delivery option");
   }
   const delivery = charge.price;
@@ -152,5 +155,5 @@ export async function priceCart(
   const tax = round2(subtotal * TAX_RATE);
   const total = round2(subtotal + tax + delivery);
 
-  return { items, subtotal, tax, delivery, total, hasDigital };
+  return { items, subtotal, tax, delivery, total, hasDigital, ships };
 }

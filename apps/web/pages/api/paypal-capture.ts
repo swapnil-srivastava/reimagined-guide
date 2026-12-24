@@ -15,6 +15,7 @@ import {
   shortfallWarningText,
   StockShortfall,
 } from '../../lib/server/stock';
+import { addressLines, parseShippingAddress, SavedShippingAddress } from '../../lib/shippingAddress';
 
 // PayPal environment setup
 function environment() {
@@ -46,7 +47,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const { orderId } = req.body || {};
+    const { orderId, shippingAddress } = req.body || {};
 
     if (!orderId || typeof orderId !== 'string') {
       return res.status(400).json({ message: 'Order ID is required' });
@@ -117,6 +118,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const reference: string = orderUnit?.reference_id || '';
     const promoCode = reference.startsWith('promo:') ? reference.slice('promo:'.length) : null;
     const discountLabel = promoCode ? `Discount (${promoCode})` : 'Discount';
+    // Where to send the parcel: the address the buyer entered on the website
+    // (required by /api/paypal-checkout when something ships), with their PayPal name
+    const address = parseShippingAddress(shippingAddress);
+    const payerName = [captureResult.payer?.name?.given_name, captureResult.payer?.name?.surname].filter(Boolean).join(' ');
+    const savedAddress: SavedShippingAddress | null = address ? { ...(payerName ? { name: payerName } : {}), ...address } : null;
 
     // Create order in database. Guest checkouts (no account) are saved too,
     // with no user_id, so their stock is lowered like any other order.
@@ -140,6 +146,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           metadata: {
             customer_email: payerEmail || null,
             paypal_order_id: orderId,
+            ...(savedAddress ? { shipping_address: savedAddress } : {}),
             ...(discount > 0 ? { discount, ...(promoCode ? { promo_code: promoCode } : {}) } : {}),
           },
           is_anonymous_order: !userId,
@@ -157,7 +164,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       // The payment is already captured and PayPal won't retry, so tell the
       // admin rather than lose the order silently
       console.error('Error creating order:', saveError);
-      const alertText = `A PayPal payment was captured but the order could not be saved, so stock was not updated and no confirmation email went out.\n\nCustomer: ${payerEmail || 'Unknown'}\nUser ID: ${userId || 'Guest'}\nPayPal Transaction ID: ${captureDetails.id}\nTotal: €${totalAmount.toFixed(2)}\n\nItems:\n${items.map((item) => `${item.name} x${item.quantity} (product ${item.product_id || 'n/a'})`).join('\n') || 'none'}\n\nError: ${saveError}`;
+      const alertText = `A PayPal payment was captured but the order could not be saved, so stock was not updated and no confirmation email went out.\n\nCustomer: ${payerEmail || 'Unknown'}\nUser ID: ${userId || 'Guest'}\nPayPal Transaction ID: ${captureDetails.id}\nTotal: €${totalAmount.toFixed(2)}\nShip to: ${savedAddress ? addressLines(savedAddress).join(', ') : 'n/a'}\n\nItems:\n${items.map((item) => `${item.name} x${item.quantity} (product ${item.product_id || 'n/a'})`).join('\n') || 'none'}\n\nError: ${saveError}`;
       await sendMail(
         ADMIN_EMAIL,
         `⚠️ PayPal order NOT saved - €${totalAmount.toFixed(2)}`,
@@ -317,6 +324,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 <p style="color: #374151; margin: 5px 0;"><strong>Email:</strong> ${escapeHtml(payerEmail) || 'Not provided'}</p>
                 <p style="color: #374151; margin: 5px 0;"><strong>User ID:</strong> ${escapeHtml(userId) || 'Guest'}</p>
               </div>
+              ${savedAddress ? `
+              <div style="background-color: #fff7ed; border-radius: 12px; padding: 20px; margin-bottom: 20px; border-left: 4px solid #ea580c;">
+                <h2 style="color: #ea580c; margin: 0 0 10px 0; font-size: 18px;">🚚 Ship to</h2>
+                <p style="color: #374151; margin: 0; line-height: 1.6;">${addressLines(savedAddress).map(escapeHtml).join('<br>')}</p>
+              </div>` : extraLines.some((line) => line.name === 'Delivery') ? `
+              <div style="background-color: #fef2f2; border-radius: 12px; padding: 20px; margin-bottom: 20px; border-left: 4px solid #b91c1c;">
+                <p style="color: #b91c1c; margin: 0;"><strong>No delivery address came with this order.</strong> Contact the buyer before sending it.</p>
+              </div>` : ''}
               <div style="background-color: #eff6ff; border-radius: 12px; padding: 20px; margin-bottom: 20px; border-left: 4px solid #0070ba;">
                 <h2 style="color: #0070ba; margin: 0 0 15px 0; font-size: 18px;">💳 Payment Information</h2>
                 <div style="margin-bottom: 10px;">

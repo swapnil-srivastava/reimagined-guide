@@ -12,6 +12,7 @@ import {
   priceCart,
 } from '../../lib/server/pricing';
 import { PromoError, findPromo } from '../../lib/server/promo';
+import { ADDRESS_REQUIRED_MESSAGE, addressToMetadata, parseShippingAddress } from '../../lib/shippingAddress';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
@@ -19,7 +20,8 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
  * Creates a Stripe Checkout session. Every amount comes from the server:
  * - service packages: `priceId`, which must be one of SERVICE_PACKAGES
  * - cart / Buy now: `items` as [{ id, quantity }] priced from the products
- *   table, plus `deliveryOptionId`, required when something ships
+ *   table, plus `deliveryOptionId` and `shippingAddress`, both required when
+ *   something ships (the address goes to the webhook in metadata)
  * The buyer is read from the `Authorization: Bearer <jwt>` header, never from the body.
  */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -29,7 +31,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const { priceId, items, deliveryOptionId, promoCode, withdrawalWaiver } = req.body || {};
+    const { priceId, items, deliveryOptionId, shippingAddress, promoCode, withdrawalWaiver } = req.body || {};
 
     // A Buy now from the shop works without signing in, but a token that is
     // sent must be valid, so nobody can attach an order to another account
@@ -70,6 +72,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         }
         metadata.has_digital = 'true';
         metadata.withdrawal_waiver = new Date().toISOString();
+      }
+      // Something to ship needs somewhere to ship it. The webhook saves the
+      // address on the order.
+      if (cart.ships) {
+        const address = parseShippingAddress(shippingAddress);
+        if (!address) {
+          return res.status(400).json({ message: ADDRESS_REQUIRED_MESSAGE });
+        }
+        Object.assign(metadata, addressToMetadata(address));
       }
       order_type = 'cart';
       line_items = cart.items.map((item) => ({

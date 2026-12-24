@@ -14,6 +14,7 @@ import { Panel } from "../../../components/booking/admin/ui";
 import OrderDownloads from "../../../components/admin/OrderDownloads";
 import OrderLineRefunds from "../../../components/admin/OrderLineRefunds";
 import { supaClient } from "../../../supa-client";
+import { addressLines, parseShippingAddress, SavedShippingAddress } from "../../../lib/shippingAddress";
 import { dayLabel, inZone, timeLabel } from "../../../lib/booking/format";
 import {
   ORDER_SELECT,
@@ -43,6 +44,7 @@ const m = defineMessages({
   notFound: { id: "admin-order-not-found", description: "Admin order: no order with this id", defaultMessage: "This order doesn't exist." },
   loadFailed: { id: "admin-order-load-failed", description: "Admin order: the order could not be loaded", defaultMessage: "The order couldn't be loaded ({error})." },
   items: { id: "admin-order-items", description: "Admin order: heading of the items section", defaultMessage: "Items" },
+  shipTo: { id: "admin-order-ship-to", description: "Admin order: heading of the shipping address section", defaultMessage: "Ship to" },
   details: { id: "admin-order-details", description: "Admin order: heading of the details section", defaultMessage: "Details" },
   date: { id: "admin-order-date", description: "Admin order: when it was paid", defaultMessage: "Paid on" },
   customer: { id: "admin-order-customer", description: "Admin order: customer email", defaultMessage: "Customer" },
@@ -194,6 +196,10 @@ function OrderDetail() {
     ? intl.formatDate(order.created_at, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" })
     : "–";
 
+  // Saved by the Stripe webhook / PayPal capture for orders with something to ship
+  const rawShipTo = order.metadata?.shipping_address as SavedShippingAddress | undefined;
+  const shipTo = rawShipTo && parseShippingAddress(rawShipTo) ? rawShipTo : null;
+
   const rows: [string, React.ReactNode][] = [
     [intl.formatMessage(m.date), paidAt],
     [intl.formatMessage(m.customer), customerEmail(order) ?? "–"],
@@ -238,6 +244,16 @@ function OrderDetail() {
       <Panel title={intl.formatMessage(m.items)}>
         <OrderItems order={order} />
       </Panel>
+
+      {shipTo && (
+        <Panel title={intl.formatMessage(m.shipTo)}>
+          <address className="not-italic text-sm leading-6">
+            {addressLines(shipTo).map((line, i) => (
+              <div key={i}>{line}</div>
+            ))}
+          </address>
+        </Panel>
+      )}
 
       <OrderLineRefunds orderId={order.id} onRefunded={() => setDownloadsKey((k) => k + 1)} />
 

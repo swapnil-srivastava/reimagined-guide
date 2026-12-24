@@ -1,5 +1,6 @@
 'use client';
 
+import { parseShippingAddress } from "../lib/shippingAddress";
 import { useEffect, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import toast from "react-hot-toast";
@@ -80,32 +81,11 @@ const AddressForm : React.FC<AddressFormProps>= ({ profile, addressState, editSa
         setData(initialAddressState);
     };
 
-    // Validate Length
-    const isValidAddressLine1 = data?.address_line1?.length > 2 && data?.address_line1?.length < 255;
-    const isValidAddressLine2 = data?.address_line2?.length > 2 && data?.address_line2?.length < 255;
-    const isValidCity = data?.city?.length > 2 && data?.city?.length < 100;
-    const isValidState = data?.state?.length > 2 && data?.state?.length < 100;
-    const isValidCountry = data?.country?.length > 2 && data?.country?.length < 100;
-
-    // Validate Number
-    const isValidPostalCode = (postalcode: string): boolean => {
-        // Check if stock is numeric
-        if (!/^\d+$/.test(postalcode)) {
-          return false;
-        }
-      
-        // Convert postalcode to a number
-        const postalCodeValue = parseInt(postalcode, 10);
-      
-        // Validate if postalcode is a more than 5 integer
-        return postalcode.length >= 5;
-      }
-
 
     // Create or update address in supabase postgres
     // For anonymous users (no profile), only store in Redux for checkout
     const createAddress = async () => {
-        if (!data?.address_line1 && !data?.address_line2 && !data?.city && !data.postal_code && !data.state && !data.country) return;
+        if (!parseShippingAddress(data)) return;
 
         // If no profile (anonymous user), just store in Redux and show success
         if (!profile?.id) {
@@ -229,7 +209,8 @@ const AddressForm : React.FC<AddressFormProps>= ({ profile, addressState, editSa
                 {/* Button Section */}
                 <div className="flex justify-center gap-3 mt-4">
                     <button type="submit"
-                        disabled={!isValidAddressLine1 && !isValidAddressLine2 && !isValidCity && !isValidState && !isValidCountry}
+                        // Same rules as checkout and the server: street, postal code, city and country
+                        disabled={!parseShippingAddress(data)}
                         className="bg-hit-pink-500 text-blog-black rounded-lg px-6 py-2 transition-all duration-300 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-fun-blue-400 focus:ring-offset-2 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                         onClick={() => createAddress()}>
                         <FormattedMessage
