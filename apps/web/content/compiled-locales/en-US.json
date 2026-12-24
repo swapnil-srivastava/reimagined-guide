@@ -8548,6 +8548,18 @@
       "value": "Loading Spotify..."
     }
   ],
+  "success-back-to-cart": [
+    {
+      "type": 0,
+      "value": "Back to cart"
+    }
+  ],
+  "success-checking-payment": [
+    {
+      "type": 0,
+      "value": "Checking your payment…"
+    }
+  ],
   "success-continue-shopping": [
     {
       "type": 0,
@@ -8572,10 +8584,52 @@
       "value": "Go to Homepage"
     }
   ],
+  "success-missing-heading": [
+    {
+      "type": 0,
+      "value": "No payment to show"
+    }
+  ],
+  "success-missing-text": [
+    {
+      "type": 0,
+      "value": "This page shows your order right after you pay. If you just paid, your confirmation email has the details, and signed-in customers can see it under My orders."
+    }
+  ],
+  "success-my-orders": [
+    {
+      "type": 0,
+      "value": "My orders"
+    }
+  ],
+  "success-not-paid-heading": [
+    {
+      "type": 0,
+      "value": "Payment not completed"
+    }
+  ],
+  "success-not-paid-text": [
+    {
+      "type": 0,
+      "value": "You have not been charged. You can go back to your cart and try again."
+    }
+  ],
   "success-order-confirmed": [
     {
       "type": 0,
       "value": "Your order has been confirmed and is being processed. You will receive a confirmation email shortly."
+    }
+  ],
+  "success-order-number-label": [
+    {
+      "type": 0,
+      "value": "Order number"
+    }
+  ],
+  "success-order-number-pending": [
+    {
+      "type": 0,
+      "value": "In your confirmation email"
     }
   ],
   "success-payment-complete": [
@@ -8594,6 +8648,18 @@
     {
       "type": 0,
       "value": "Thank you for your purchase"
+    }
+  ],
+  "success-total-card": [
+    {
+      "type": 0,
+      "value": "Total paid by card"
+    }
+  ],
+  "success-total-paypal": [
+    {
+      "type": 0,
+      "value": "Total paid with PayPal"
     }
   ],
   "swapnil_architect_hello": [

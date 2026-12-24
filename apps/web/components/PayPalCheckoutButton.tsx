@@ -25,7 +25,8 @@ interface PayPalCheckoutButtonProps {
   /** Ticked on the checkout page when the cart has a download */
   withdrawalWaiver?: boolean;
   disabled: boolean;
-  onSuccess: () => void;
+  /** Called with PayPal's order id once the payment is captured and saved */
+  onSuccess: (paypalOrderId: string) => void;
   currency?: string;
 }
 
@@ -109,7 +110,7 @@ const PayPalCheckoutButton: React.FC<PayPalCheckoutButtonProps> = ({
       );
 
       // Call success callback (redirect to success page)
-      onSuccess();
+      onSuccess(data.orderID);
     } catch (error: any) {
       console.error('PayPal capture error:', error);
       toast.error(

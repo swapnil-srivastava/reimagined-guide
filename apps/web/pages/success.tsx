@@ -1,14 +1,16 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FormattedMessage } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { 
   faCheckCircle, 
   faHome, 
   faShoppingBag,
   faEnvelope,
-  faDownload
+  faDownload,
+  faCircleQuestion,
+  faCircleXmark
 } from "@fortawesome/free-solid-svg-icons";
 import type { NextPage } from 'next';
 
@@ -17,13 +19,49 @@ import ConvertAnonymousUser from "../components/ConvertAnonymousUser";
 
 // Hooks
 import { useAnonymousAuth } from "../lib/use-anonymous-auth";
+import { parseReceiptQuery, Receipt } from "../lib/receipt";
+
+type PageState = "loading" | "paid" | "not_paid" | "missing";
 
 const Success: NextPage = () => {
   const { isAnonymous } = useAnonymousAuth();
   const [showConvertPrompt, setShowConvertPrompt] = useState(true);
   // Set by checkout when the order has a download: the links come by email only
   const router = useRouter();
+  const intl = useIntl();
   const hasDownload = router.query.download === '1';
+  const [state, setState] = useState<PageState>("loading");
+  const [receipt, setReceipt] = useState<Receipt | null>(null);
+
+  // One read of the order this payment made (no polling). Without a session or
+  // PayPal id in the URL there is no payment to confirm.
+  useEffect(() => {
+    if (!router.isReady) return;
+    const lookup = parseReceiptQuery(router.query);
+    if (!lookup) {
+      setState("missing");
+      return;
+    }
+    const param = lookup.provider === "stripe" ? "session_id" : "paypal";
+    let cancelled = false;
+    fetch(`/api/order-receipt?${param}=${encodeURIComponent(lookup.id)}`)
+      .then(async (res) => (res.ok ? ((await res.json()) as Receipt) : null))
+      .catch(() => null)
+      .then((data) => {
+        if (cancelled) return;
+        setReceipt(data);
+        setState(!data ? "missing" : data.status === "paid" ? "paid" : "not_paid");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [router.isReady, router.query]);
+
+  const euro = (amount: number) => intl.formatNumber(amount, { style: "currency", currency: "EUR" });
+
+  if (state !== "paid") {
+    return <NoPayment state={state} />;
+  }
   
   return (
     <div className="font-poppins [&_button]:font-poppins min-h-screen bg-blog-white flex items-center justify-center p-4 text-blog-black">
@@ -68,6 +106,44 @@ const Success: NextPage = () => {
                 />
               </p>
             </div>
+
+            {/* What was bought: order number, lines and total */}
+            {receipt && (
+              <div className="mb-8 rounded-xl border border-gray-200 p-4" data-testid="order-receipt">
+                <div className="flex items-baseline justify-between gap-4 mb-3">
+                  <span className="text-sm text-gray-600">
+                    <FormattedMessage id="success-order-number-label" description="Success page: label before the order number" defaultMessage="Order number" />
+                  </span>
+                  <span className="font-semibold tracking-wide text-gray-900">
+                    {receipt.number ?? (
+                      <span className="text-sm font-normal text-gray-600">
+                        <FormattedMessage id="success-order-number-pending" description="Success page: the order is still being saved, its number comes by email" defaultMessage="In your confirmation email" />
+                      </span>
+                    )}
+                  </span>
+                </div>
+                <ul className="divide-y divide-gray-100 text-sm text-gray-800">
+                  {receipt.lines.map((line, index) => (
+                    <li key={index} className="flex justify-between gap-4 py-2">
+                      <span className="min-w-0 break-words">
+                        {line.quantity > 1 ? `${line.quantity} × ` : ""}{line.name}
+                      </span>
+                      <span className="shrink-0 tabular-nums">{euro(line.amount)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-3 flex justify-between gap-4 border-t border-gray-200 pt-3 font-semibold text-gray-900">
+                  <span>
+                    {receipt.method === "paypal" ? (
+                      <FormattedMessage id="success-total-paypal" description="Success page: total paid with PayPal" defaultMessage="Total paid with PayPal" />
+                    ) : (
+                      <FormattedMessage id="success-total-card" description="Success page: total paid by card" defaultMessage="Total paid by card" />
+                    )}
+                  </span>
+                  <span className="tabular-nums">{euro(receipt.total)}</span>
+                </div>
+              </div>
+            )}
 
             {/* Anonymous User Conversion Prompt */}
             {isAnonymous && showConvertPrompt && (
@@ -151,6 +227,59 @@ const Success: NextPage = () => {
             </p>
           </div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** Shown while loading, when the payment was not completed, or when there is no payment to show */
+function NoPayment({ state }: { state: PageState }) {
+  const notPaid = state === "not_paid";
+  return (
+    <div className="font-poppins [&_button]:font-poppins min-h-screen bg-blog-white flex items-center justify-center p-4 text-blog-black">
+      <div className="max-w-lg w-full bg-white rounded-3xl shadow-2xl overflow-hidden text-center" data-testid={`success-${state}`}>
+        {state === "loading" ? (
+          <p className="p-10 text-gray-600" role="status">
+            <FormattedMessage id="success-checking-payment" description="Success page: loading the order after payment" defaultMessage="Checking your payment…" />
+          </p>
+        ) : (
+          <div className="p-8">
+            <FontAwesomeIcon
+              icon={notPaid ? faCircleXmark : faCircleQuestion}
+              className={`w-14 h-14 text-5xl mb-4 ${notPaid ? "text-red-500" : "text-gray-400"}`}
+            />
+            <h1 className="text-2xl font-bold text-gray-900 mb-3">
+              {notPaid ? (
+                <FormattedMessage id="success-not-paid-heading" description="Success page: the payment was not completed" defaultMessage="Payment not completed" />
+              ) : (
+                <FormattedMessage id="success-missing-heading" description="Success page opened without a payment" defaultMessage="No payment to show" />
+              )}
+            </h1>
+            <p className="text-gray-600 mb-8 leading-relaxed">
+              {notPaid ? (
+                <FormattedMessage id="success-not-paid-text" description="Success page: what to do when the payment was not completed" defaultMessage="You have not been charged. You can go back to your cart and try again." />
+              ) : (
+                <FormattedMessage id="success-missing-text" description="Success page: what to do when there is no payment to show" defaultMessage="This page shows your order right after you pay. If you just paid, your confirmation email has the details, and signed-in customers can see it under My orders." />
+              )}
+            </p>
+            <div className="space-y-3">
+              <Link href={notPaid ? "/cart" : "/orders"} className="block">
+                <button className="w-full bg-gradient-to-r from-hit-pink-500 to-hit-pink-600 text-white font-bold py-3 px-6 rounded-xl focus:outline-none focus:ring-2 focus:ring-hit-pink-400 focus:ring-offset-2">
+                  {notPaid ? (
+                    <FormattedMessage id="success-back-to-cart" description="Success page: button back to the cart" defaultMessage="Back to cart" />
+                  ) : (
+                    <FormattedMessage id="success-my-orders" description="Success page: button to My orders" defaultMessage="My orders" />
+                  )}
+                </button>
+              </Link>
+              <Link href="/products" className="block">
+                <button className="w-full bg-gray-100 text-gray-700 font-semibold py-3 px-6 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2">
+                  <FormattedMessage id="success-continue-shopping" description="Continue shopping button" defaultMessage="Continue Shopping" />
+                </button>
+              </Link>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

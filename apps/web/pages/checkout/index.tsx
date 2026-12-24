@@ -591,9 +591,11 @@ function Checkout() {
                     promoCode={promo?.code}
                     withdrawalWaiver={hasDigital ? withdrawalWaiver : undefined}
                     disabled={isProcessing || !cartItems || cartItems.length === 0 || waiverMissing || deliveryMissing || addressMissing}
-                    onSuccess={() => {
+                    onSuccess={(paypalOrderId) => {
                       // Paid: empty the cart so the same items can't be paid for twice
-                      const target = hasDigital ? '/success?download=1' : '/success';
+                      const params = new URLSearchParams({ paypal: paypalOrderId });
+                      if (hasDigital) params.set('download', '1');
+                      const target = `/success?${params.toString()}`;
                       dispatch(cartClear());
                       router.push(target);
                     }}
