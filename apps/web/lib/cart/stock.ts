@@ -37,3 +37,10 @@ export function capAtStock(quantity: number, stock: number | null | undefined): 
 export function atStockLimit(quantity: number, stock: number | null | undefined): boolean {
   return quantity >= stockLimit(stock);
 }
+
+/** The − button stops at 1: the bin button removes an item, never a quantity of 0 */
+export const MIN_CART_QUANTITY = 1;
+
+export function atMinimumQuantity(quantity: number): boolean {
+  return !Number.isFinite(quantity) || quantity <= MIN_CART_QUANTITY;
+}

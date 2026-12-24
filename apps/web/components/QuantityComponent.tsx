@@ -7,7 +7,7 @@ import { useDispatch } from 'react-redux';
 import { addToCartProductQuantityDec, addToCartProductQuantityInc } from '../redux/actions/actions';
 import { PRODUCT } from '../database.types';
 import { FormattedMessage } from 'react-intl';
-import { atStockLimit } from '../lib/cart/stock';
+import { atMinimumQuantity, atStockLimit } from '../lib/cart/stock';
 
 export interface ProductWithQuantity extends PRODUCT {
   quantity: number;
@@ -31,8 +31,11 @@ const QuantityComponent: React.FC<QuantityComponentProps> = ({ product, children
       }
     }
 
+    // Stops at 1: the bin button removes the item
+    const atMinimum = atMinimumQuantity(product?.quantity);
+
     const decrement = () => {
-      if (!isNaN(product && product.quantity) && (product && product.quantity) > 0) {
+      if (!atMinimum) {
         dispatch(addToCartProductQuantityDec(product));
       }
     }
@@ -44,8 +47,9 @@ const QuantityComponent: React.FC<QuantityComponentProps> = ({ product, children
             <button
               type="button"
               onClick={decrement}
+              disabled={atMinimum}
               aria-label="Remove one"
-              className="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-200 text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-fun-blue-500"
+              className="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-200 text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-fun-blue-500 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-gray-100"
             >
               <FontAwesomeIcon icon={faCircleMinus} className="w-4 h-4" />
             </button>
