@@ -60,6 +60,8 @@ export const cartReducer = (state = initialStoreState, { type, product }) => {
         }
         return newState;
     }
+    case types.CART_CLEAR:
+        return { ...state, cartItems: [] };
     default:
       return state
   }

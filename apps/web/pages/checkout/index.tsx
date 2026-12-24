@@ -38,7 +38,7 @@ import HCaptchaWidget from "../../components/HCaptchaWidget";
 import { supaClient } from "../../supa-client";
 
 // Actions
-import { addToCartAddressCreate } from "../../redux/actions/actions";
+import { addToCartAddressCreate, cartClear } from "../../redux/actions/actions";
 
 // Anonymous auth
 import { useAnonymousAuth } from "../../lib/use-anonymous-auth";
@@ -591,7 +591,12 @@ function Checkout() {
                     promoCode={promo?.code}
                     withdrawalWaiver={hasDigital ? withdrawalWaiver : undefined}
                     disabled={isProcessing || !cartItems || cartItems.length === 0 || waiverMissing || deliveryMissing || addressMissing}
-                    onSuccess={() => router.push(hasDigital ? '/success?download=1' : '/success')}
+                    onSuccess={() => {
+                      // Paid: empty the cart so the same items can't be paid for twice
+                      const target = hasDigital ? '/success?download=1' : '/success';
+                      dispatch(cartClear());
+                      router.push(target);
+                    }}
                     currency="EUR"
                   />
                 </div>

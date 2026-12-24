@@ -52,6 +52,9 @@ export const addToCartProductQuantityInc = (payload: PRODUCT) => ({ type: types.
 export const addToCartProductQuantityDec = (payload: PRODUCT) => ({ type: types.ADD_TO_CART_PRODUCT_QUANTITY_DEC, product: payload });
 
 // Address Create
+// Empties the cart once an order is paid (Stripe leaves the site, which resets it anyway)
+export const cartClear = () => ({ type: types.CART_CLEAR });
+
 export const addToCartAddressCreate = (payload) => ({ type: types.ADD_TO_CART_ADDRESS_CREATE, address: payload });
 
 // Address Update
