@@ -1,3 +1,5 @@
+const { withSentryConfig } = require("@sentry/nextjs/config");
+
 /** @type {import('next').NextConfig} */
 
 const nextConfig = {
@@ -36,4 +38,27 @@ const nextConfig = {
     bundlePagesExternals: true,
   },
 };
-module.exports = nextConfig;
+// Sentry: uploads source maps only when SENTRY_AUTH_TOKEN is set (Vercel builds),
+// so local builds without the token still pass.
+module.exports = withSentryConfig(nextConfig, {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  // Only print source map upload logs in CI.
+  silent: !process.env.CI,
+  // Upload more client files for readable stack traces.
+  widenClientFileUpload: true,
+  sourcemaps: {
+    upload: Boolean(process.env.SENTRY_AUTH_TOKEN),
+  },
+  // Don't send the SDK's own build telemetry to Sentry.
+  telemetry: false,
+  webpack: {
+    // Wrap API routes and getServerSideProps so their errors are reported (Next.js 14).
+    autoInstrumentServerFunctions: true,
+    autoInstrumentMiddleware: true,
+    treeshake: {
+      removeDebugLogging: true,
+    },
+  },
+});

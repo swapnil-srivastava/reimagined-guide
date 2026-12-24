@@ -5257,6 +5257,34 @@
       "value": "End of articles"
     }
   ],
+  "error-page-client": [
+    {
+      "type": 0,
+      "value": "Something went wrong on this page."
+    }
+  ],
+  "error-page-go-home": [
+    {
+      "type": 0,
+      "value": "Go home"
+    }
+  ],
+  "error-page-reported": [
+    {
+      "type": 0,
+      "value": "The problem has been reported. Please try again in a moment."
+    }
+  ],
+  "error-page-server": [
+    {
+      "type": 1,
+      "value": "statusCode"
+    },
+    {
+      "type": 0,
+      "value": " - Something went wrong on our side."
+    }
+  ],
   "event-status-past": [
     {
       "type": 0,
