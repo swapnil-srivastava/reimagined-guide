@@ -35,6 +35,7 @@ older; where it disagrees (yarn, Tailwind `dark:` classes), follow this file.
   Swapnil's explicit go-ahead. See `supabase-change`.
 - **Supabase is on the free plan**: avoid polling, per-request heavy queries and
   frequent cron jobs. Prefer one RPC over many round trips.
+- **Attribution**: Never add Claude attribution to commits or pull requests: no Co-Authored-By line, no 'Generated with Claude Code' text, and no session links.
 - **UI copy** can be overridden by `content/locales/*.json`; check there when a text
   change does not show.
 
