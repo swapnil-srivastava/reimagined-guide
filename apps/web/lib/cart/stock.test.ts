@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addableQuantity, atStockLimit, capAtStock, quantityInCart, stockLimit } from "./stock.ts";
+import { addableQuantity, atMinimumQuantity, atStockLimit, capAtStock, quantityInCart, stockLimit } from "./stock.ts";
 
 test("stock limit reads the stock figure", () => {
   assert.equal(stockLimit(3), 3);
@@ -37,4 +37,11 @@ test("cart quantities are capped at stock", () => {
   assert.equal(atStockLimit(1, 1), true);
   assert.equal(atStockLimit(1, 2), false);
   assert.equal(atStockLimit(50, null), false);
+});
+
+test("the quantity never goes below 1", () => {
+  assert.equal(atMinimumQuantity(1), true);
+  assert.equal(atMinimumQuantity(0), true);
+  assert.equal(atMinimumQuantity(Number.NaN), true);
+  assert.equal(atMinimumQuantity(2), false);
 });

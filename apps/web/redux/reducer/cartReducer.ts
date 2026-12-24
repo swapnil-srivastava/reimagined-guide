@@ -1,6 +1,6 @@
 import * as types from '../actions/types';
 import { PRODUCT_INITIAL_QUANTITY, PRODUCT_QUANTITY_INCREMENT, PRODUCT_QUANTITY_DECREMENT } from '../../lib/library';
-import { capAtStock } from '../../lib/cart/stock';
+import { atMinimumQuantity, capAtStock } from '../../lib/cart/stock';
 
 // INITIAL STATE USER 
 export const initialStoreState = {
@@ -54,7 +54,8 @@ export const cartReducer = (state = initialStoreState, { type, product }) => {
         const newState = {
             ...state,
             cartItems: state.cartItems.map(item =>
-                item.id === product.id && item.quantity > 0 ? { ...item, quantity: item.quantity - PRODUCT_QUANTITY_DECREMENT } : item
+                // Stops at 1: removing an item is the bin button's job
+                item.id === product.id && !atMinimumQuantity(item.quantity) ? { ...item, quantity: item.quantity - PRODUCT_QUANTITY_DECREMENT } : item
             ),
         }
         return newState;
