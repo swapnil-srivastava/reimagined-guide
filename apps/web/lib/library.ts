@@ -1,3 +1,5 @@
+import { deliveryOptions } from "./delivery";
+
 const generateMetaDescription = (input: string) => {
   if (input && input?.length === 0) return;
   if (input?.length > 100) {
@@ -29,11 +31,6 @@ const DELIVERY_OPTIONS = {
   EMAIL: 'Email'
 };
 
-const deliveryOptions = [
-  { id: "dhl", name: "DHL", description: "DHL delivery service", deliveryPrice: 5.00 },
-  { id: "hermes", name: "Hermes", description: "Hermes delivery service", deliveryPrice: 4.50 },
-  { id: "ups", name: "UPS", description: "UPS delivery service", deliveryPrice: 6.00 }
-];
 
 const TAX_RATE = 0.19;
 

@@ -83,6 +83,9 @@ function Checkout() {
   // Downloads only: nothing is shipped, so no address, delivery method or delivery cost
   const onlyDigital = (cartItems || []).length > 0 && (cartItems || []).every((item) => item.kind === 'digital');
   const waiverMissing = hasDigital && !withdrawalWaiver;
+  // Something to ship but no delivery option picked (e.g. typed /checkout, or came
+  // straight here): the buyer goes back to the cart; the server refuses it as well
+  const deliveryMissing = (cartItems || []).length > 0 && !onlyDigital && !selectedDeliveryId;
   const [promo, setPromo] = useState<AppliedPromo | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [showCaptcha, setShowCaptcha] = useState(false);
@@ -340,6 +343,24 @@ function Checkout() {
                   </h2>
                 </div>
                 
+                {deliveryMissing ? (
+                  <div role="alert" className="font-poppins text-sm text-[#b91c1c]">
+                    <p className="mb-3">
+                      <FormattedMessage
+                        id="checkout-delivery-missing"
+                        description="Checkout: no delivery option was picked for a cart with physical products"
+                        defaultMessage="You haven't chosen a delivery option yet. Please pick one in your cart before paying."
+                      />
+                    </p>
+                    <Link href="/cart" className="inline-block rounded-lg bg-hit-pink-500 px-4 py-2 font-semibold text-[#0a0a0a] hover:brightness-110">
+                      <FormattedMessage
+                        id="checkout-delivery-missing-back"
+                        description="Checkout: button back to the cart to pick a delivery option"
+                        defaultMessage="Choose delivery"
+                      />
+                    </Link>
+                  </div>
+                ) : (
                 <div className="flex items-center justify-between">
                   <span className="text-blog-black dark:text-blog-white font-medium">
                     {selectedDeliveryName}
@@ -356,6 +377,7 @@ function Checkout() {
                     )}
                   </span>
                 </div>
+                )}
               </div>
               )}
             </div>
@@ -417,7 +439,11 @@ function Checkout() {
                       />
                     </span>
                     <span className="text-blog-black dark:text-blog-white font-semibold">
-                      {deliveryCost > 0 ? (
+                      {deliveryMissing ? (
+                        <span className="text-[#b91c1c]">
+                          <FormattedMessage id="checkout-delivery-not-chosen" description="Checkout summary: delivery not chosen yet" defaultMessage="Not chosen" />
+                        </span>
+                      ) : deliveryCost > 0 ? (
                         <CurrencyPriceComponent price={deliveryCost} />
                       ) : (
                         <span className="text-green-600 dark:text-green-400">FREE</span>
@@ -427,7 +453,7 @@ function Checkout() {
                   )}
 
                   {/* Promo code */}
-                  <PromoCodeField applied={promo} onApply={setPromo} check={checkPromo} disabled={isProcessing || !cartItems || cartItems.length === 0} />
+                  <PromoCodeField applied={promo} onApply={setPromo} check={checkPromo} disabled={isProcessing || !cartItems || cartItems.length === 0 || deliveryMissing} />
                   {promo && (
                     <div className="flex justify-between items-center py-2 border-b border-[var(--border-subtle)] text-[var(--text-primary)]">
                       <span className="font-medium">
@@ -489,7 +515,7 @@ function Checkout() {
                   {/* Stripe Payment Button */}
                   <button
                     onClick={handleStripeCheckout}
-                    disabled={isProcessing || !cartItems || cartItems.length === 0 || (showCaptcha && !captchaToken) || waiverMissing}
+                    disabled={isProcessing || !cartItems || cartItems.length === 0 || (showCaptcha && !captchaToken) || waiverMissing || deliveryMissing}
                     className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 hover:brightness-110 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed on-accent text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105 disabled:transform-none"
                   >
                     <div className="flex items-center justify-center gap-3">
@@ -539,7 +565,7 @@ function Checkout() {
                     deliveryOptionId={selectedDeliveryId || null}
                     promoCode={promo?.code}
                     withdrawalWaiver={hasDigital ? withdrawalWaiver : undefined}
-                    disabled={isProcessing || !cartItems || cartItems.length === 0 || waiverMissing}
+                    disabled={isProcessing || !cartItems || cartItems.length === 0 || waiverMissing || deliveryMissing}
                     onSuccess={() => router.push(hasDigital ? '/success?download=1' : '/success')}
                     currency="EUR"
                   />

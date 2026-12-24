@@ -19,7 +19,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
  * Creates a Stripe Checkout session. Every amount comes from the server:
  * - service packages: `priceId`, which must be one of SERVICE_PACKAGES
  * - cart / Buy now: `items` as [{ id, quantity }] priced from the products
- *   table, plus an optional `deliveryOptionId`
+ *   table, plus `deliveryOptionId`, required when something ships
  * The buyer is read from the `Authorization: Bearer <jwt>` header, never from the body.
  */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {

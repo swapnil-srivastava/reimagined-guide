@@ -4343,6 +4343,12 @@
       "value": "Add Address"
     }
   ],
+  "cart-choose-delivery-first": [
+    {
+      "type": 0,
+      "value": "Choose a delivery option below to continue."
+    }
+  ],
   "cart-continue-shopping": [
     {
       "type": 0,
@@ -4469,6 +4475,24 @@
     {
       "type": 0,
       "value": "Delivery Method"
+    }
+  ],
+  "checkout-delivery-missing": [
+    {
+      "type": 0,
+      "value": "You haven't chosen a delivery option yet. Please pick one in your cart before paying."
+    }
+  ],
+  "checkout-delivery-missing-back": [
+    {
+      "type": 0,
+      "value": "Choose delivery"
+    }
+  ],
+  "checkout-delivery-not-chosen": [
+    {
+      "type": 0,
+      "value": "Not chosen"
     }
   ],
   "checkout-discount": [

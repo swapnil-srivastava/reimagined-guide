@@ -350,8 +350,12 @@ function OrderSummary({
   totalCost: number;
   cartItems: ProductWithQuantity[];
 }) {
+  // Read before the early return so the hook order never changes
+  const selectedDeliveryId = useSelector((state: RootState) => state.deliveryType?.deliveryType?.deliveryOption?.id);
   if (!cartItems || cartItems.length === 0) return null;
   const onlyDigital = cartItems.every((item) => isDigital(item));
+  // Something to ship: the buyer must pick how before checking out (the server refuses it too)
+  const needsDelivery = !onlyDigital && !selectedDeliveryId;
 
   return (
     <div className="bg-white card--white dark:bg-fun-blue-800 rounded-2xl shadow-lg border border-gray-200 dark:border-fun-blue-600 p-6">
@@ -429,6 +433,29 @@ function OrderSummary({
         </div>
       </div>
 
+      {needsDelivery ? (
+        <>
+          <button
+            type="button"
+            disabled
+            aria-describedby="cart-delivery-needed"
+            className="w-full bg-gradient-to-r from-gray-400 to-gray-500 on-accent text-white font-semibold py-4 px-6 rounded-xl text-lg shadow-lg cursor-not-allowed"
+          >
+            <FormattedMessage
+              id="cart-page-checkout-btn"
+              description="Checkout"
+              defaultMessage="Proceed to Checkout"
+            />
+          </button>
+          <p id="cart-delivery-needed" role="status" className="font-poppins mt-3 text-sm text-center text-[#b91c1c]">
+            <FormattedMessage
+              id="cart-choose-delivery-first"
+              description="Cart: shown under the disabled checkout button until a delivery option is picked"
+              defaultMessage="Choose a delivery option below to continue."
+            />
+          </p>
+        </>
+      ) : (
       <Link href="/checkout" className="block">
         <button className="w-full bg-gradient-to-r from-hit-pink-500 to-hit-pink-600 hover:from-hit-pink-600 hover:to-hit-pink-500 hover:brightness-110 on-accent text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-hit-pink-400 focus:ring-offset-2 text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105">
           <FormattedMessage 
@@ -438,6 +465,7 @@ function OrderSummary({
           />
         </button>
       </Link>
+      )}
     </div>
   );
 }

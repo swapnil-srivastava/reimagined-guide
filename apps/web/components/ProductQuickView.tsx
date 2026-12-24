@@ -6,7 +6,7 @@ import { useDispatch } from "react-redux";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import { addToCartInsert } from "../redux/actions/actions";
-import { startCheckout } from "../lib/product/checkout";
+import { useRouter } from "next/router";
 import { isDigital } from "../lib/product/digital";
 import { isCloseKey, nextFocusIndex, productStock } from "../lib/product/view";
 
@@ -22,6 +22,7 @@ const FOCUSABLE =
 // Quick view: a centred modal on desktop, a bottom sheet on phones.
 // Closes with the X, Esc or a click outside; focus stays inside while open.
 export default function ProductQuickView({ isOpen, onRequestClose, product }: ProductQuickViewProps) {
+  const router = useRouter();
   const intl = useIntl();
   const dispatch = useDispatch();
   const titleId = useId();
@@ -89,16 +90,14 @@ export default function ProductQuickView({ isOpen, onRequestClose, product }: Pr
     onRequestClose();
   };
 
+  // Buy now is only shown for things to ship: they go to the cart first, where
+  // the buyer picks a delivery option (the server never ships for free)
   const handleBuyNow = async () => {
     if (soldOut || buying) return;
     setBuying(true);
-    try {
-      await startCheckout([{ id: product.id, quantity: 1 }]);
-    } catch (err: any) {
-      console.error(err);
-      toast.error(intl.formatMessage({ id: "checkout-error", defaultMessage: "Error starting checkout" }));
-      setBuying(false);
-    }
+    dispatch(addToCartInsert({ ...product, quantity: 1 }));
+    onRequestClose();
+    await router.push("/cart");
   };
 
   const stockBadge = digital && !soldOut
@@ -228,7 +227,7 @@ export default function ProductQuickView({ isOpen, onRequestClose, product }: Pr
                   >
                     <FormattedMessage
                       id="product-quick-view-buy-now"
-                      description="Quick view button that goes straight to checkout"
+                      description="Quick view button that adds the item and opens the cart"
                       defaultMessage="Buy now"
                     />
                   </button>

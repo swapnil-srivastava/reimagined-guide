@@ -1,5 +1,6 @@
 import { supaServerClient } from "../../supa-server-client";
-import { deliveryOptions, TAX_RATE } from "../library";
+import { TAX_RATE } from "../library";
+import { DELIVERY_REQUIRED_MESSAGE, deliveryCharge } from "../delivery";
 
 /**
  * Server-side prices. Checkout endpoints build every amount from here and
@@ -139,13 +140,13 @@ export async function priceCart(
   });
   const hasDigital = items.some((item) => item.digital);
 
-  let delivery = 0;
-  // Nothing to ship when every item is a download
-  if (deliveryOptionId && items.some((item) => !item.digital)) {
-    const option = deliveryOptions.find((o) => o.id === deliveryOptionId);
-    if (!option) throw new PricingError("Unknown delivery option");
-    delivery = option.deliveryPrice;
+  // Something to ship needs a delivery option: a missing one is refused, never
+  // priced as free. Nothing to ship when every item is a download.
+  const charge = deliveryCharge(deliveryOptionId, items.some((item) => !item.digital));
+  if (!charge.ok) {
+    throw new PricingError(charge.reason === "missing" ? DELIVERY_REQUIRED_MESSAGE : "Unknown delivery option");
   }
+  const delivery = charge.price;
 
   const subtotal = round2(items.reduce((sum, item) => sum + item.price * item.quantity, 0));
   const tax = round2(subtotal * TAX_RATE);
