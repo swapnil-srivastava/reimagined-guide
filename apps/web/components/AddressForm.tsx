@@ -49,6 +49,10 @@ interface AddressFormProps {
     addressState?: addressJSON;
     editSavedAddress: boolean;
     setEditSavedAddress: (edit: boolean) => void;
+    /** Signed in: the saved address being edited, or null to add a new one */
+    addressId?: number | null;
+    /** Signed in: called with the saved row after an add or edit */
+    onSaved?: (address: ADDRESS) => void;
 }
 
 const initialAddressState = {
@@ -61,7 +65,7 @@ const initialAddressState = {
 }
 
 // Address Form
-const AddressForm : React.FC<AddressFormProps>= ({ profile, addressState, editSavedAddress, setEditSavedAddress }) => {
+const AddressForm : React.FC<AddressFormProps>= ({ profile, addressState, editSavedAddress, setEditSavedAddress, addressId = null, onSaved }) => {
     const intl = useIntl();
     
     type ADDRESS_OBJ = Pick<ADDRESS, "address_line1" | "address_line2" | "city" | "postal_code" | "state" | "country">;
@@ -100,65 +104,46 @@ const AddressForm : React.FC<AddressFormProps>= ({ profile, addressState, editSa
         }
 
         try {
-            // First check if address already exists for this user
-            const { data: existingAddresses, error: fetchError } = await supaClient
-                .from("addresses")
-                .select("id")
-                .eq('user_id', profile.id);
-
-            if (fetchError) {
-                throw fetchError;
-            }
-
-            const hasExistingAddress = existingAddresses && existingAddresses.length > 0;
-
-            if (hasExistingAddress) {
-                // Update existing address
-                const { error } = await supaClient
+            // Several addresses per customer (shop audit S11): edit the chosen row, or add a new one
+            const fields = {
+                address_line1: data?.address_line1,
+                address_line2: data?.address_line2,
+                city: data?.city,
+                state: data?.state,
+                postal_code: data?.postal_code,
+                country: data?.country,
+                updated_at: new Date().toISOString(),
+            };
+            const { data: saved, error } = addressId
+                ? await supaClient
                     .from("addresses")
-                    .update({
-                        address_line1: data?.address_line1,
-                        address_line2: data?.address_line2,
-                        city: data?.city,
-                        state: data?.state,
-                        postal_code: data?.postal_code,
-                        country: data?.country,
-                    })
-                    .eq('user_id', profile.id);
+                    .update(fields)
+                    .eq("id", addressId)
+                    .eq("user_id", profile.id)
+                    .select()
+                    .single()
+                : await supaClient
+                    .from("addresses")
+                    .insert([{ user_id: profile.id, ...fields }])
+                    .select()
+                    .single();
 
-                if (error) throw error;
+            if (error || !saved) throw error ?? new Error("Address not saved");
 
-                dispatch(addToCartAddressUpdate(data));
-                setEditSavedAddress(false);
-                toast.success(intl.formatMessage({
+            dispatch(addToCartAddressUpdate(saved));
+            onSaved?.(saved as ADDRESS);
+            setEditSavedAddress(false);
+            toast.success(addressId
+                ? intl.formatMessage({
                     id: "addressform-address-updated",
                     description: "Address updated!!",
                     defaultMessage: "Address updated!!"
-                }));
-            } else {
-                // Insert new address
-                const { error } = await supaClient
-                    .from("addresses")
-                    .insert([{
-                        user_id: profile.id,
-                        address_line1: data?.address_line1,
-                        address_line2: data?.address_line2,
-                        city: data?.city,
-                        state: data?.state,
-                        postal_code: data?.postal_code,
-                        country: data?.country,
-                    }]);
-
-                if (error) throw error;
-
-                dispatch(addToCartAddressUpdate(data));
-                setEditSavedAddress(false);
-                toast.success(intl.formatMessage({
+                })
+                : intl.formatMessage({
                     id: "address-added-success",
                     description: "Address added!!",
                     defaultMessage: "Address added!!"
                 }));
-            }
         } catch (error) {
             console.error('Error saving address:', error);
             toast.error(intl.formatMessage({

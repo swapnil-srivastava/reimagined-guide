@@ -4389,6 +4389,12 @@
       "value": "Add a delivery address below to continue."
     }
   ],
+  "cart-add-another-address": [
+    {
+      "type": 0,
+      "value": "Add another address"
+    }
+  ],
   "cart-added-up-to-stock": [
     {
       "type": 0,
@@ -4415,6 +4421,36 @@
     {
       "type": 0,
       "value": "Add a delivery address and choose a delivery option below to continue."
+    }
+  ],
+  "cart-address-choose": [
+    {
+      "type": 0,
+      "value": "Choose a delivery address"
+    }
+  ],
+  "cart-address-delete": [
+    {
+      "type": 0,
+      "value": "Delete address"
+    }
+  ],
+  "cart-address-delete-failed": [
+    {
+      "type": 0,
+      "value": "Could not delete the address. Please try again."
+    }
+  ],
+  "cart-address-edit": [
+    {
+      "type": 0,
+      "value": "Edit address"
+    }
+  ],
+  "cart-address-load-failed": [
+    {
+      "type": 0,
+      "value": "Your saved addresses could not be loaded. Please reload the page."
     }
   ],
   "cart-all-stock-in-cart": [
