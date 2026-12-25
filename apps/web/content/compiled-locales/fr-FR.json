@@ -1817,6 +1817,30 @@
       "value": "par Swapnil Srivastava"
     }
   ],
+  "footer.cookies": [
+    {
+      "type": 0,
+      "value": "Cookies"
+    }
+  ],
+  "footer.credits": [
+    {
+      "type": 0,
+      "value": "Licences"
+    }
+  ],
+  "footer.impressum": [
+    {
+      "type": 0,
+      "value": "Mentions légales (Impressum)"
+    }
+  ],
+  "footer.legal-nav": [
+    {
+      "type": 0,
+      "value": "Informations légales"
+    }
+  ],
   "footer.preferences": [
     {
       "type": 0,
@@ -1829,6 +1853,12 @@
       "value": "Confidentialité"
     }
   ],
+  "footer.refunds": [
+    {
+      "type": 0,
+      "value": "Remboursements"
+    }
+  ],
   "footer.rights": [
     {
       "type": 0,
@@ -1839,6 +1869,18 @@
     {
       "type": 0,
       "value": "Tech"
+    }
+  ],
+  "footer.terms": [
+    {
+      "type": 0,
+      "value": "CGV"
+    }
+  ],
+  "footer.withdrawal": [
+    {
+      "type": 0,
+      "value": "Droit de rétractation"
     }
   ],
   "heart-button-add-to-favorites": [
@@ -2747,24 +2789,6 @@
       "value": "Ce qui est inclus"
     }
   ],
-  "privacy-policy-overview-text": [
-    {
-      "type": 0,
-      "value": "Cette Politique de Confidentialité et de Cookies explique comment nous collectons, utilisons et protégeons vos informations lorsque vous visitez notre site web. Nous nous engageons à assurer la confidentialité et la sécurité de vos données."
-    }
-  ],
-  "privacy-policy-overview-title": [
-    {
-      "type": 0,
-      "value": "Aperçu"
-    }
-  ],
-  "privacy-policy-title": [
-    {
-      "type": 0,
-      "value": "Politique de Confidentialité et de Cookies"
-    }
-  ],
   "privacy-settings-intro": [
     {
       "type": 0,
@@ -2775,24 +2799,6 @@
     {
       "type": 0,
       "value": "Paramètres de confidentialité"
-    }
-  ],
-  "privacy.back_to_home": [
-    {
-      "type": 0,
-      "value": "Retour à l'Accueil"
-    }
-  ],
-  "privacy.media_body": [
-    {
-      "type": 0,
-      "value": "Le contenu de Giphy et Spotify ne se charge que si vous l’autorisez. Ils reçoivent alors votre adresse IP et peuvent déposer leurs propres cookies. Votre choix est enregistré dans ce navigateur sous le nom « consent » pendant un an. La base légale est votre consentement (art. 6, par. 1, point a) du RGPD, § 25, al. 1 TDDDG), que vous pouvez retirer à tout moment."
-    }
-  ],
-  "privacy.media_title": [
-    {
-      "type": 0,
-      "value": "Médias externes"
     }
   ],
   "product-card-add-to-cart": [

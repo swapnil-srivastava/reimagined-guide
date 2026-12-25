@@ -8,18 +8,6 @@ const generateMetaDescription = (input: string) => {
   return input;
 };
 
-const getLocalStorage = (key: string, defaultValue:any) => {
-  const stickyValue = localStorage.getItem(key);
-
-  return (stickyValue !== null && stickyValue !== 'undefined')
-      ? JSON.parse(stickyValue)
-      : defaultValue;
-}
-
-const setLocalStorage = (key: string, value:any) => {
-  localStorage.setItem(key, JSON.stringify(value));
-}
-
 const PRODUCT_INITIAL_QUANTITY = 1;
 const PRODUCT_QUANTITY_INCREMENT = 1;
 const PRODUCT_QUANTITY_DECREMENT = 1;
@@ -32,7 +20,7 @@ const DELIVERY_OPTIONS = {
 };
 
 
-export { generateMetaDescription, getLocalStorage, setLocalStorage, 
+export { generateMetaDescription, 
   PRODUCT_INITIAL_QUANTITY, PRODUCT_QUANTITY_INCREMENT, 
   PRODUCT_QUANTITY_DECREMENT, DELIVERY_OPTIONS, deliveryOptions
 };

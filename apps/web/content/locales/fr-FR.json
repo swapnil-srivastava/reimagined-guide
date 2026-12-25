@@ -400,10 +400,6 @@
   "pricing-up-to-10-pages": "Jusqu'à 10 pages",
   "pricing-up-to-5-pages": "Jusqu'à 5 pages",
   "pricing-whats-included": "Ce qui est inclus",
-  "privacy-policy-overview-text": "Cette Politique de Confidentialité et de Cookies explique comment nous collectons, utilisons et protégeons vos informations lorsque vous visitez notre site web. Nous nous engageons à assurer la confidentialité et la sécurité de vos données.",
-  "privacy-policy-overview-title": "Aperçu",
-  "privacy-policy-title": "Politique de Confidentialité et de Cookies",
-  "privacy.back_to_home": "Retour à l'Accueil",
   "product-card-add-to-cart": "Ajouter au Panier",
   "product-card-add-to-cart-error": "Échec de l'ajout de l'article au panier. Veuillez réessayer.",
   "product-card-added": "Ajouté !",
@@ -601,6 +597,11 @@
   "external-media-always": "Toujours autoriser les médias externes",
   "privacy-settings-title": "Paramètres de confidentialité",
   "privacy-settings-intro": "Choisissez ce que ce site peut charger. Votre choix est enregistré dans ce navigateur pendant un an.",
-  "privacy.media_title": "Médias externes",
-  "privacy.media_body": "Le contenu de Giphy et Spotify ne se charge que si vous l’autorisez. Ils reçoivent alors votre adresse IP et peuvent déposer leurs propres cookies. Votre choix est enregistré dans ce navigateur sous le nom « consent » pendant un an. La base légale est votre consentement (art. 6, par. 1, point a) du RGPD, § 25, al. 1 TDDDG), que vous pouvez retirer à tout moment."
+  "footer.cookies": "Cookies",
+  "footer.credits": "Licences",
+  "footer.impressum": "Mentions légales (Impressum)",
+  "footer.legal-nav": "Informations légales",
+  "footer.refunds": "Remboursements",
+  "footer.terms": "CGV",
+  "footer.withdrawal": "Droit de rétractation"
 }
