@@ -5,7 +5,7 @@ import paypal from '@paypal/checkout-server-sdk';
 import { getAuthedRequest } from '../../lib/server/supabase-user';
 import Stripe from 'stripe';
 import { CURRENCY, PricingError, WAIVER_REQUIRED_MESSAGE, parseCartItems, priceCart } from '../../lib/server/pricing';
-import { ADDRESS_REQUIRED_MESSAGE, parseShippingAddress } from '../../lib/shippingAddress';
+import { deliveryRefusal, parseDeliveryAddress } from '../../lib/shippingAddress';
 import { PromoError, findPromo, promoDiscount } from '../../lib/server/promo';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
@@ -57,8 +57,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // Prices and delivery come from the products table and server constants
     const cart = await priceCart(parseCartItems(items), deliveryOptionId);
     // Something to ship needs an address; /api/paypal-capture saves it on the order
-    if (cart.ships && !parseShippingAddress(shippingAddress)) {
-      return res.status(400).json({ message: ADDRESS_REQUIRED_MESSAGE });
+    if (cart.ships && !parseDeliveryAddress(shippingAddress)) {
+      return res.status(400).json({ message: deliveryRefusal(shippingAddress) });
     }
     // Downloads need the withdrawal waiver, as with card checkout. The
     // capture records it on the order once the download grants are made.

@@ -170,7 +170,7 @@ export const terms: Page = (b) => ({
     },
     {
       heading: "5. Livraison des biens",
-      body: ["Nous livrons dans les pays suivants : [À COMPLÉTER : pays de livraison].", "Le délai de livraison est de [À COMPLÉTER : p. ex. 3 à 5 jours ouvrables] à compter de la conclusion du contrat.", "Les biens restent notre propriété jusqu'à leur paiement intégral."],
+      body: ["Nous livrons actuellement les biens uniquement à des adresses en Allemagne.", "Le délai de livraison est de [À COMPLÉTER : p. ex. 3 à 5 jours ouvrables] à compter de la conclusion du contrat.", "Les biens restent notre propriété jusqu'à leur paiement intégral."],
     },
     {
       heading: "6. Téléchargements",

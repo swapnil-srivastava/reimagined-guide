@@ -14,7 +14,7 @@ import {
 } from '../../lib/server/pricing';
 import { PromoError, findPromo } from '../../lib/server/promo';
 import { absoluteImage } from '../../lib/product/view';
-import { ADDRESS_REQUIRED_MESSAGE, addressToMetadata, parseShippingAddress } from '../../lib/shippingAddress';
+import { deliveryRefusal, addressToMetadata, parseDeliveryAddress } from '../../lib/shippingAddress';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
@@ -79,9 +79,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       // Something to ship needs somewhere to ship it. The webhook saves the
       // address on the order.
       if (cart.ships) {
-        const address = parseShippingAddress(shippingAddress);
+        const address = parseDeliveryAddress(shippingAddress);
         if (!address) {
-          return res.status(400).json({ message: ADDRESS_REQUIRED_MESSAGE });
+          return res.status(400).json({ message: deliveryRefusal(shippingAddress) });
         }
         Object.assign(metadata, addressToMetadata(address));
       }

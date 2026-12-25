@@ -1,6 +1,6 @@
 'use client';
 
-import { addressProblems, AddressField, parseShippingAddress } from "../lib/shippingAddress";
+import { deliveryProblems, AddressField, parseDeliveryAddress } from "../lib/shippingAddress";
 import { useEffect, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import toast from "react-hot-toast";
@@ -70,7 +70,12 @@ const AddressForm : React.FC<AddressFormProps>= ({ profile, addressState, editSa
     
     type ADDRESS_OBJ = Pick<ADDRESS, "address_line1" | "address_line2" | "city" | "postal_code" | "state" | "country">;
 
-    const [data, setData] = useState<addressJSON>(addressState || initialAddressState);
+    // We only deliver to Germany for now, so a new address starts with it
+    const emptyAddress = {
+        ...initialAddressState,
+        country: intl.formatMessage({ id: "address-default-country", description: "Address form: the country a new address starts with", defaultMessage: "Germany" }),
+    };
+    const [data, setData] = useState<addressJSON>(addressState?.address_line1 ? addressState : emptyAddress);
 
     // Sync form data when addressState prop changes (e.g., when fetched from DB)
     useEffect(() => {
@@ -82,14 +87,14 @@ const AddressForm : React.FC<AddressFormProps>= ({ profile, addressState, editSa
     const dispatch = useDispatch();
 
     const clearData = () => {
-        setData(initialAddressState);
+        setData(emptyAddress);
     };
 
 
     // Create or update address in supabase postgres
     // For anonymous users (no profile), only store in Redux for checkout
     const createAddress = async () => {
-        if (!parseShippingAddress(data)) return;
+        if (!parseDeliveryAddress(data)) return;
 
         // If no profile (anonymous user), just store in Redux and show success
         if (!profile?.id) {
@@ -198,7 +203,7 @@ const AddressForm : React.FC<AddressFormProps>= ({ profile, addressState, editSa
                 <div className="flex justify-center gap-3 mt-4">
                     <button type="submit"
                         // Same rules as checkout and the server: street, postal code, city and country
-                        disabled={!parseShippingAddress(data)}
+                        disabled={!parseDeliveryAddress(data)}
                         className="bg-hit-pink-500 text-blog-black rounded-lg px-6 py-2 transition-all duration-300 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-fun-blue-400 focus:ring-offset-2 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                         onClick={() => createAddress()}>
                         <FormattedMessage
@@ -226,19 +231,19 @@ const AddressForm : React.FC<AddressFormProps>= ({ profile, addressState, editSa
   
   export default AddressForm;
 
-/** Lists the fields that still stop Save, e.g. "Still needed: postal code (like 10115 or SW1A 1AA)" */
+/** Lists the fields that still stop Save, e.g. "Still needed: postal code (5 digits, like 10115)" */
 function MissingFields({ data }: { data: unknown }) {
     const intl = useIntl();
     const source = (data && typeof data === "object" ? data : {}) as Record<string, unknown>;
-    const started = Object.values(source).some((value) => typeof value === "string" && value.trim() !== "");
-    const problems = addressProblems(data);
+    const started = Object.entries(source).some(([key, value]) => key !== "country" && typeof value === "string" && value.trim() !== "");
+    const problems = deliveryProblems(data);
     if (!started || problems.length === 0) return null;
 
     const label: Record<AddressField, string> = {
         address_line1: intl.formatMessage({ id: "address-missing-street", description: "Address form: street field still needed", defaultMessage: "street and house number" }),
-        postal_code: intl.formatMessage({ id: "address-missing-postcode", description: "Address form: postal code still needed or not valid", defaultMessage: "postal code (like 10115 or SW1A 1AA)" }),
+        postal_code: intl.formatMessage({ id: "address-missing-postcode", description: "Address form: postal code still needed or not valid", defaultMessage: "postal code (5 digits, like 10115)" }),
         city: intl.formatMessage({ id: "address-missing-city", description: "Address form: city still needed", defaultMessage: "city" }),
-        country: intl.formatMessage({ id: "address-missing-country", description: "Address form: country still needed", defaultMessage: "country" }),
+        country: intl.formatMessage({ id: "address-missing-country", description: "Address form: country still needed", defaultMessage: "Germany as the country (we only deliver there for now)" }),
     };
     return (
         <p className="mt-1 text-sm text-center" role="status" data-testid="address-missing">
