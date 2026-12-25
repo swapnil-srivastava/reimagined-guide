@@ -4,11 +4,13 @@ import { atMinimumQuantity, capAtStock } from '../../lib/cart/stock';
 
 // INITIAL STATE USER 
 export const initialStoreState = {
-   cartItems: []
+   cartItems: [],
+   // True until the kept cart was looked up, so pages don't say "empty" too early
+   restoring: true
 }
 
 // CART REDUCER
-export const cartReducer = (state = initialStoreState, { type, product }) => {
+export const cartReducer = (state = initialStoreState, { type, product, cartItems }: any) => {
   switch (type) {
     case types.ADD_TO_CART_INSERT: {
         const existingProduct = state && state.cartItems && state.cartItems.find(item => item.id === product.id);
@@ -62,6 +64,8 @@ export const cartReducer = (state = initialStoreState, { type, product }) => {
     }
     case types.CART_CLEAR:
         return { ...state, cartItems: [] };
+    case types.CART_RESTORE:
+        return { ...state, cartItems: cartItems ?? state.cartItems, restoring: false };
     default:
       return state
   }

@@ -32,6 +32,15 @@ const Cancel: NextPage = () => {
             </iframe>
           </div>
           <Link
+            href="/cart"
+            className="rounded-lg px-6 py-3 text-sm font-semibold underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-fun-blue-400">
+            <FormattedMessage
+              id="cancel-back-to-cart"
+              description="Cancelled checkout: link back to the cart, which is kept"
+              defaultMessage="Back to your cart"
+            />
+          </Link>
+          <Link
             href="/"
             className="
             bg-hit-pink-500 text-[#0a0a0a]

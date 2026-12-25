@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormattedMessage, useIntl } from "react-intl";
+import { useDispatch, useSelector } from "react-redux";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { 
   faCheckCircle, 
@@ -20,6 +21,9 @@ import ConvertAnonymousUser from "../components/ConvertAnonymousUser";
 // Hooks
 import { useAnonymousAuth } from "../lib/use-anonymous-auth";
 import { parseReceiptQuery, Receipt } from "../lib/receipt";
+import { RootState } from "../lib/interfaces/interface";
+import { cartClear } from "../redux/actions/actions";
+import { takeCartCheckout } from "../lib/cart/cartStorage";
 
 type PageState = "loading" | "paid" | "not_paid" | "missing";
 
@@ -56,6 +60,16 @@ const Success: NextPage = () => {
       cancelled = true;
     };
   }, [router.isReady, router.query]);
+
+  // Paid by card from the cart: empty it, once the kept cart is back in the page
+  // so it can't return afterwards. Other purchases leave the cart alone.
+  const dispatch = useDispatch();
+  const restoring = useSelector((store: RootState) => store.cart?.restoring);
+  const stripeSessionId = router.query.session_id;
+  useEffect(() => {
+    if (state !== "paid" || restoring || typeof stripeSessionId !== "string") return;
+    if (takeCartCheckout(stripeSessionId)) dispatch(cartClear());
+  }, [state, restoring, stripeSessionId, dispatch]);
 
   const euro = (amount: number) => intl.formatNumber(amount, { style: "currency", currency: "EUR" });
 
