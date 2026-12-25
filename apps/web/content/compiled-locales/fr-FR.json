@@ -1533,6 +1533,72 @@
       "value": "Veuillez vous connecter pour créer une nouvelle session de paiement Stripe"
     }
   ],
+  "consent-accept": [
+    {
+      "type": 0,
+      "value": "Tout accepter"
+    }
+  ],
+  "consent-body": [
+    {
+      "type": 0,
+      "value": "Ce site ne stocke que ce dont il a besoin pour fonctionner. Quelques pages peuvent aussi afficher du contenu de Giphy et Spotify. Peut-il se charger sans demander à chaque fois ? Vous pouvez changer d’avis à tout moment avec le bouton empreinte."
+    }
+  ],
+  "consent-customize": [
+    {
+      "type": 0,
+      "value": "Personnaliser"
+    }
+  ],
+  "consent-heading": [
+    {
+      "type": 0,
+      "value": "Votre vie privée"
+    }
+  ],
+  "consent-media-body": [
+    {
+      "type": 0,
+      "value": "Afficher directement le contenu de Giphy et Spotify. Ils reçoivent votre adresse IP et peuvent déposer leurs propres cookies."
+    }
+  ],
+  "consent-media-title": [
+    {
+      "type": 0,
+      "value": "Médias externes"
+    }
+  ],
+  "consent-necessary-body": [
+    {
+      "type": 0,
+      "value": "Connexion, panier, paiement, thème et ce choix. Toujours actif."
+    }
+  ],
+  "consent-necessary-title": [
+    {
+      "type": 0,
+      "value": "Nécessaire"
+    }
+  ],
+  "consent-privacy-link": [
+    {
+      "type": 0,
+      "value": "Politique de confidentialité"
+    }
+  ],
+  "consent-reject": [
+    {
+      "type": 0,
+      "value": "Tout refuser"
+    }
+  ],
+  "consent-save": [
+    {
+      "type": 0,
+      "value": "Enregistrer la sélection"
+    }
+  ],
   "cookies-manage-preferences-aria": [
     {
       "type": 0,
@@ -1543,42 +1609,6 @@
     {
       "type": 0,
       "value": "Politique de Confidentialité"
-    }
-  ],
-  "cookies_accept_button": [
-    {
-      "type": 0,
-      "value": "Tout Accepter"
-    }
-  ],
-  "cookies_deny_button": [
-    {
-      "type": 0,
-      "value": "Nécessaires Uniquement"
-    }
-  ],
-  "cookies_description": [
-    {
-      "type": 0,
-      "value": "Nous utilisons des cookies pour améliorer votre expérience de navigation, analyser le trafic du site et personnaliser le contenu. Les cookies nécessaires permettent les fonctionnalités de base tandis que les cookies optionnels nous aident à améliorer nos services. En cliquant sur 'Tout Accepter', vous consentez à notre utilisation des cookies comme décrit dans notre Politique de Confidentialité."
-    }
-  ],
-  "cookies_heading": [
-    {
-      "type": 0,
-      "value": "Préférences des Cookies"
-    }
-  ],
-  "cookies_privacy_link": [
-    {
-      "type": 0,
-      "value": "Lisez notre Politique de Confidentialité pour plus d'informations"
-    }
-  ],
-  "cookies_small_text": [
-    {
-      "type": 0,
-      "value": "Votre Vie Privée Compte"
     }
   ],
   "create-product-cancel-btn": [
@@ -1645,6 +1675,12 @@
     {
       "type": 0,
       "value": "À Venir"
+    }
+  ],
+  "external-media-always": [
+    {
+      "type": 0,
+      "value": "Toujours autoriser les médias externes"
     }
   ],
   "external-media-load": [
@@ -2357,50 +2393,6 @@
       "value": "Mon Tutoriel"
     }
   ],
-  "personalization-accept-cookies-alert": [
-    {
-      "type": 0,
-      "value": "Pour sauvegarder les préférences de personnalisation, veuillez accepter les cookies dans la bannière de cookies."
-    }
-  ],
-  "personalization_consent_required": [
-    {
-      "type": 0,
-      "value": "Pour activer les fonctionnalités de personnalisation, veuillez accepter les cookies dans la bannière de cookies en bas de la page."
-    }
-  ],
-  "personalization_history": [
-    {
-      "type": 0,
-      "value": "Se souvenir de l'historique de navigation"
-    }
-  ],
-  "personalization_privacy_note": [
-    {
-      "type": 0,
-      "value": "Vos préférences sont stockées dans un cookie sur votre appareil. Voir notre "
-    },
-    {
-      "type": 1,
-      "value": "privacyLink"
-    },
-    {
-      "type": 0,
-      "value": " pour plus d'informations."
-    }
-  ],
-  "personalization_recommendations": [
-    {
-      "type": 0,
-      "value": "Activer les recommandations personnalisées"
-    }
-  ],
-  "personalization_title": [
-    {
-      "type": 0,
-      "value": "Paramètres de Personnalisation"
-    }
-  ],
   "post-content-auth-check-signup": [
     {
       "type": 0,
@@ -2593,18 +2585,6 @@
       "value": "Retour à l'Accueil"
     }
   ],
-  "preferences.intro": [
-    {
-      "type": 0,
-      "value": "Personnalisez votre expérience sur notre plateforme en ajustant vos paramètres de personnalisation. Ces paramètres seront sauvegardés selon vos préférences de cookies."
-    }
-  ],
-  "preferences.title": [
-    {
-      "type": 0,
-      "value": "Préférences Utilisateur"
-    }
-  ],
   "pricing-advanced-seo-setup": [
     {
       "type": 0,
@@ -2785,10 +2765,34 @@
       "value": "Politique de Confidentialité et de Cookies"
     }
   ],
+  "privacy-settings-intro": [
+    {
+      "type": 0,
+      "value": "Choisissez ce que ce site peut charger. Votre choix est enregistré dans ce navigateur pendant un an."
+    }
+  ],
+  "privacy-settings-title": [
+    {
+      "type": 0,
+      "value": "Paramètres de confidentialité"
+    }
+  ],
   "privacy.back_to_home": [
     {
       "type": 0,
       "value": "Retour à l'Accueil"
+    }
+  ],
+  "privacy.media_body": [
+    {
+      "type": 0,
+      "value": "Le contenu de Giphy et Spotify ne se charge que si vous l’autorisez. Ils reçoivent alors votre adresse IP et peuvent déposer leurs propres cookies. Votre choix est enregistré dans ce navigateur sous le nom « consent » pendant un an. La base légale est votre consentement (art. 6, par. 1, point a) du RGPD, § 25, al. 1 TDDDG), que vous pouvez retirer à tout moment."
+    }
+  ],
+  "privacy.media_title": [
+    {
+      "type": 0,
+      "value": "Médias externes"
     }
   ],
   "product-card-add-to-cart": [

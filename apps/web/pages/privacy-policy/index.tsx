@@ -73,83 +73,17 @@ const PrivacyPolicy: NextPage = () => {
             </tbody>
           </table>
           
-          <h3 className="text-xl font-semibold mb-2 dark:text-blog-white">Preference Cookies</h3>
+          <h3 className="text-xl font-semibold mb-2 dark:text-blog-white">
+            <FormattedMessage id="privacy.media_title" description="Privacy policy heading" defaultMessage="External Media" />
+          </h3>
           <p className="mb-4 dark:text-blog-white">
-            These cookies allow the website to remember choices you make and provide enhanced, personalized features.
+            <FormattedMessage
+              id="privacy.media_body"
+              description="Privacy policy text on content from other companies and the saved choice"
+              defaultMessage="Content from Giphy and Spotify loads only if you allow it. They then receive your IP address and may set their own cookies. Your choice is saved in this browser under the name “consent” for one year. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG), which you can withdraw at any time."
+            />
           </p>
-          
-          <table className="w-full border-collapse mb-6">
-            <thead>
-              <tr className="bg-gray-100 dark:bg-gray-700">
-                <th className="border p-2 text-left dark:border-gray-600">Name</th>
-                <th className="border p-2 text-left dark:border-gray-600">Purpose</th>
-                <th className="border p-2 text-left dark:border-gray-600">Duration</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="dark:bg-gray-800">
-                <td className="border p-2 dark:border-gray-600">theme_preference</td>
-                <td className="border p-2 dark:border-gray-600">Stores your dark/light mode preference</td>
-                <td className="border p-2 dark:border-gray-600">365 days</td>
-              </tr>
-            </tbody>
-          </table>
-          
-          <h3 className="text-xl font-semibold mb-2 dark:text-blog-white">Analytics Cookies</h3>
-          <p className="mb-4 dark:text-blog-white">
-            These cookies allow us to count visits and traffic sources so we can measure and improve 
-            the performance of our site.
-          </p>
-          
-          <table className="w-full border-collapse mb-6">
-            <thead>
-              <tr className="bg-gray-100 dark:bg-gray-700">
-                <th className="border p-2 text-left dark:border-gray-600">Name</th>
-                <th className="border p-2 text-left dark:border-gray-600">Purpose</th>
-                <th className="border p-2 text-left dark:border-gray-600">Duration</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="dark:bg-gray-800">
-                <td className="border p-2 dark:border-gray-600">_ga</td>
-                <td className="border p-2 dark:border-gray-600">Google Analytics - Distinguishes users</td>
-                <td className="border p-2 dark:border-gray-600">2 years</td>
-              </tr>
-              <tr className="dark:bg-gray-800">
-                <td className="border p-2 dark:border-gray-600">_gid</td>
-                <td className="border p-2 dark:border-gray-600">Google Analytics - Distinguishes users for 24 hours</td>
-                <td className="border p-2 dark:border-gray-600">24 hours</td>
-              </tr>
-            </tbody>
-          </table>
-          
-          <h3 className="text-xl font-semibold mb-2 dark:text-blog-white">AI/Personalization Cookies</h3>
-          <p className="mb-4 dark:text-blog-white">
-            These cookies are used to provide personalized experiences and content based on your interactions.
-          </p>
-          
-          <table className="w-full border-collapse mb-6">
-            <thead>
-              <tr className="bg-gray-100 dark:bg-gray-700">
-                <th className="border p-2 text-left dark:border-gray-600">Name</th>
-                <th className="border p-2 text-left dark:border-gray-600">Purpose</th>
-                <th className="border p-2 text-left dark:border-gray-600">Duration</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="dark:bg-gray-800">
-                <td className="border p-2 dark:border-gray-600">ai_session</td>
-                <td className="border p-2 dark:border-gray-600">Stores AI personalization preferences</td>
-                <td className="border p-2 dark:border-gray-600">30 days</td>
-              </tr>
-              <tr className="dark:bg-gray-800">
-                <td className="border p-2 dark:border-gray-600">personalization_prefs</td>
-                <td className="border p-2 dark:border-gray-600">Stores personalization settings</td>
-                <td className="border p-2 dark:border-gray-600">365 days</td>
-              </tr>
-            </tbody>
-          </table>
-          
+
           <h3 className="text-xl font-semibold mb-2 dark:text-blog-white">Managing Your Cookie Preferences</h3>
           <p className="dark:text-blog-white">
             You can change your cookie preferences at any time by clicking the round fingerprint

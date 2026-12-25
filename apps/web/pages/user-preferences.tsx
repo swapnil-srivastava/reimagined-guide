@@ -1,49 +1,47 @@
-import { NextPage } from 'next';
-import Head from 'next/head';
-import dynamic from 'next/dynamic';
-import Link from 'next/link';
-import { FormattedMessage } from 'react-intl';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { NextPage } from "next";
+import Head from "next/head";
+import Link from "next/link";
+import dynamic from "next/dynamic";
+import { FormattedMessage, useIntl } from "react-intl";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 
-// Import with SSR disabled to prevent hydration errors since it depends on cookies
-const PersonalizationPreferences = dynamic(
-  () => import('../components/personalization/PersonalizationPreferences'),
-  { ssr: false }
-);
+// The choice lives in the browser, so there is nothing to render on the server
+const ConsentChoices = dynamic(() => import("../components/ConsentChoices"), { ssr: false });
 
 const UserPreferences: NextPage = () => {
+  const intl = useIntl();
   return (
-    <>
+    <div className="min-h-screen bg-[var(--bg-primary)] px-4 py-8 font-poppins text-[var(--text-primary)]">
       <Head>
-        <title>User Preferences - Reimagined Guide</title>
-        <meta name="description" content="Manage your personalization preferences" />
+        <title>
+          {intl.formatMessage({
+            id: "privacy-settings-title",
+            description: "Title of the privacy settings page",
+            defaultMessage: "Privacy settings",
+          })}
+        </title>
       </Head>
-      <div className="container mx-auto px-4 py-8 text-blog-black dark:text-blog-white bg-blog-white dark:bg-fun-blue-500 min-h-screen">
-        <h1 className="text-3xl font-bold mb-6 text-blog-black dark:text-blog-white">
-          <FormattedMessage id="preferences.title" defaultMessage="User Preferences" />
+      <div className="mx-auto max-w-xl">
+        <h1 className="mb-4 text-3xl">
+          <FormattedMessage id="privacy-settings-title" description="Title of the privacy settings page" defaultMessage="Privacy settings" />
         </h1>
-        <div className="mb-6">
-          <p className="dark:text-blog-white">
-            <FormattedMessage
-              id="preferences.intro"
-              defaultMessage="Customize your experience on our platform by adjusting your personalization settings. These settings will be saved according to your cookie preferences."
-            />
-          </p>
+        <p className="mb-6">
+          <FormattedMessage
+            id="privacy-settings-intro"
+            description="Introduction on the privacy settings page"
+            defaultMessage="Choose what this site may load. Your choice is saved in this browser for one year."
+          />
+        </p>
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-5">
+          <ConsentChoices open />
         </div>
-        <PersonalizationPreferences />
-        <div className="mt-8">
-          <Link href="/" legacyBehavior>
-            <a className="text-fun-blue-100 hover:text-[#385dc5] dark:text-[#12dea8] dark:hover:text-[#385dc5] flex items-center gap-2">
-              <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
-              <span>
-                <FormattedMessage id="preferences.back_to_home" defaultMessage="Back to Home" />
-              </span>
-            </a>
-          </Link>
-        </div>
+        <Link href="/" className="mt-8 inline-flex min-h-[44px] items-center gap-2 underline-offset-4 hover:underline">
+          <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
+          <FormattedMessage id="preferences.back_to_home" description="Link back to the home page" defaultMessage="Back to Home" />
+        </Link>
       </div>
-    </>
+    </div>
   );
 };
 

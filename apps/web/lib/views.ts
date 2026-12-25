@@ -6,21 +6,16 @@ import { POST_WITH_TAGS, POST_WITH_TAGS_SELECT, withSortedTags } from "./tags";
 
 // Post view counts (see supabase/migrations/20260929202551_post_views.sql).
 
-const SESSION_KEY = "post-views-recorded";
+// Kept in memory only: storing it on the reader's device would need consent
+const seen = new Set<string>();
 
 /**
  * Counts a view of a live post. The server counts each reader once per post
- * per day; the session guard just avoids repeat requests while browsing.
+ * per day; this guard just avoids repeat requests while browsing.
  * Resolves to the post's total views, or null when the view wasn't counted.
  */
 export async function recordPostView(postId: string): Promise<number | null> {
-  let seen: string[] = [];
-  try {
-    seen = JSON.parse(sessionStorage.getItem(SESSION_KEY) ?? "[]");
-    if (seen.includes(postId)) return null;
-  } catch {
-    // Storage unavailable (private mode): the server still de-duplicates
-  }
+  if (seen.has(postId)) return null;
 
   try {
     // Signed-in authors and admins are recognised and not counted
@@ -41,11 +36,7 @@ export async function recordPostView(postId: string): Promise<number | null> {
     });
     if (!response.ok) return null;
 
-    try {
-      sessionStorage.setItem(SESSION_KEY, JSON.stringify([...seen, postId].slice(-50)));
-    } catch {
-      // ignore
-    }
+    seen.add(postId);
 
     const { views } = await response.json();
     return typeof views === "number" ? views : null;
