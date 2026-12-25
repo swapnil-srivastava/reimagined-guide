@@ -1,68 +1,41 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { supaClient } from '../../supa-client';
+import { supaServerClient } from '../../supa-server-client';
+import { rateLimited } from '../../lib/server/rateLimit';
+import { parseRsvp } from '../../lib/rsvp';
 
-interface Kid {
-  name: string;
-  age: string;
-  allergies: string;
-}
-
-interface RSVPData {
-  eventId: string;
-  familyName: string;
-  kids: Kid[];
-  message: string;
-  isAttending: boolean;
-  email?: string;
-  phone?: string;
-}
-
+// Saves a guest's reply to an invite. Guests don't need an account, so this
+// runs with the server client; replies can only be read by admins.
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
   if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
     return res.status(405).json({ message: 'Method not allowed' });
   }
 
-  try {
-    const { eventId, familyName, kids, message, isAttending, email, phone }: RSVPData = req.body;
+  if (await rateLimited(req, res, 'rsvp', 10, 600)) return;
 
-    // Validate required fields
-    if (!eventId || !familyName) {
-      return res.status(400).json({ message: 'Event ID and family name are required' });
-    }
+  const parsed = parseRsvp(req.body);
+  if ('error' in parsed) return res.status(400).json({ message: parsed.error });
 
-    // Insert RSVP into database
-    const { data, error } = await supaClient
-      // @ts-ignore - rsvps table not in generated types
-      .from('rsvps')
-      .insert({
-        event_id: eventId,
-        family_name: familyName,
-        kids: kids,
-        message: message,
-        is_attending: isAttending,
-        email: email,
-        phone: phone,
-        created_at: new Date().toISOString()
-      })
-      .select();
-
-    if (error) {
-      console.error('Database error:', error);
-      throw error;
-    }
-
-    res.status(200).json({ 
-      message: 'RSVP submitted successfully', 
-      data: data[0] 
-    });
-  } catch (error) {
-    console.error('API error:', error);
-    res.status(500).json({ 
-      error: 'Failed to submit RSVP',
-      details: error.message 
-    });
+  if (!supaServerClient) {
+    console.error('rsvp: SUPABASE_SERVICE_ROLE_KEY is not set');
+    return res.status(500).json({ message: 'Failed to submit RSVP' });
   }
+
+  const { error } = await supaServerClient
+    // @ts-ignore - rsvps table not in generated types
+    .from('rsvps')
+    // @ts-ignore
+    .insert(parsed.row);
+
+  if (error) {
+    // 23503: no event with this id. Only the code is logged, never the reply.
+    if (error.code === '23503') return res.status(400).json({ message: 'Unknown event' });
+    console.error('rsvp: not saved', error.code);
+    return res.status(500).json({ message: 'Failed to submit RSVP' });
+  }
+
+  return res.status(200).json({ message: 'RSVP submitted successfully' });
 }
