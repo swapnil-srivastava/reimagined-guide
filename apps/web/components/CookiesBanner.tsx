@@ -1,19 +1,16 @@
 'use client';
 
 import { useEffect, useState } from "react";
-import { faFingerprint, faShieldAlt } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { FormattedMessage, useIntl } from "react-intl";
+import { FormattedMessage } from "react-intl";
 import Link from 'next/link';
 
 import { getLocalStorage, setLocalStorage } from "../lib/library";
+import { COOKIE_SETTINGS_EVENT } from "../lib/cookies/cookieSettings";
 import { removeNonNecessaryCookies } from "../lib/cookies/cookieManager";
 
 // https://www.cookiebot.com/ Refer this link in the future
 
 const CookiesBanner = () => {
-    const intl = useIntl();
-    
     const [cookiesVisible, setCookiesVisible] = useState<boolean>(false);
     const [cookieConsent, setCookieConsent] = useState<boolean>(true);
     
@@ -30,6 +27,13 @@ const CookiesBanner = () => {
         }
     }, []);
 
+
+    // The fingerprint button in the footer opens and closes these settings
+    useEffect(() => {
+        const toggle = () => setCookiesVisible((visible) => !visible);
+        window.addEventListener(COOKIE_SETTINGS_EVENT, toggle);
+        return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, toggle);
+    }, []);
 
     // Update localStorage whenever consent changes
     useEffect(() => {
@@ -135,35 +139,6 @@ const CookiesBanner = () => {
                         />
                     </button>
                 </div>
-            </div>
-
-            {/* Floating Buttons for Cookie Management and Privacy Policy */}
-            <div className="fixed left-4 bottom-4 flex gap-2 z-50">
-                <button 
-                    className="uppercase text-sm px-4 py-4 bg-[#004b8c] dark:bg-fun-blue-700 text-white rounded-full transition-all duration-300 hover:brightness-110"
-                    onClick={() => setCookiesVisible(!cookiesVisible)}
-                    aria-label={intl.formatMessage({
-                        id: "cookies-manage-preferences-aria",
-                        description: "Manage Cookie Preferences",
-                        defaultMessage: "Manage Cookie Preferences"
-                    })}
-                >
-                    <FontAwesomeIcon icon={faFingerprint} size="2x" />
-                </button>
-                
-                <Link 
-                    href="/privacy-policy" 
-                    className="uppercase text-sm px-4 py-4 bg-[#1249de] dark:bg-caribbean-green-600 text-white rounded-full hover:bg-[#12dea8] dark:hover:bg-caribbean-green-500 transition-all duration-300"
-                    aria-label={intl.formatMessage({
-                        id: "cookies-privacy-policy-aria",
-                        description: "Privacy Policy",
-                        defaultMessage: "Privacy Policy"
-                    })}
-                    onClick={() => setCookiesVisible(false)}
-                    prefetch={false}
-                >
-                    <FontAwesomeIcon icon={faShieldAlt} size="2x" />
-                </Link>
             </div>
        </div>
       </>

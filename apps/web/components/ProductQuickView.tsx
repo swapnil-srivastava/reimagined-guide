@@ -89,7 +89,7 @@ export default function ProductQuickView({ isOpen, onRequestClose, product }: Pr
         },
         { productName: product.name }
       ),
-      { duration: 2000, position: "bottom-center" }
+      { duration: 2000, position: "top-center" }
     );
     onRequestClose();
   };

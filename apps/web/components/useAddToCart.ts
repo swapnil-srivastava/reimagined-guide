@@ -33,7 +33,7 @@ export function useAddToCart() {
                 { id: "cart-all-stock-in-cart", description: "Toast: the cart already holds every unit in stock", defaultMessage: "Only {count} in stock, and they're all in your cart already." },
                 { count: stock }
               ),
-        { position: "bottom-center" }
+        { position: "top-center" }
       );
       return 0;
     }
@@ -45,7 +45,7 @@ export function useAddToCart() {
           { id: "cart-added-up-to-stock", description: "Toast: fewer were added than asked because of stock", defaultMessage: "Only {count} in stock, so your cart now has {count}." },
           { count: stock }
         ),
-        { position: "bottom-center", icon: "ℹ️" }
+        { position: "top-center", icon: "ℹ️" }
       );
     }
     return count;

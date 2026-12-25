@@ -378,39 +378,6 @@ const Products: NextPage = () => {
             <ProductCard products={products} loading={loadProducts} postsEnd={false} enableLoadMore={true} />
           </div>
         </div>
-
-        {/* Floating Cart Button - Only visible when cart has items */}
-        {cartItems && cartItems.length > 0 && (
-          <Link href="/cart">
-            <div className="fixed bottom-20 right-6 z-40 group">
-              <button 
-                className="bg-green-600 text-white p-3 rounded-full shadow-2xl transition-all duration-300 border-2 border-white active:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-offset-2 touch-manipulation md:hover:bg-green-700 md:hover:scale-110 md:hover:shadow-green-500/25"
-                onClick={(e) => {
-                  // Let the Link handle navigation, no need to prevent default
-                }}
-                onTouchEnd={(e) => {
-                  e.stopPropagation();
-                }}
-              >
-                <FontAwesomeIcon icon={faShoppingCart} className="text-lg" />
-                {/* Cart Count Badge */}
-                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center animate-pulse border border-white">
-                  {cartItems.length}
-                </span>
-              </button>
-              {/* Tooltip */}
-              <div className="absolute bottom-full right-0 mb-2 px-3 py-2 bg-gray-900 text-white text-sm rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
-                <FormattedMessage
-                  id="floating-cart-tooltip"
-                  description="View cart tooltip"
-                  defaultMessage="View Cart ({count} {count, plural, one {item} other {items}})"
-                  values={{ count: cartItems.length }}
-                />
-                <div className="absolute top-full right-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-gray-900"></div>
-              </div>
-            </div>
-          </Link>
-        )}
       </div>
     </>
   );

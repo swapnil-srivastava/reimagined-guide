@@ -100,6 +100,8 @@ function MyApp({ Component, pageProps }) {
               </div>
               <Toaster
                 position="top-center"
+                // Below the 80px menu bar, so messages never cover it
+                containerStyle={{ top: 88 }}
                 toastOptions={{
                   duration: 4000,
                   style: {

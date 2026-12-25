@@ -41,7 +41,7 @@ const ProductCardWithFavorites = ({ product, onQuickView, onRemoveFavorite }: Pr
         { id: "product-card-added-to-cart-toast", description: "Product added to cart toast", defaultMessage: "{productName} added to cart!" },
         { productName: product.name }
       ),
-      { duration: 2000, position: "bottom-center" }
+      { duration: 2000, position: "top-center" }
     );
   };
 

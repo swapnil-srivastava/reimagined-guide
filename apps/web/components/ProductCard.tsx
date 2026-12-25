@@ -99,7 +99,7 @@ const ProductCard = ({  products,  loading = false, postsEnd = false, enableLoad
                 }, { productName: product.name }),
                 {
                     duration: 2000,
-                    position: 'bottom-center',
+                    position: 'top-center',
                     style: {
                         background: '#10B981',
                         color: '#fff',
