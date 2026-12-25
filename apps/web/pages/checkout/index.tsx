@@ -42,6 +42,7 @@ import { supaClient } from "../../supa-client";
 import { addToCartAddressCreate, cartClear } from "../../redux/actions/actions";
 
 // Cart
+import PriceNote from "../../components/PriceNote";
 import { useCartTotals } from "../../components/useCartTotals";
 import { rememberCartCheckout } from "../../lib/cart/cartStorage";
 
@@ -80,7 +81,6 @@ function Checkout() {
 
   const subTotal = useSelector((state : RootState) => state.subtotal?.subTotal);
   const deliveryCost = useSelector((state : RootState) => state.subtotal?.deliveryCost) || 0;
-  const tax = useSelector((state : RootState) => state.subtotal?.tax);
   const totalCost = useSelector((state : RootState) => state.subtotal?.totalCost) || 0;
 
   const [isProcessing, setIsProcessing] = useState(false);
@@ -463,20 +463,6 @@ function Checkout() {
                     </span>
                   </div>
 
-                  {/* Tax */}
-                  <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-fun-blue-600">
-                    <span className="text-gray-600 dark:text-blog-white font-medium">
-                      <FormattedMessage
-                        id="checkout-tax"
-                        description="Tax (19%)"
-                        defaultMessage="Tax (19%):"
-                      />
-                    </span>
-                    <span className="text-blog-black dark:text-blog-white font-semibold">
-                      <CurrencyPriceComponent price={tax} />
-                    </span>
-                  </div>
-
                   {/* Delivery Cost */}
                   {!onlyDigital && (
                   <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-fun-blue-600">
@@ -522,9 +508,10 @@ function Checkout() {
                       />
                     </span>
                     <span className="text-2xl font-bold text-green-600 dark:text-green-400">
-                      <CurrencyPriceComponent price={promo ? promo.total.toFixed(2) : totalCost} />
+                      <CurrencyPriceComponent price={promo ? promo.total.toFixed(2) : totalCost.toFixed(2)} />
                     </span>
                   </div>
+                  <PriceNote total={promo ? promo.total : totalCost} className="text-sm text-right text-gray-600" />
                 </div>
 
                 {/* Withdrawal waiver: only when the cart has a download */}

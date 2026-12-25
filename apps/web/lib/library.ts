@@ -32,9 +32,7 @@ const DELIVERY_OPTIONS = {
 };
 
 
-const TAX_RATE = 0.19;
-
 export { generateMetaDescription, getLocalStorage, setLocalStorage, 
   PRODUCT_INITIAL_QUANTITY, PRODUCT_QUANTITY_INCREMENT, 
-  PRODUCT_QUANTITY_DECREMENT, DELIVERY_OPTIONS, deliveryOptions, TAX_RATE
+  PRODUCT_QUANTITY_DECREMENT, DELIVERY_OPTIONS, deliveryOptions
 };

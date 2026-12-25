@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../lib/interfaces/interface";
 import { isDigital } from "../lib/product/digital";
-import { updateDeliveryCost, updateSubtotal, updateTax, updateTotalCost } from "../redux/actions/actions";
+import { updateDeliveryCost, updateSubtotal, updateTotalCost } from "../redux/actions/actions";
 
 /**
  * Keeps the shown totals in step with the cart. Used by the cart and by
@@ -19,8 +19,8 @@ export function useCartTotals() {
   useEffect(() => {
     const subtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
     dispatch(updateSubtotal(cartItems));
-    dispatch(updateTax(subtotal));
     dispatch(updateDeliveryCost(deliveryCost));
-    dispatch(updateTotalCost(subtotal, subtotal * 0.19, deliveryCost));
+    // Prices are final: no tax is added (lib/shopMode.ts)
+    dispatch(updateTotalCost(subtotal, 0, deliveryCost));
   }, [cartItems, deliveryCost, dispatch]);
 }

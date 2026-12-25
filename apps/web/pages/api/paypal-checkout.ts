@@ -1,4 +1,5 @@
 // pages/api/paypal-checkout.ts
+import { VAT_MODE, isTestKey, paymentTaxNote } from '../../lib/shopMode';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import paypal from '@paypal/checkout-server-sdk';
 import { getAuthedRequest } from '../../lib/server/supabase-user';
@@ -53,7 +54,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       userId = authed.user.id;
     }
 
-    // Prices, tax and delivery come from the products table and server constants
+    // Prices and delivery come from the products table and server constants
     const cart = await priceCart(parseCartItems(items), deliveryOptionId);
     // Something to ship needs an address; /api/paypal-capture saves it on the order
     if (cart.ships && !parseShippingAddress(shippingAddress)) {
@@ -96,13 +97,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       },
     };
 
-    if (cart.tax > 0) {
-      amountBreakdown.tax_total = {
-        currency_code: currency,
-        value: cart.tax.toFixed(2),
-      };
-    }
-
     if (cart.delivery > 0) {
       amountBreakdown.shipping = {
         currency_code: currency,
@@ -130,7 +124,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             breakdown: amountBreakdown,
           },
           items: itemsBreakdown,
-          description: `Order for ${cart.items.length} item(s)`,
+          // VAT is never a separate amount: prices are final (lib/shopMode.ts)
+          description: [`Order for ${cart.items.length} item(s).`, paymentTaxNote(VAT_MODE, isTestKey(process.env.STRIPE_SECRET_KEY))].filter(Boolean).join(' '),
           ...(promo ? { reference_id: `promo:${promo.code}` } : {}),
           custom_id: userId || undefined,
         },

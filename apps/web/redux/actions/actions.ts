@@ -1,5 +1,4 @@
 import { PRODUCT } from '../../database.types';
-import { TAX_RATE } from '../../lib/library';
 import { ProductWithQuantity } from '../../pages/checkout';
 import * as types from './types'
 
@@ -92,7 +91,7 @@ export const updateSubtotal = (cartItems: ProductWithQuantity[]): UpdateSubtotal
   };
 };
 
-export const updateTax = (subtotal: number, taxRate = TAX_RATE): UpdateTaxAction => {
+export const updateTax = (subtotal: number, taxRate = 0): UpdateTaxAction => {
   const tax = subtotal * taxRate;
   return {
     type: types.UPDATE_TAX,

@@ -1,3 +1,4 @@
+import PriceNote from "../../components/PriceNote";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
@@ -122,6 +123,8 @@ const Pricing = () => {
             defaultMessage="Choose the right package which is best for you!"
           />
         </h1>
+
+        <PriceNote />
 
         {/* Pricing cards */}
         <div className="flex lg:flex-row flex-col gap-5 m-10 text-blog-black dark:text-blog-white">

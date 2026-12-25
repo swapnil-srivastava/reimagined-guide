@@ -22,6 +22,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { ADDRESS, PRODUCT } from "../database.types";
 
 // Components
+import PriceNote from "./PriceNote";
 import QuantityComponent from "./QuantityComponent";
 import { isDigital } from "../lib/product/digital";
 import CurrencyPriceComponent from "./CurrencyPriceComponent";
@@ -69,7 +70,6 @@ const CartPage : React.FC<CartPageProps> = ({ cartItems, profile, address }) => 
     const subTotal = useSelector((state : RootState) => state.subtotal?.subTotal);
     const restoring = useSelector((state : RootState) => state.cart?.restoring);
     const deliveryCost = useSelector((state : RootState) => state.subtotal?.deliveryCost) || 0;
-    const tax = useSelector((state : RootState) => state.subtotal?.tax);
     const totalCost = useSelector((state : RootState) => state.subtotal?.totalCost) || 0;
 
     const [editSavedAddress , setEditSavedAddress] = useState<boolean>(false);
@@ -203,7 +203,6 @@ const CartPage : React.FC<CartPageProps> = ({ cartItems, profile, address }) => 
                   <OrderSummary 
                     subTotal={subTotal}
                     deliveryCost={deliveryCost}
-                    tax={tax}
                     totalCost={totalCost}
                     cartItems={cartItems}
                   />
@@ -361,13 +360,11 @@ function EmptyCartMessage() {
 function OrderSummary({ 
   subTotal, 
   deliveryCost, 
-  tax, 
   totalCost, 
   cartItems 
 }: {
   subTotal: number;
   deliveryCost: number;
-  tax: number;
   totalCost: number;
   cartItems: ProductWithQuantity[];
 }) {
@@ -413,20 +410,6 @@ function OrderSummary({
           </span>
         </div>
 
-        {/* Tax */}
-        <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-fun-blue-600">
-          <span className="text-gray-600 dark:text-blog-white font-medium">
-            <FormattedMessage
-              id="calculate-total-tax-text"
-              description="Tax (19%)"
-              defaultMessage="Tax (19%):"
-            />
-          </span>
-          <span className="text-blog-black dark:text-blog-white font-semibold">
-            € {tax?.toFixed(2)}
-          </span>
-        </div>
-
         {/* Delivery Cost: none for a cart of downloads only */}
         {!onlyDigital && (
         <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-fun-blue-600">
@@ -456,6 +439,7 @@ function OrderSummary({
             € {totalCost?.toFixed(2)}
           </span>
         </div>
+        <PriceNote total={totalCost} className="text-sm text-right text-gray-600" />
       </div>
 
       {needsDelivery ? (

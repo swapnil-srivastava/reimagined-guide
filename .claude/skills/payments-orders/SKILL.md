@@ -38,7 +38,11 @@ live keys is a deferred go-live task; don't do it unasked.
 - Stock changes happen only in database functions, never read-modify-write in JS.
 - Emails go through `sendMail()` and never make the webhook fail.
 - Swapnil declined server-side re-pricing on PayPal capture; don't re-propose it.
-- Tax/delivery are saved as order item rows without a product; that is known and fine.
+- Delivery is saved as an order item row without a product; that is known and fine.
+  Orders before 2026-12-25 also have a tax row; refunds must keep handling it.
+- **Prices are final: never add tax on top.** VAT mode and test-shop wording live in
+  `lib/shopMode.ts` (`NEXT_PUBLIC_SHOP_VAT`: unset = small business, no VAT; `included`
+  = 19% inside the price). Never write "incl. VAT" while no VAT is charged.
 
 ## Testing
 

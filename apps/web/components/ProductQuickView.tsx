@@ -1,3 +1,4 @@
+import PriceNote from './PriceNote';
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import { RootState } from "../lib/interfaces/interface";
 import { useAddToCart } from './useAddToCart';
@@ -205,6 +206,7 @@ export default function ProductQuickView({ isOpen, onRequestClose, product }: Pr
             <p className="text-2xl text-[color-mix(in_srgb,var(--accent-ink)_45%,var(--text-primary))]">
               € {product.price}
             </p>
+            <PriceNote delivery={!isDigital(product)} />
             {product.description && (
               <p className="text-sm leading-relaxed text-[var(--text-muted)] line-clamp-5">{product.description}</p>
             )}

@@ -1,3 +1,4 @@
+import PriceNote from '../../components/PriceNote';
 import React, { useState, useEffect } from 'react';
 import { useAddToCart } from '../../components/useAddToCart';
 import { addableQuantity, quantityInCart } from '../../lib/cart/stock';
@@ -325,6 +326,7 @@ export default function ProductDetail() {
                 <h1 className="text-2xl md:text-3xl leading-snug">{product.name}</h1>
 
                 <p className="text-2xl text-[color-mix(in_srgb,var(--accent-ink)_45%,var(--text-primary))]">€ {product.price}</p>
+                <PriceNote delivery={!digital} />
 
                 {product.description && (
                   <p className="leading-relaxed text-[var(--text-muted)] whitespace-pre-line">{product.description}</p>
