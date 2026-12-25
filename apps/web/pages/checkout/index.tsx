@@ -5,7 +5,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { loadStripe } from "@stripe/stripe-js";
+import { loadStripe } from "@stripe/stripe-js/pure";
 import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import HCaptcha from '@hcaptcha/react-hcaptcha';
@@ -48,9 +48,6 @@ import { rememberCartCheckout } from "../../lib/cart/cartStorage";
 
 // Anonymous auth
 import { useAnonymousAuth } from "../../lib/use-anonymous-auth";
-
-// Initialize Stripe outside component to avoid recreating it on every render
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
 export interface ProductWithQuantity extends PRODUCT {
   quantity: number;
@@ -229,7 +226,7 @@ function Checkout() {
         return;
       }
 
-      const stripe = await stripePromise;
+      const stripe = await loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
       if (!stripe) throw new Error("Stripe failed to initialize.");
 
       const result = await stripe.redirectToCheckout({

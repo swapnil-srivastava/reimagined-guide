@@ -598,5 +598,7 @@
   "products-filter-downloads": "Téléchargements numériques",
   "links-digital-downloads-see-all": "Voir tous les téléchargements",
   "links-digital-downloads-buy": "Acheter {price}",
-  "checkout-withdrawal-waiver": "Je veux mon téléchargement tout de suite. J'accepte qu'il commence avant la fin du délai de rétractation de 14 jours et je comprends que je perds mon droit de rétractation dès qu'il commence."
+  "checkout-withdrawal-waiver": "Je veux mon téléchargement tout de suite. J'accepte qu'il commence avant la fin du délai de rétractation de 14 jours et je comprends que je perds mon droit de rétractation dès qu'il commence.",
+  "external-media-notice": "Ce contenu provient de {provider}. Son chargement transmet votre adresse IP à {provider}.",
+  "external-media-load": "Charger depuis {provider}"
 }

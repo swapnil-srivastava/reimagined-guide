@@ -1,20 +1,24 @@
-/* eslint-disable jsx-a11y/alt-text */
-/* eslint-disable @next/next/no-img-element */
-'use client';
+import { Cookie } from 'next/font/google';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMugHot } from '@fortawesome/free-solid-svg-icons';
 
-// <!-- BUY ME A BEER AND HELP SUPPORT OPEN-SOURCE RESOURCES -->
-const BuyMeCoffee = ({  }) => {
-    return (
-      <>
-        <div className="flex items-end justify-end fixed bottom-4 right-4 z-30">
-            <div>
-                <a title="Buy me a coffee" href="https://www.buymeacoffee.com/swapnilsrivastava" target="_blank" className="block w-auto h-10 rounded-full transition-all shadow-lg hover:shadow-xl transform hover:scale-105 hover:rotate-2">
-                    <img className="object-cover object-center w-auto h-full rounded-full border-2 border-white" src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=&button_colour=003e75&font_colour=FBFBFB&font_family=Cookie&outline_colour=FBFBFB&coffee_colour=FFDD00"/>
-                </a>
-            </div>
-        </div>
-      </>
-    );
-  };
-  
-  export default BuyMeCoffee;
+const cookie = Cookie({ weight: '400', subsets: ['latin'], preload: false });
+
+// Drawn here instead of loaded from buymeacoffee.com, so visiting a page
+// sends nothing to them. The link only opens on a click.
+const BuyMeCoffee = () => (
+  <div className="fixed bottom-4 right-4 z-30">
+    <a
+      title="Buy me a coffee"
+      href="https://www.buymeacoffee.com/swapnilsrivastava"
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${cookie.className} flex h-10 items-center gap-2 whitespace-nowrap rounded-full border-2 border-white bg-[#003e75] px-3 text-[20px] leading-none text-[#FBFBFB] shadow-lg transition-all transform hover:scale-105 hover:rotate-2 hover:shadow-xl`}
+    >
+      <FontAwesomeIcon icon={faMugHot} className="text-base text-[#FFDD00]" />
+      Buy me a coffee
+    </a>
+  </div>
+);
+
+export default BuyMeCoffee;

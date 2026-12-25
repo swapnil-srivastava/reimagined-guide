@@ -2,6 +2,7 @@ import React from "react";
 import Link from 'next/link';
 import { FormattedMessage } from 'react-intl';
 import type { NextPage } from 'next';
+import ExternalMedia from '../components/ExternalMedia';
 
 const Cancel: NextPage = () => {
     return (
@@ -21,7 +22,7 @@ const Cancel: NextPage = () => {
             />
           </p>
           {/* Square box that shrinks to the screen width (the GIF was a fixed 500px and overflowed phones) */}
-          <div className="w-full max-w-sm aspect-square rounded-xl overflow-hidden">
+          <ExternalMedia provider="Giphy" className="w-full max-w-sm aspect-square rounded-xl overflow-hidden">
             <iframe
               src="https://giphy.com/embed/xT5LMFfQQJtiKQ2gCs"
               title="Cancelled"
@@ -30,7 +31,7 @@ const Cancel: NextPage = () => {
               loading="lazy"
               allowFullScreen>
             </iframe>
-          </div>
+          </ExternalMedia>
           <Link
             href="/cart"
             className="rounded-lg px-6 py-3 text-sm font-semibold underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-fun-blue-400">

@@ -68,7 +68,9 @@ export function useVideoFacades(ref: RefObject<HTMLElement>, html: string) {
 
       if (thumbnail) {
         const image = document.createElement("img");
-        image.src = thumbnail;
+        // Fetched by our own server (images.remotePatterns in next.config.js),
+        // so the video site isn't contacted before the reader presses play
+        image.src = `/_next/image?url=${encodeURIComponent(thumbnail)}&w=640&q=75`;
         image.alt = "";
         image.width = 480;
         image.height = 270;

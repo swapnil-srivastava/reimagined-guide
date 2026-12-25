@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { loadStripe } from '@stripe/stripe-js';
+import { loadStripe } from '@stripe/stripe-js/pure';
 import toast from 'react-hot-toast';
 import axios from "axios";
 import { useIntl, FormattedMessage } from 'react-intl';
@@ -12,11 +12,6 @@ import { supaClient } from "../supa-client";
 
 // Components
 import HCaptchaWidget from './HCaptchaWidget';
-
-// Initialize Stripe outside component to avoid recreating it on every render
-const stripePromise = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY 
-  ? loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
-  : null;
 
 interface CheckoutButtonProps {
   // A Stripe price listed in SERVICE_PACKAGES (lib/server/pricing.ts), which
@@ -155,15 +150,17 @@ const CheckoutButton = ({
         return;
       }
 
-      // Older API responses only carry the session id
-      if (!stripePromise) {
+      // Older API responses only carry the session id. Stripe's script loads
+      // here, on the buyer's click, and not when the page opens.
+      const stripeKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
+      if (!stripeKey) {
         throw new Error(intl.formatMessage({
           id: "checkoutbutton-stripe-not-configured",
           description: "Stripe is not properly configured",
           defaultMessage: "Payment system is not configured. Please contact support."
         }));
       }
-      const stripe = await stripePromise;
+      const stripe = await loadStripe(stripeKey);
       if (!stripe) {
         throw new Error(intl.formatMessage({
           id: "checkoutbutton-stripe-load-failed",

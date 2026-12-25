@@ -70,11 +70,6 @@ const PrivacyPolicy: NextPage = () => {
                 <td className="border p-2 dark:border-gray-600">Supabase authentication refresh</td>
                 <td className="border p-2 dark:border-gray-600">30 days</td>
               </tr>
-              <tr className="dark:bg-gray-800">
-                <td className="border p-2 dark:border-gray-600">last_login</td>
-                <td className="border p-2 dark:border-gray-600">Records your last login time</td>
-                <td className="border p-2 dark:border-gray-600">30 days</td>
-              </tr>
             </tbody>
           </table>
           
