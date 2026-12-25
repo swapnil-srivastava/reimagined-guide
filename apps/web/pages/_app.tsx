@@ -21,6 +21,7 @@ import AwesomeNavBar from "../components/AwesomeNavBar";
 import BuyMeCoffee from "../components/BuyMeCoffee";
 import CartSync from "../components/CartSync";
 import Footer from "../components/Footer";
+import TestShopNotice from "../components/TestShopNotice";
 import dynamic from 'next/dynamic';
 
 // Import CookiesBanner with SSR disabled to prevent hydration errors
@@ -93,6 +94,7 @@ function MyApp({ Component, pageProps }) {
               <CartSync />
               <div className="flex flex-col min-h-screen">
                 <AwesomeNavBar />
+                <TestShopNotice />
                 <main className="flex-1">
                   <Component {...pageProps} />
                 </main>

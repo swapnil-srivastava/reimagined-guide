@@ -4341,12 +4341,6 @@
       "value": "Subtotal:"
     }
   ],
-  "calculate-total-tax-text": [
-    {
-      "type": 0,
-      "value": "Tax (19%):"
-    }
-  ],
   "calculate-total-text": [
     {
       "type": 0,
@@ -4869,12 +4863,6 @@
     {
       "type": 0,
       "value": "Subtotal:"
-    }
-  ],
-  "checkout-tax": [
-    {
-      "type": 0,
-      "value": "Tax (19%):"
     }
   ],
   "checkout-total": [
@@ -7021,6 +7009,44 @@
       "value": "User Preferences"
     }
   ],
+  "price-note-delivery": [
+    {
+      "type": 0,
+      "value": "plus delivery"
+    }
+  ],
+  "price-note-final": [
+    {
+      "type": 0,
+      "value": "Final price, no tax added"
+    }
+  ],
+  "price-note-no-vat": [
+    {
+      "type": 0,
+      "value": "Final price, no VAT charged (§ 19 UStG)"
+    }
+  ],
+  "price-note-vat-included": [
+    {
+      "type": 0,
+      "value": "Incl. 19% VAT"
+    }
+  ],
+  "price-note-vat-included-amount": [
+    {
+      "type": 0,
+      "value": "Includes € "
+    },
+    {
+      "type": 1,
+      "value": "amount"
+    },
+    {
+      "type": 0,
+      "value": " VAT (19%)"
+    }
+  ],
   "pricing-advanced-seo-setup": [
     {
       "type": 0,
@@ -9132,6 +9158,18 @@
     {
       "type": 0,
       "value": " articles"
+    }
+  ],
+  "test-shop-badge": [
+    {
+      "type": 0,
+      "value": "Test shop"
+    }
+  ],
+  "test-shop-notice": [
+    {
+      "type": 0,
+      "value": "We're still testing. Look around, but nothing is for sale yet: no real money is taken and nothing is shipped."
     }
   ],
   "theme-picker-label": [

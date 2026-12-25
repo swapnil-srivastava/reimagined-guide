@@ -60,7 +60,7 @@ export async function findPromo(stripe: Stripe, raw: unknown): Promise<Promo> {
 
 /**
  * The discount in euros on an order of `total`, rounded to the cent like
- * Stripe. Codes cover products and their tax, never delivery (shop audit S12):
+ * Stripe. Codes cover products, never delivery (shop audit S12):
  * Stripe checkout sends delivery as a shipping rate, which coupons don't touch,
  * so `delivery` is taken out first. The minimum order is checked on the same
  * amount, as Stripe does. Throws a PromoError when the order is below it.

@@ -28,6 +28,7 @@ older; where it disagrees (yarn, Tailwind `dark:` classes), follow this file.
 - **Admin checks**: `is_admin()` in Postgres (RLS policies, `supaClient.rpc("is_admin")`
   in the UI). `NEXT_PUBLIC_SWAPNIL_ID` is legacy and client-side only.
 - **Prices** are computed on the server (`lib/server/pricing.ts`), never trusted from the client.
+  They are final: no tax is added at checkout. VAT wording and the test-shop notice: `lib/shopMode.ts`.
 - **Third-party services** (video, phone, SMS, WhatsApp, payments, email) go behind
   our own adapter interface so the provider can be swapped. See `third-party-adapter`.
 - **Database changes** are new files in `apps/web/supabase/migrations/`. Swapnil

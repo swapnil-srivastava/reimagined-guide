@@ -1,3 +1,4 @@
+import PriceNote from '../components/PriceNote';
 import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
@@ -828,6 +829,7 @@ function DigitalBuyRow({ product }: { product: DigitalProduct }) {
         </Link>
         <span className="font-semibold whitespace-nowrap">{price}</span>
       </div>
+      <PriceNote className="text-xs text-gray-600" />
       {facts && <p className="text-xs text-gray-600">{facts}</p>}
       <label htmlFor={tickId} className="flex items-start gap-2 text-xs text-gray-700 cursor-pointer">
         <input

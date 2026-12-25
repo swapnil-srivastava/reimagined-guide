@@ -1,3 +1,4 @@
+import PriceNote from "../../components/PriceNote";
 import React, { useEffect, useMemo, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { useSelector } from "react-redux";
@@ -99,6 +100,7 @@ const Products: NextPage = () => {
                   defaultMessage="Discover our amazing collection of carefully curated products"
                 />
               </p>
+              <PriceNote delivery className="mt-2 text-sm text-[var(--text-muted)]" />
             </div>
           </div>
         </div>

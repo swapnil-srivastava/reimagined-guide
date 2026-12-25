@@ -1,5 +1,4 @@
 import { supaServerClient } from "../../supa-server-client";
-import { TAX_RATE } from "../library";
 import { inShop } from "../product/view";
 import { DELIVERY_REQUIRED_MESSAGE, deliveryCharge } from "../delivery";
 
@@ -61,7 +60,6 @@ export interface PricedItem {
 export interface PricedCart {
   items: PricedItem[];
   subtotal: number;
-  tax: number;
   delivery: number;
   total: number;
   /** At least one downloadable product: the buyer must waive the 14-day withdrawal right */
@@ -103,7 +101,7 @@ export function parseCartItems(raw: unknown): CartRequestItem[] {
   return Array.from(merged, ([id, quantity]) => ({ id, quantity }));
 }
 
-/** Prices a cart from the products table, with tax and the chosen delivery */
+/** Prices a cart from the products table, with the chosen delivery. Prices are final, no tax is added (lib/shopMode.ts) */
 export async function priceCart(
   requested: CartRequestItem[],
   deliveryOptionId?: string | null
@@ -153,8 +151,7 @@ export async function priceCart(
   const delivery = charge.price;
 
   const subtotal = round2(items.reduce((sum, item) => sum + item.price * item.quantity, 0));
-  const tax = round2(subtotal * TAX_RATE);
-  const total = round2(subtotal + tax + delivery);
+  const total = round2(subtotal + delivery);
 
-  return { items, subtotal, tax, delivery, total, hasDigital, ships };
+  return { items, subtotal, delivery, total, hasDigital, ships };
 }

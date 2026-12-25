@@ -1,4 +1,5 @@
 // pages/api/checkout.ts
+import { VAT_MODE, isTestKey, paymentTaxNote } from '../../lib/shopMode';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import Stripe from 'stripe';
 import { OrderType } from '../../types/stripe';
@@ -100,17 +101,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         quantity: item.quantity,
       }));
 
-      if (cart.tax > 0) {
-        line_items.push({
-          price_data: {
-            currency,
-            product_data: { name: 'Tax (19%)', description: 'Sales tax' },
-            unit_amount: Math.round(cart.tax * 100),
-          },
-          quantity: 1,
-        });
-      }
-
       // Delivery goes as a Stripe shipping rate, not a line item, so promo
       // codes never discount postage (shop audit S12). The webhook saves it as
       // the order's Delivery row from session.shipping_cost.
@@ -131,6 +121,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     metadata.order_type = order_type;
     metadata.is_anonymous = String(Boolean(user?.is_anonymous));
 
+    const taxNote = paymentTaxNote(VAT_MODE, isTestKey(process.env.STRIPE_SECRET_KEY));
     const sessionOptions: Stripe.Checkout.SessionCreateParams = {
       metadata,
       payment_method_types: ['card'],
@@ -144,6 +135,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       // Codes are made in the Stripe dashboard (Products → Coupons). The
       // webhook saves the discount and code on the order.
       allow_promotion_codes: true,
+      // VAT is never a separate line: prices are final (lib/shopMode.ts)
+      ...(taxNote ? { custom_text: { submit: { message: taxNote } } } : {}),
       // ?download=1 makes the success page say the download link is on its way by email
       success_url: `${req.headers.origin}/success?session_id={CHECKOUT_SESSION_ID}${metadata.has_digital === 'true' ? '&download=1' : ''}`,
       cancel_url: `${req.headers.origin}/cancel`,
