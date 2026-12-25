@@ -35,6 +35,46 @@
       "value": "Sauvegarder"
     }
   ],
+  "address-default-country": [
+    {
+      "type": 0,
+      "value": "Allemagne"
+    }
+  ],
+  "address-missing-city": [
+    {
+      "type": 0,
+      "value": "ville"
+    }
+  ],
+  "address-missing-country": [
+    {
+      "type": 0,
+      "value": "l'Allemagne comme pays (nous ne livrons que là pour le moment)"
+    }
+  ],
+  "address-missing-fields": [
+    {
+      "type": 0,
+      "value": "Encore nécessaire : "
+    },
+    {
+      "type": 1,
+      "value": "fields"
+    }
+  ],
+  "address-missing-postcode": [
+    {
+      "type": 0,
+      "value": "code postal (5 chiffres, p. ex. 10115)"
+    }
+  ],
+  "address-missing-street": [
+    {
+      "type": 0,
+      "value": "rue et numéro"
+    }
+  ],
   "addressform-address-updated": [
     {
       "type": 0,
@@ -567,6 +607,12 @@
     {
       "type": 0,
       "value": "Conseils d'Écriture"
+    }
+  ],
+  "admin-order-buyer-country": [
+    {
+      "type": 0,
+      "value": "Pays de l'acheteur"
     }
   ],
   "admin-post-created-success": [
@@ -1257,6 +1303,24 @@
       "value": "Ajouter une Adresse"
     }
   ],
+  "cart-add-address-first": [
+    {
+      "type": 0,
+      "value": "Ajoutez ci-dessous une adresse de livraison en Allemagne pour continuer."
+    }
+  ],
+  "cart-address-and-delivery-first": [
+    {
+      "type": 0,
+      "value": "Ajoutez ci-dessous une adresse de livraison en Allemagne et choisissez une option de livraison pour continuer."
+    }
+  ],
+  "cart-choose-delivery-first": [
+    {
+      "type": 0,
+      "value": "Choisissez ci-dessous une option de livraison pour continuer."
+    }
+  ],
   "cart-continue-shopping": [
     {
       "type": 0,
@@ -1431,6 +1495,12 @@
       "value": "Total de l'Article"
     }
   ],
+  "checkout-order-and-pay-card": [
+    {
+      "type": 0,
+      "value": "Commander et payer par carte"
+    }
+  ],
   "checkout-order-summary": [
     {
       "type": 0,
@@ -1533,6 +1603,12 @@
       "value": "Veuillez vous connecter pour créer une nouvelle session de paiement Stripe"
     }
   ],
+  "checkoutbutton-order-and-pay": [
+    {
+      "type": 0,
+      "value": "Commander avec obligation de paiement"
+    }
+  ],
   "consent-accept": [
     {
       "type": 0,
@@ -1627,6 +1703,42 @@
     {
       "type": 0,
       "value": "Nom du docteur"
+    }
+  ],
+  "download-country-choose": [
+    {
+      "type": 0,
+      "value": "Choisissez votre pays"
+    }
+  ],
+  "download-country-help": [
+    {
+      "type": 0,
+      "value": "Si votre pays ne figure pas dans la liste, nous ne pouvons pas encore y vendre de téléchargements."
+    }
+  ],
+  "download-country-label": [
+    {
+      "type": 0,
+      "value": "Pays où vous habitez"
+    }
+  ],
+  "download-province-choose": [
+    {
+      "type": 0,
+      "value": "Choisissez votre province"
+    }
+  ],
+  "download-province-help": [
+    {
+      "type": 0,
+      "value": "Nous ne pouvons pas encore vendre de téléchargements en Saskatchewan."
+    }
+  ],
+  "download-province-label": [
+    {
+      "type": 0,
+      "value": "Province ou territoire"
     }
   ],
   "dummylogin-email-label": [
@@ -1881,6 +1993,58 @@
     {
       "type": 0,
       "value": "Droit de rétractation"
+    }
+  ],
+  "guarantee-alt": [
+    {
+      "type": 0,
+      "value": "Notice de l'UE sur la garantie légale : les biens vendus dans l'Union européenne bénéficient d'une garantie légale d'au moins deux ans. Si un bien ne correspond pas à la description ou ne fonctionne pas comme prévu, le vendeur doit proposer une réparation ou un remplacement gratuit ou, dans certains cas, une réduction de prix ou un remboursement intégral. Contactez le vendeur dès que possible et présentez une preuve d'achat."
+    }
+  ],
+  "guarantee-close": [
+    {
+      "type": 0,
+      "value": "Fermer"
+    }
+  ],
+  "guarantee-open": [
+    {
+      "type": 0,
+      "value": "Vos droits au titre de la garantie légale"
+    }
+  ],
+  "hcaptcha-notice": [
+    {
+      "type": 0,
+      "value": "Protégé par hCaptcha. Sa "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "politique de confidentialité"
+        }
+      ],
+      "type": 8,
+      "value": "privacy"
+    },
+    {
+      "type": 0,
+      "value": " et ses "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "conditions"
+        }
+      ],
+      "type": 8,
+      "value": "terms"
+    },
+    {
+      "type": 0,
+      "value": " s'appliquent."
     }
   ],
   "heart-button-add-to-favorites": [
@@ -2299,6 +2463,88 @@
       "value": "Événements à Venir"
     }
   ],
+  "legal-order-terms": [
+    {
+      "type": 0,
+      "value": "Nos "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "conditions générales de vente"
+        }
+      ],
+      "type": 8,
+      "value": "terms"
+    },
+    {
+      "type": 0,
+      "value": " s'appliquent. Veuillez aussi lire les informations sur votre "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "droit de rétractation"
+        }
+      ],
+      "type": 8,
+      "value": "withdrawal"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "le remboursement et l'annulation"
+        }
+      ],
+      "type": 8,
+      "value": "refunds"
+    },
+    {
+      "type": 0,
+      "value": " et notre "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "politique de confidentialité"
+        }
+      ],
+      "type": 8,
+      "value": "privacy"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "legal-privacy-note": [
+    {
+      "type": 0,
+      "value": "L'utilisation de vos données est expliquée dans la "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "politique de confidentialité"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "links-digital-downloads-buy": [
     {
       "type": 0,
@@ -2325,6 +2571,26 @@
     {
       "type": 0,
       "value": "Téléchargements numériques"
+    }
+  ],
+  "links-newsletter-consent": [
+    {
+      "type": 0,
+      "value": "J'ai au moins 16 ans et je souhaite recevoir la newsletter par e-mail. Je peux me désinscrire à tout moment avec le lien présent dans chaque e-mail. Plus d'informations dans la "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "politique de confidentialité"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": "."
     }
   ],
   "load_more_button": [
@@ -2901,6 +3167,12 @@
       "value": "Retour aux Produits"
     }
   ],
+  "product-detail-buy-now": [
+    {
+      "type": 0,
+      "value": "Acheter maintenant"
+    }
+  ],
   "product-detail-fetch-error": [
     {
       "type": 0,
@@ -3019,6 +3291,12 @@
     {
       "type": 0,
       "value": "Voir le Panier"
+    }
+  ],
+  "product-quick-view-buy-now": [
+    {
+      "type": 0,
+      "value": "Acheter maintenant"
     }
   ],
   "productcard-error-creating-product": [
@@ -3463,6 +3741,32 @@
     {
       "type": 0,
       "value": "Avec :"
+    }
+  ],
+  "rsvpform-allergy-consent": [
+    {
+      "type": 0,
+      "value": "J'accepte expressément que les informations sur les allergies (données de santé) soient utilisées pour prévoir les repas de cet événement."
+    }
+  ],
+  "rsvpform-consent": [
+    {
+      "type": 0,
+      "value": "J'accepte que mes informations et celles des enfants dont je suis responsable soient utilisées pour organiser cet événement. Je peux retirer mon consentement à tout moment. Plus d'informations dans la "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "politique de confidentialité"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": "."
     }
   ],
   "rsvpform-contact-optional": [

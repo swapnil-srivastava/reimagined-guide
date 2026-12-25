@@ -35,6 +35,46 @@
       "value": "सहेजें"
     }
   ],
+  "address-default-country": [
+    {
+      "type": 0,
+      "value": "जर्मनी"
+    }
+  ],
+  "address-missing-city": [
+    {
+      "type": 0,
+      "value": "शहर"
+    }
+  ],
+  "address-missing-country": [
+    {
+      "type": 0,
+      "value": "देश के रूप में जर्मनी (फ़िलहाल हम केवल वहीं डिलीवरी करते हैं)"
+    }
+  ],
+  "address-missing-fields": [
+    {
+      "type": 0,
+      "value": "अभी ज़रूरी: "
+    },
+    {
+      "type": 1,
+      "value": "fields"
+    }
+  ],
+  "address-missing-postcode": [
+    {
+      "type": 0,
+      "value": "पिन कोड (5 अंक, जैसे 10115)"
+    }
+  ],
+  "address-missing-street": [
+    {
+      "type": 0,
+      "value": "सड़क और मकान नंबर"
+    }
+  ],
   "addressform-address-updated": [
     {
       "type": 0,
@@ -567,6 +607,12 @@
     {
       "type": 0,
       "value": "लिखने के सुझाव"
+    }
+  ],
+  "admin-order-buyer-country": [
+    {
+      "type": 0,
+      "value": "खरीदार का देश"
     }
   ],
   "admin-post-created-success": [
@@ -1253,6 +1299,24 @@
       "value": "पता जोड़ें"
     }
   ],
+  "cart-add-address-first": [
+    {
+      "type": 0,
+      "value": "आगे बढ़ने के लिए नीचे जर्मनी का डिलीवरी पता जोड़ें।"
+    }
+  ],
+  "cart-address-and-delivery-first": [
+    {
+      "type": 0,
+      "value": "आगे बढ़ने के लिए नीचे जर्मनी का डिलीवरी पता जोड़ें और डिलीवरी विकल्प चुनें।"
+    }
+  ],
+  "cart-choose-delivery-first": [
+    {
+      "type": 0,
+      "value": "आगे बढ़ने के लिए नीचे डिलीवरी विकल्प चुनें।"
+    }
+  ],
   "cart-continue-shopping": [
     {
       "type": 0,
@@ -1427,6 +1491,12 @@
       "value": "आइटम कुल"
     }
   ],
+  "checkout-order-and-pay-card": [
+    {
+      "type": 0,
+      "value": "ऑर्डर करें और कार्ड से भुगतान करें"
+    }
+  ],
   "checkout-order-summary": [
     {
       "type": 0,
@@ -1529,6 +1599,12 @@
       "value": "एक नया स्ट्राइप चेकआउट सत्र बनाने के लिए कृपया लॉग इन करें"
     }
   ],
+  "checkoutbutton-order-and-pay": [
+    {
+      "type": 0,
+      "value": "ऑर्डर करें और भुगतान करें"
+    }
+  ],
   "consent-accept": [
     {
       "type": 0,
@@ -1623,6 +1699,42 @@
     {
       "type": 0,
       "value": "डॉक्टर का नाम"
+    }
+  ],
+  "download-country-choose": [
+    {
+      "type": 0,
+      "value": "अपना देश चुनें"
+    }
+  ],
+  "download-country-help": [
+    {
+      "type": 0,
+      "value": "अगर आपका देश सूची में नहीं है, तो हम वहाँ अभी डाउनलोड नहीं बेच सकते।"
+    }
+  ],
+  "download-country-label": [
+    {
+      "type": 0,
+      "value": "आप किस देश में रहते हैं"
+    }
+  ],
+  "download-province-choose": [
+    {
+      "type": 0,
+      "value": "अपना प्रांत चुनें"
+    }
+  ],
+  "download-province-help": [
+    {
+      "type": 0,
+      "value": "हम सस्केचेवान में अभी डाउनलोड नहीं बेच सकते।"
+    }
+  ],
+  "download-province-label": [
+    {
+      "type": 0,
+      "value": "प्रांत या क्षेत्र"
     }
   ],
   "dummylogin-email-label": [
@@ -1877,6 +1989,58 @@
     {
       "type": 0,
       "value": "वापसी का अधिकार"
+    }
+  ],
+  "guarantee-alt": [
+    {
+      "type": 0,
+      "value": "कानूनी गारंटी पर ईयू की सूचना: यूरोपीय संघ में बेचे गए सामान पर कम से कम दो साल की कानूनी गारंटी होती है। अगर सामान विवरण से मेल नहीं खाता या ठीक से काम नहीं करता, तो विक्रेता को मुफ़्त मरम्मत या बदलाव देना होगा, या कुछ मामलों में कीमत में कमी या पूरा पैसा वापस करना होगा। जल्द से जल्द विक्रेता से संपर्क करें और खरीद का सबूत दिखाएँ।"
+    }
+  ],
+  "guarantee-close": [
+    {
+      "type": 0,
+      "value": "बंद करें"
+    }
+  ],
+  "guarantee-open": [
+    {
+      "type": 0,
+      "value": "आपके कानूनी गारंटी अधिकार"
+    }
+  ],
+  "hcaptcha-notice": [
+    {
+      "type": 0,
+      "value": "hCaptcha से सुरक्षित। उसकी "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "गोपनीयता नीति"
+        }
+      ],
+      "type": 8,
+      "value": "privacy"
+    },
+    {
+      "type": 0,
+      "value": " और "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "शर्तें"
+        }
+      ],
+      "type": 8,
+      "value": "terms"
+    },
+    {
+      "type": 0,
+      "value": " लागू होती हैं।"
     }
   ],
   "heart-button-add-to-favorites": [
@@ -2295,6 +2459,88 @@
       "value": "आगामी कार्यक्रम"
     }
   ],
+  "legal-order-terms": [
+    {
+      "type": 0,
+      "value": "हमारे "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "नियम और शर्तें"
+        }
+      ],
+      "type": 8,
+      "value": "terms"
+    },
+    {
+      "type": 0,
+      "value": " लागू होते हैं। कृपया अपने "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "वापसी के अधिकार"
+        }
+      ],
+      "type": 8,
+      "value": "withdrawal"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "रिफ़ंड और रद्द करने"
+        }
+      ],
+      "type": 8,
+      "value": "refunds"
+    },
+    {
+      "type": 0,
+      "value": " की जानकारी और हमारी "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "गोपनीयता नीति"
+        }
+      ],
+      "type": 8,
+      "value": "privacy"
+    },
+    {
+      "type": 0,
+      "value": " भी पढ़ें।"
+    }
+  ],
+  "legal-privacy-note": [
+    {
+      "type": 0,
+      "value": "हम आपके डेटा का इस्तेमाल कैसे करते हैं, यह "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "गोपनीयता नीति"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": " में बताया गया है।"
+    }
+  ],
   "links-digital-downloads-buy": [
     {
       "type": 0,
@@ -2321,6 +2567,26 @@
     {
       "type": 0,
       "value": "डिजिटल डाउनलोड"
+    }
+  ],
+  "links-newsletter-consent": [
+    {
+      "type": 0,
+      "value": "मेरी उम्र 16 साल या उससे ज़्यादा है और मैं ईमेल से न्यूज़लेटर पाना चाहता/चाहती हूँ। मैं हर ईमेल में दिए लिंक से कभी भी सदस्यता छोड़ सकता/सकती हूँ। ज़्यादा जानकारी "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "गोपनीयता नीति"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": " में है।"
     }
   ],
   "load_more_button": [
@@ -2897,6 +3163,12 @@
       "value": "उत्पादों पर वापस जाएं"
     }
   ],
+  "product-detail-buy-now": [
+    {
+      "type": 0,
+      "value": "अभी खरीदें"
+    }
+  ],
   "product-detail-fetch-error": [
     {
       "type": 0,
@@ -3015,6 +3287,12 @@
     {
       "type": 0,
       "value": "कार्ट देखें"
+    }
+  ],
+  "product-quick-view-buy-now": [
+    {
+      "type": 0,
+      "value": "अभी खरीदें"
     }
   ],
   "productcard-error-creating-product": [
@@ -3773,6 +4051,32 @@
     {
       "type": 0,
       "value": "के साथ:"
+    }
+  ],
+  "rsvpform-allergy-consent": [
+    {
+      "type": 0,
+      "value": "मैं स्पष्ट रूप से सहमत हूँ कि एलर्जी की जानकारी (स्वास्थ्य डेटा) इस कार्यक्रम के खाने की तैयारी के लिए इस्तेमाल हो।"
+    }
+  ],
+  "rsvpform-consent": [
+    {
+      "type": 0,
+      "value": "मैं सहमत हूँ कि मेरी और जिन बच्चों की ज़िम्मेदारी मुझ पर है उनकी जानकारी इस कार्यक्रम की तैयारी के लिए इस्तेमाल हो। मैं अपनी सहमति कभी भी वापस ले सकता/सकती हूँ। ज़्यादा जानकारी "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "गोपनीयता नीति"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": " में है।"
     }
   ],
   "rsvpform-contact-optional": [

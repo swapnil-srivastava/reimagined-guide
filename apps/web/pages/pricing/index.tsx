@@ -6,6 +6,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import Head from "next/head";
 
 import CheckoutButton from "../../components/CheckoutButton";
+import { OrderTerms } from "../../components/LegalNotes";
 import Metatags from "../../components/Metatags";
 
 const Pricing = () => {
@@ -148,6 +149,7 @@ const Pricing = () => {
                 <p className="text-4xl text-center leading-loose text-blog-black dark:text-blog-white">€75</p>
                 {/* <div className="text-center font-thin leading-loose">No Payment</div> */}
 
+                <OrderTerms className="px-2 pb-3 text-center text-blog-black" />
                 {/* button section */}
                 <div className="text-center font-thin flex items-center justify-center mb-3 text-black">
                     <CheckoutButton 
@@ -220,6 +222,7 @@ const Pricing = () => {
                   />
                 </p>
                 <p className="text-4xl text-center leading-loose text-blog-black dark:text-blog-white">€1,000</p>
+                <OrderTerms className="px-2 pb-3 text-center" />
                 {/* button section */}
                 <div className="text-center font-thin flex items-center justify-center mb-3">
                     <CheckoutButton 
@@ -279,6 +282,7 @@ const Pricing = () => {
                   />
                 </p>
                 <p className="text-4xl text-center leading-loose text-blog-black dark:text-blog-white">€2,500</p>
+                <OrderTerms className="px-2 pb-3 text-center" />
                 {/* button section */}
                 <div className="text-center font-thin flex items-center justify-center mb-3 text-blog-black dark:text-blog-white">
                   <CheckoutButton 
@@ -385,9 +389,9 @@ const Pricing = () => {
                       <span className="text-5xl font-bold tracking-tight text-black">€3500</span>
                       <span className="text-sm font-semibold leading-6 tracking-wide text-black">EURO</span>
                     </p>
-                    <CheckoutButton 
-                      priceId={'price_1PepHnRomQdDoc7ILk13S3dE'} 
-                      text={'Get it now'}
+                    <OrderTerms className="mt-3 text-center text-black" />
+                    <CheckoutButton
+                      priceId={'price_1PepHnRomQdDoc7ILk13S3dE'}
                     />
                     <p className="mt-6 text-xs leading-5 text-black">
                       <FormattedMessage

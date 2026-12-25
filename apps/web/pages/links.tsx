@@ -1,3 +1,4 @@
+import DownloadCountrySelect from '../components/DownloadCountrySelect';
 import PriceNote from '../components/PriceNote';
 import { useEffect, useState } from 'react';
 import Head from 'next/head';
@@ -7,6 +8,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { GetStaticProps } from 'next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import CheckoutButton from '../components/CheckoutButton';
+import { ConsentCheck, OrderTerms, privacyLink } from '../components/LegalNotes';
 import { recordLinkClick, recordPageView } from '../lib/pageEvents';
 import { createClient } from '@supabase/supabase-js';
 import { formatFileSize } from '../lib/product/digital';
@@ -278,6 +280,7 @@ export default function LinksPage({ locale, digitalProducts = [] }: LinksPagePro
   const [email, setEmail] = useState('');
   // Honeypot: hidden from people, filled in by bots
   const [website, setWebsite] = useState('');
+  const [consent, setConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [subscribeError, setSubscribeError] = useState<string | null>(null);
@@ -296,7 +299,7 @@ export default function LinksPage({ locale, digitalProducts = [] }: LinksPagePro
       const response = await fetch('/api/newsletter/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, website, locale, source: 'links' }),
+        body: JSON.stringify({ email, website, consent, locale, source: 'links' }),
       });
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
@@ -304,6 +307,7 @@ export default function LinksPage({ locale, digitalProducts = [] }: LinksPagePro
       }
       setSubmitted(true);
       setEmail('');
+      setConsent(false);
     } catch (error: any) {
       setSubscribeError(
         error?.message && error.message !== 'subscribe failed'
@@ -499,6 +503,7 @@ export default function LinksPage({ locale, digitalProducts = [] }: LinksPagePro
                     className="w-full sm:w-auto sm:flex-shrink-0"
                     onClickCapture={() => trackLinkClick(link.id)}
                   >
+                    <OrderTerms className="mb-2 text-gray-700 sm:max-w-[14rem]" />
                     <CheckoutButton priceId={'price_1PepBzRomQdDoc7IMPkYqS78'} />
                   </div>
                 </div>
@@ -687,6 +692,14 @@ export default function LinksPage({ locale, digitalProducts = [] }: LinksPagePro
                            focus:outline-none focus:ring-2 focus:ring-caribbean-green-500 
                            focus:border-transparent transition-all duration-200"
                 />
+                <ConsentCheck checked={consent} onChange={setConsent} className="text-blog-black">
+                  <FormattedMessage
+                    id="links-newsletter-consent"
+                    description="Newsletter sign-up: consent, required"
+                    defaultMessage="I am 16 or older and want the newsletter by email. I can unsubscribe at any time with the link in every email. More in the <link>privacy policy</link>."
+                    values={{ link: privacyLink }}
+                  />
+                </ConsentCheck>
                 <button
                   type="submit"
                   disabled={isSubmitting}
@@ -817,6 +830,8 @@ function DigitalDownloadsCard({ link, products, delayMs }: { link: LinkItem; pro
 function DigitalBuyRow({ product }: { product: DigitalProduct }) {
   const intl = useIntl();
   const [waiver, setWaiver] = useState(false);
+  const [country, setCountry] = useState('');
+  const ready = waiver && country !== '';
   const price = intl.formatNumber(product.price, { style: 'currency', currency: 'EUR' });
   const facts = [product.file_format, formatFileSize(product.file_size_bytes)].filter(Boolean).join(' · ');
   const tickId = `links-waiver-${product.id}`;
@@ -831,6 +846,11 @@ function DigitalBuyRow({ product }: { product: DigitalProduct }) {
       </div>
       <PriceNote className="text-xs text-gray-600" />
       {facts && <p className="text-xs text-gray-600">{facts}</p>}
+      <DownloadCountrySelect
+        onChange={setCountry}
+        className="text-xs text-gray-700"
+        selectClassName="border-gray-300 bg-white text-gray-900"
+      />
       <label htmlFor={tickId} className="flex items-start gap-2 text-xs text-gray-700 cursor-pointer">
         <input
           id={tickId}
@@ -847,11 +867,13 @@ function DigitalBuyRow({ product }: { product: DigitalProduct }) {
           />
         </span>
       </label>
-      <div className="w-full" onClickCapture={() => waiver && trackLinkClick('digital-downloads-buy')}>
+      <OrderTerms className="text-gray-700" />
+      <div className="w-full" onClickCapture={() => ready && trackLinkClick('digital-downloads-buy')}>
         <CheckoutButton
           items={[{ id: product.id, quantity: 1 }]}
           withdrawalWaiver={waiver}
-          disabled={!waiver}
+          downloadCountry={country}
+          disabled={!ready}
           text={intl.formatMessage(
             { id: 'links-digital-downloads-buy', description: 'Buy button for a download on the links page', defaultMessage: 'Buy {price}' },
             { price }

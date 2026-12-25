@@ -50,11 +50,12 @@ export const terms: LegalPageSource = (lang, b) =>
           },
           {
             heading: "5. Lieferung von Waren",
-            body: ["Wir liefern nach: [PLATZHALTER: Lieferländer].", "Die Lieferzeit beträgt [PLATZHALTER: z. B. 3 bis 5 Werktage] ab Vertragsschluss.", "Die Ware bleibt bis zur vollständigen Bezahlung unser Eigentum."],
+            body: ["Waren liefern wir derzeit nur an Adressen in Deutschland.", "Die Lieferzeit beträgt [PLATZHALTER: z. B. 3 bis 5 Werktage] ab Vertragsschluss.", "Die Ware bleibt bis zur vollständigen Bezahlung unser Eigentum."],
           },
           {
             heading: "6. Downloads",
             body: [
+              "Downloads verkaufen wir derzeit nur an Kundinnen und Kunden mit Wohnsitz in der EU, der Schweiz, den USA, Kanada (außer Saskatchewan), Australien und Neuseeland. Stammt Ihr Zahlungsmittel von einem anderen Ort, können wir die Bestellung stornieren; Ihnen wird dann nichts berechnet.",
               "Den Download-Link erhalten Sie per E-Mail. Die mögliche Zahl der Abrufe steht beim Produkt oder in der E-Mail.",
               "Sie erhalten ein einfaches, nicht übertragbares Recht, die Datei privat zu nutzen, soweit beim Produkt nichts anderes steht. Sie dürfen die Datei nicht weiterverkaufen, veröffentlichen oder an Dritte weitergeben.",
             ],
@@ -119,11 +120,12 @@ export const terms: LegalPageSource = (lang, b) =>
           },
           {
             heading: "5. Delivery of goods",
-            body: ["We deliver to: [PLACEHOLDER: delivery countries].", "Delivery takes [PLACEHOLDER: e.g. 3 to 5 working days] from the conclusion of the contract.", "The goods remain our property until they are paid for in full."],
+            body: ["We currently deliver goods to addresses in Germany only.", "Delivery takes [PLACEHOLDER: e.g. 3 to 5 working days] from the conclusion of the contract.", "The goods remain our property until they are paid for in full."],
           },
           {
             heading: "6. Downloads",
             body: [
+              "We currently sell downloads only to customers who live in the EU, Switzerland, the USA, Canada (except Saskatchewan), Australia or New Zealand. If your means of payment is from anywhere else, we may cancel the order; you will then not be charged.",
               "You receive the download link by email. The number of downloads allowed is stated with the product or in the email.",
               "You receive a simple, non-transferable right to use the file privately, unless the product says otherwise. You may not resell the file, publish it or pass it on.",
             ],

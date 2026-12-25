@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
-import { parseShippingAddress } from '../../lib/shippingAddress';
+import DownloadCountrySelect from '../../components/DownloadCountrySelect';
+import { parseDeliveryAddress } from '../../lib/shippingAddress';
 import { ADDRESS_ORDER } from '../../lib/address/savedAddresses';
 import { FormattedMessage, useIntl } from "react-intl";
 import Image from "next/image";
@@ -43,6 +44,8 @@ import { addToCartAddressCreate, cartClear } from "../../redux/actions/actions";
 
 // Cart
 import PriceNote from "../../components/PriceNote";
+import { OrderTerms } from "../../components/LegalNotes";
+import GuaranteeNotice from "../../components/GuaranteeNotice";
 import { useCartTotals } from "../../components/useCartTotals";
 import { rememberCartCheckout } from "../../lib/cart/cartStorage";
 
@@ -87,11 +90,14 @@ function Checkout() {
   // Downloads only: nothing is shipped, so no address, delivery method or delivery cost
   const onlyDigital = (cartItems || []).length > 0 && (cartItems || []).every((item) => item.kind === 'digital');
   const waiverMissing = hasDigital && !withdrawalWaiver;
+  // Tax on a download depends on where the buyer lives (lib/downloadCountries.ts)
+  const [downloadCountry, setDownloadCountry] = useState('');
+  const countryMissing = hasDigital && !downloadCountry;
   // Something to ship but no delivery option picked (e.g. typed /checkout, or came
   // straight here): the buyer goes back to the cart; the server refuses it as well
   const deliveryMissing = (cartItems || []).length > 0 && !onlyDigital && !selectedDeliveryId;
   // Same for the address: a parcel needs somewhere to go, and the order keeps it
-  const shippingAddress = onlyDigital ? null : parseShippingAddress(customerAddress);
+  const shippingAddress = onlyDigital ? null : parseDeliveryAddress(customerAddress);
   const addressMissing = (cartItems || []).length > 0 && !onlyDigital && !shippingAddress;
   const [promo, setPromo] = useState<AppliedPromo | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
@@ -108,7 +114,7 @@ function Checkout() {
     const checkAddress = async () => {
       // Keep the address chosen in the cart; only when none is chosen yet
       // (checkout opened directly) use the customer's newest saved address
-      if (profile && !parseShippingAddress(customerAddressRef.current)) {
+      if (profile && !parseDeliveryAddress(customerAddressRef.current)) {
         const { data, error } = await supaClient
           .from('addresses')
           .select('*')
@@ -208,6 +214,7 @@ function Checkout() {
           shippingAddress: shippingAddress || undefined,
           promoCode: promo?.code || undefined,
           withdrawalWaiver: hasDigital ? withdrawalWaiver : undefined,
+          downloadCountry: hasDigital ? downloadCountry : undefined,
         }),
       });
 
@@ -511,6 +518,14 @@ function Checkout() {
                   <PriceNote total={promo ? promo.total : totalCost} className="text-sm text-right text-gray-600" />
                 </div>
 
+                {hasDigital && (
+                  <DownloadCountrySelect
+                    onChange={setDownloadCountry}
+                    className="mb-4 text-sm text-[#0a0a0a]"
+                    selectClassName="border-gray-300 bg-white text-[#0a0a0a]"
+                  />
+                )}
+
                 {/* Withdrawal waiver: only when the cart has a download */}
                 {hasDigital && (
                   <label className="flex items-start gap-3 mb-4 rounded-xl border border-gray-300 bg-gray-50 p-4 text-sm text-[#0a0a0a] font-poppins cursor-pointer">
@@ -530,6 +545,9 @@ function Checkout() {
                   </label>
                 )}
 
+                <OrderTerms className="text-gray-700" />
+                {!onlyDigital && <GuaranteeNotice className="mb-3 text-gray-700" />}
+
                 {/* Payment Buttons */}
                 <div className="space-y-4">
                   {/* hCaptcha Widget - shown only when needed for anonymous checkout */}
@@ -548,7 +566,7 @@ function Checkout() {
                   {/* Stripe Payment Button */}
                   <button
                     onClick={handleStripeCheckout}
-                    disabled={isProcessing || !cartItems || cartItems.length === 0 || (showCaptcha && !captchaToken) || waiverMissing || deliveryMissing || addressMissing}
+                    disabled={isProcessing || !cartItems || cartItems.length === 0 || (showCaptcha && !captchaToken) || waiverMissing || countryMissing || deliveryMissing || addressMissing}
                     className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 hover:brightness-110 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed on-accent text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105 disabled:transform-none"
                   >
                     <div className="flex items-center justify-center gap-3">
@@ -567,9 +585,9 @@ function Checkout() {
                         />
                       ) : (
                         <FormattedMessage
-                          id="checkout-pay-with-card"
-                          description="Pay with Card"
-                          defaultMessage="Pay with Card"
+                          id="checkout-order-and-pay-card"
+                          description="Checkout: card button. German law (§ 312j BGB) wants a label that says the order costs money"
+                          defaultMessage="Order and pay by card"
                         />
                       )}
                     </div>
@@ -599,7 +617,8 @@ function Checkout() {
                     shippingAddress={shippingAddress}
                     promoCode={promo?.code}
                     withdrawalWaiver={hasDigital ? withdrawalWaiver : undefined}
-                    disabled={isProcessing || !cartItems || cartItems.length === 0 || waiverMissing || deliveryMissing || addressMissing}
+                    downloadCountry={hasDigital ? downloadCountry : undefined}
+                    disabled={isProcessing || !cartItems || cartItems.length === 0 || waiverMissing || countryMissing || deliveryMissing || addressMissing}
                     onSuccess={(paypalOrderId) => {
                       // Paid: empty the cart so the same items can't be paid for twice
                       const params = new URLSearchParams({ paypal: paypalOrderId });

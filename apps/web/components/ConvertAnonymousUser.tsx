@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
+import { PrivacyNote } from './LegalNotes';
 import toast from 'react-hot-toast';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEnvelope, faUser, faCheck, faTimes } from '@fortawesome/free-solid-svg-icons';
@@ -320,6 +321,7 @@ export const ConvertAnonymousUser: React.FC<ConvertAnonymousUserProps> = ({
           )}
         </div>
       )}
+      <PrivacyNote className="mt-4 text-center text-gray-600" />
     </div>
   );
 };

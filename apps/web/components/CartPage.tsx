@@ -1,6 +1,6 @@
 'use client';
 
-import { parseShippingAddress } from '../lib/shippingAddress';
+import { parseDeliveryAddress } from '../lib/shippingAddress';
 import { FormattedMessage, useIntl } from "react-intl";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -376,7 +376,7 @@ function OrderSummary({
   // Something to ship: the buyer must say where and how before checking out
   // (the server refuses it too)
   const deliveryMissing = !onlyDigital && !selectedDeliveryId;
-  const addressMissing = !onlyDigital && !parseShippingAddress(customerAddress);
+  const addressMissing = !onlyDigital && !parseDeliveryAddress(customerAddress);
   const needsDelivery = deliveryMissing || addressMissing;
 
   return (
@@ -461,13 +461,13 @@ function OrderSummary({
               <FormattedMessage
                 id="cart-address-and-delivery-first"
                 description="Cart: shown under the disabled checkout button until an address is added and a delivery option is picked"
-                defaultMessage="Add a delivery address and choose a delivery option below to continue."
+                defaultMessage="Add a delivery address in Germany and choose a delivery option below to continue."
               />
             ) : addressMissing ? (
               <FormattedMessage
                 id="cart-add-address-first"
                 description="Cart: shown under the disabled checkout button until a delivery address is added"
-                defaultMessage="Add a delivery address below to continue."
+                defaultMessage="Add a delivery address in Germany below to continue."
               />
             ) : (
             <FormattedMessage

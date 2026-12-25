@@ -1,11 +1,12 @@
 // pages/api/paypal-checkout.ts
+import { downloadCountryRefusal } from '../../lib/downloadCountries';
 import { VAT_MODE, isTestKey, paymentTaxNote } from '../../lib/shopMode';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import paypal from '@paypal/checkout-server-sdk';
 import { getAuthedRequest } from '../../lib/server/supabase-user';
 import Stripe from 'stripe';
 import { CURRENCY, PricingError, WAIVER_REQUIRED_MESSAGE, parseCartItems, priceCart } from '../../lib/server/pricing';
-import { ADDRESS_REQUIRED_MESSAGE, parseShippingAddress } from '../../lib/shippingAddress';
+import { deliveryRefusal, parseDeliveryAddress } from '../../lib/shippingAddress';
 import { PromoError, findPromo, promoDiscount } from '../../lib/server/promo';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
@@ -41,7 +42,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const { items, deliveryOptionId, shippingAddress, promoCode, withdrawalWaiver } = req.body || {};
+    const { items, deliveryOptionId, shippingAddress, promoCode, withdrawalWaiver, downloadCountry } = req.body || {};
 
     // The buyer comes from their session token, never from the body. A token
     // that is sent must be valid.
@@ -57,13 +58,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // Prices and delivery come from the products table and server constants
     const cart = await priceCart(parseCartItems(items), deliveryOptionId);
     // Something to ship needs an address; /api/paypal-capture saves it on the order
-    if (cart.ships && !parseShippingAddress(shippingAddress)) {
-      return res.status(400).json({ message: ADDRESS_REQUIRED_MESSAGE });
+    if (cart.ships && !parseDeliveryAddress(shippingAddress)) {
+      return res.status(400).json({ message: deliveryRefusal(shippingAddress) });
     }
     // Downloads need the withdrawal waiver, as with card checkout. The
     // capture records it on the order once the download grants are made.
     if (cart.hasDigital && withdrawalWaiver !== true) {
       return res.status(400).json({ message: WAIVER_REQUIRED_MESSAGE });
+    }
+    // Tax on a download depends on where the buyer lives. The capture compares
+    // this with the country of the PayPal account.
+    const countryRefusal = cart.hasDigital ? downloadCountryRefusal(downloadCountry) : null;
+    if (countryRefusal) {
+      return res.status(400).json({ message: countryRefusal });
     }
     const currency = CURRENCY;
 

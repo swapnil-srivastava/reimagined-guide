@@ -24,6 +24,8 @@ interface PayPalCheckoutButtonProps {
   promoCode?: string | null;
   /** Ticked on the checkout page when the cart has a download */
   withdrawalWaiver?: boolean;
+  /** Chosen on the checkout page when the cart has a download */
+  downloadCountry?: string;
   disabled: boolean;
   /** Called with PayPal's order id once the payment is captured and saved */
   onSuccess: (paypalOrderId: string) => void;
@@ -37,6 +39,7 @@ const PayPalCheckoutButton: React.FC<PayPalCheckoutButtonProps> = ({
   shippingAddress = null,
   promoCode = null,
   withdrawalWaiver,
+  downloadCountry,
   disabled,
   onSuccess,
   currency = 'EUR',
@@ -57,6 +60,7 @@ const PayPalCheckoutButton: React.FC<PayPalCheckoutButtonProps> = ({
           shippingAddress: shippingAddress || undefined,
           promoCode,
           withdrawalWaiver,
+          downloadCountry,
         }),
       });
 
@@ -180,7 +184,8 @@ const PayPalCheckoutButton: React.FC<PayPalCheckoutButtonProps> = ({
             layout: 'vertical',
             color: 'gold',
             shape: 'rect',
-            label: 'paypal',
+            // Reads “Buy now”: an order button has to say that it costs money
+            label: 'buynow',
             height: 55,
             tagline: false,
           }}

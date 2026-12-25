@@ -10,6 +10,7 @@ import Image from "next/image";
 import { toast } from "react-hot-toast";
 import HCaptcha from '@hcaptcha/react-hcaptcha';
 import HCaptchaWidget from "../components/HCaptchaWidget";
+import { PrivacyNote } from "../components/LegalNotes";
 import { useRouter } from "next/router";
 import { safeReturnPath, rememberReturnPath, takeReturnPath, clearReturnPath } from "../lib/login-redirect";
 import { handOffCartToEmailLink } from "../lib/cart/cartStorage";
@@ -509,6 +510,8 @@ function AuthCard() {
           />
         </button>
       </form>
+
+      <PrivacyNote className="mt-4 text-center text-gray-600" />
 
       {/* Toggle Sign In/Sign Up */}
       <div className="mt-6 text-center">

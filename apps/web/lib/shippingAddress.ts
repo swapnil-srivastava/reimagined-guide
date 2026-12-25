@@ -27,9 +27,19 @@ const FIELDS: { key: keyof ShippingAddress; required: boolean; max: number }[] =
   { key: "country", required: true, max: 100 },
 ];
 
-// Postcodes in the countries we sell to (EU, UK, US, India, Australia, New
-// Zealand) are 3 to 10 letters, digits, spaces or hyphens and contain a digit.
-// No 5-digit rule: that only fits Germany and the shop sells abroad.
+// Where parcels go for now. Each country lists the names a customer may type
+// (any site language or the ISO code) and its postcode format. To deliver to
+// another country, add it here and to the delivery section of lib/legal.
+const DELIVERY_COUNTRIES = [
+  {
+    names: ["germany", "deutschland", "allemagne", "जर्मनी", "de", "bundesrepublik deutschland", "federal republic of germany"],
+    postcode: /^\d{5}$/,
+  },
+];
+export const DELIVERY_COUNTRY_MESSAGE = "We currently deliver to addresses in Germany only.";
+
+// Any country's postcode: 3 to 10 letters, digits, spaces or hyphens with a
+// digit. Used to read saved addresses and orders, which can be from abroad.
 const POSTCODE = /^[A-Za-z0-9][A-Za-z0-9 -]{1,8}[A-Za-z0-9]$/;
 export const isValidPostcode = (value: string) => POSTCODE.test(value) && /\d/.test(value);
 
@@ -70,6 +80,31 @@ export function parseShippingAddress(raw: unknown): ShippingAddress | null {
     if (text) out[key] = text;
   }
   return out as unknown as ShippingAddress;
+}
+
+const deliveryCountry = (country: unknown) => {
+  const name = typeof country === "string" ? country.normalize("NFC").trim().toLowerCase() : "";
+  return DELIVERY_COUNTRIES.find(({ names }) => names.includes(name));
+};
+
+/** Like addressProblems, for a new order: the country must be one we deliver to. */
+export function deliveryProblems(raw: unknown): AddressField[] {
+  const problems = addressProblems(raw);
+  const source = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const country = deliveryCountry(source.country);
+  if (!country) return problems.includes("country") ? problems : [...problems, "country"];
+  if (problems.includes("postal_code") || country.postcode.test(String(source.postal_code).trim())) return problems;
+  return FIELDS.map(({ key }) => key as AddressField).filter((key) => key === "postal_code" || problems.includes(key));
+}
+
+/** The clean address for a new order, or null when we can't deliver to it. */
+export function parseDeliveryAddress(raw: unknown): ShippingAddress | null {
+  return deliveryProblems(raw).length > 0 ? null : parseShippingAddress(raw);
+}
+
+/** Why the server refuses an address: it is incomplete, or in a country we don't deliver to. */
+export function deliveryRefusal(raw: unknown): string {
+  return parseShippingAddress(raw) && deliveryProblems(raw).includes("country") ? DELIVERY_COUNTRY_MESSAGE : ADDRESS_REQUIRED_MESSAGE;
 }
 
 // Stripe metadata holds strings only, so the address travels as ship_* keys

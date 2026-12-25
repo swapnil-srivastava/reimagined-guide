@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { parseRsvp, RSVP_LIMITS } from "./rsvp.ts";
 
 const eventId = "11111111-2222-4333-8444-555555555555";
-const reply = { eventId, familyName: " Example ", kids: [], message: "", isAttending: true, email: "", phone: "" };
+const reply = { eventId, familyName: " Example ", kids: [], message: "", isAttending: true, email: "", phone: "", consent: true };
 
 test("keeps a normal reply and trims it", () => {
   assert.deepEqual(parseRsvp({ ...reply, email: " a@example.com ", kids: [{ name: "Kid", age: "5", allergies: "" }] }), {
@@ -24,6 +24,13 @@ test("saves only the known fields", () => {
   assert.ok("row" in result);
   assert.deepEqual(Object.keys(result.row).sort(), ["email", "event_id", "family_name", "is_attending", "kids", "message", "phone"]);
   assert.deepEqual(result.row.kids, [{ name: "Kid", age: "", allergies: "" }]);
+});
+
+test("saves nothing without consent, and no allergies without their own", () => {
+  const allergy = { ...reply, kids: [{ name: "Kid", age: "5", allergies: "nuts" }] };
+  for (const consent of [undefined, false, "true", 1]) assert.ok("error" in parseRsvp({ ...reply, consent }));
+  assert.ok("error" in parseRsvp(allergy));
+  assert.ok("row" in parseRsvp({ ...allergy, allergyConsent: true }));
 });
 
 test("refuses missing, wrong or oversized values", () => {

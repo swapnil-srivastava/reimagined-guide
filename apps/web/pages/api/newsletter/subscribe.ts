@@ -13,7 +13,7 @@ import {
 const SOURCE_RE = /^[a-z0-9-]{1,40}$/;
 const LOCALE_RE = /^[a-zA-Z-]{2,10}$/;
 
-// POST /api/newsletter/subscribe { email, website, source?, locale? }
+// POST /api/newsletter/subscribe { email, website, consent, source?, locale? }
 //   Saves a pending subscriber and emails a confirmation link (double opt-in).
 //   The answer is the same whether or not the address is already subscribed,
 //   so the form can't be used to look up who is on the list.
@@ -25,7 +25,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
   res.setHeader("Cache-Control", "no-store");
 
-  const { email: rawEmail, website, source, locale } = req.body ?? {};
+  const { email: rawEmail, website, consent, source, locale } = req.body ?? {};
   const ok = () => res.status(200).json({ ok: true });
 
   // Pretend success to bots so they don't retry
@@ -34,6 +34,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const email = normalizeEmail(rawEmail);
   if (!email) {
     return res.status(400).json({ error: "Please enter a valid email address." });
+  }
+
+  if (consent !== true) {
+    return res.status(400).json({ error: "Please tick the box to agree." });
   }
 
   const secret = process.env.SUPABASE_SERVICE_ROLE_KEY;

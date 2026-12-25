@@ -21,6 +21,8 @@ interface CheckoutButtonProps {
   // price needed). A download also needs the buyer's withdrawal waiver.
   items?: { id: string; quantity: number }[];
   withdrawalWaiver?: boolean;
+  // ... and the country the buyer lives in (lib/downloadCountries.ts)
+  downloadCountry?: string;
   disabled?: boolean;
   text?: string;
 
@@ -32,8 +34,9 @@ const CheckoutButton = ({
   priceId, 
   items,
   withdrawalWaiver,
+  downloadCountry,
   disabled = false,
-  text = "Let's get started",
+  text,
   allowAnonymous = true, // Enable anonymous checkout by default for service_package
 }: CheckoutButtonProps) => {
   const intl = useIntl();
@@ -132,7 +135,7 @@ const CheckoutButton = ({
 
       const { data: axiosData } = await axios.post(
         "/api/checkout",
-        priceId ? { priceId } : { items, withdrawalWaiver: withdrawalWaiver === true },
+        priceId ? { priceId } : { items, withdrawalWaiver: withdrawalWaiver === true, downloadCountry },
         {
           headers: {
             "Content-Type": "application/json",
@@ -228,7 +231,13 @@ const CheckoutButton = ({
             defaultMessage="Verify to continue"
           />
         ) : (
-          text
+          text ?? (
+            <FormattedMessage
+              id="checkoutbutton-order-and-pay"
+              description="Order button for a paid package. German law (§ 312j BGB) wants a label that says the order costs money"
+              defaultMessage="Order and pay"
+            />
+          )
         )}
       </button>
     </div>

@@ -69,7 +69,7 @@ export const privacy: Page = (b) => ({
               ["Profil : nom d'utilisateur, nom, photo, site web (visibles publiquement)", "Profil public", "Contrat", "Jusqu'à la suppression du compte"],
               ["Adresse enregistrée", "Livraison", "Contrat", "Jusqu'à ce que vous la supprimiez ou que le compte soit supprimé"],
               ["Commande : nom, e-mail, adresse de livraison, produits, prix, mode et référence de paiement", "Exécution, remboursement, comptabilité", "Contrat ; obligation légale (§ 147 AO, § 257 HGB)", "Pièces comptables 8 ans, correspondance commerciale 6 ans, à partir de la fin de l'année"],
-              ["Téléchargement : e-mail, fichier, nombre de téléchargements", "Livraison des produits numériques", "Contrat", "Avec la commande"],
+              ["Téléchargement : e-mail, pays de résidence (au Canada, aussi la province), pays de facturation, fichier, nombre de téléchargements", "Livraison des produits numériques, TVA", "Contrat", "Avec la commande"],
               ["Réservation : nom, e-mail, fuseau horaire, notes, rendez-vous", "Tenue de l'appel et rappels", "Contrat", "[À COMPLÉTER : durée, p. ex. 3 ans à partir de la fin de l'année]"],
               ["Panier du compte : numéros de produit et quantités", "Le même panier sur tous vos appareils", "Contrat", "90 jours sans modification ou jusqu'à la suppression du compte"],
               ["Favoris", "Vos produits enregistrés", "Contrat", "Jusqu'à ce que vous les retiriez ou que le compte soit supprimé"],
@@ -170,11 +170,12 @@ export const terms: Page = (b) => ({
     },
     {
       heading: "5. Livraison des biens",
-      body: ["Nous livrons dans les pays suivants : [À COMPLÉTER : pays de livraison].", "Le délai de livraison est de [À COMPLÉTER : p. ex. 3 à 5 jours ouvrables] à compter de la conclusion du contrat.", "Les biens restent notre propriété jusqu'à leur paiement intégral."],
+      body: ["Nous livrons actuellement les biens uniquement à des adresses en Allemagne.", "Le délai de livraison est de [À COMPLÉTER : p. ex. 3 à 5 jours ouvrables] à compter de la conclusion du contrat.", "Les biens restent notre propriété jusqu'à leur paiement intégral."],
     },
     {
       heading: "6. Téléchargements",
       body: [
+        "Nous vendons actuellement les téléchargements uniquement aux clients résidant dans l'UE, en Suisse, aux États-Unis, au Canada (sauf en Saskatchewan), en Australie ou en Nouvelle-Zélande. Si votre moyen de paiement provient d'un autre endroit, nous pouvons annuler la commande ; rien ne vous sera alors facturé.",
         "Vous recevez le lien de téléchargement par e-mail. Le nombre de téléchargements autorisés est indiqué avec le produit ou dans l'e-mail.",
         "Vous recevez un droit simple et non cessible d'utiliser le fichier à titre privé, sauf indication contraire pour le produit. Vous n'avez pas le droit de revendre le fichier, de le publier ou de le transmettre à des tiers.",
       ],
