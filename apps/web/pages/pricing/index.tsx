@@ -149,13 +149,13 @@ const Pricing = () => {
                 <p className="text-4xl text-center leading-loose text-blog-black dark:text-blog-white">€75</p>
                 {/* <div className="text-center font-thin leading-loose">No Payment</div> */}
 
+                <OrderTerms className="px-2 pb-3 text-center text-blog-black" />
                 {/* button section */}
                 <div className="text-center font-thin flex items-center justify-center mb-3 text-black">
                     <CheckoutButton 
                       priceId={'price_1PepBzRomQdDoc7IMPkYqS78'}
                     />
                 </div>
-                <OrderTerms className="px-2 pb-3 text-center text-blog-black" />
 
               </div>
 
@@ -222,13 +222,13 @@ const Pricing = () => {
                   />
                 </p>
                 <p className="text-4xl text-center leading-loose text-blog-black dark:text-blog-white">€1,000</p>
+                <OrderTerms className="px-2 pb-3 text-center" />
                 {/* button section */}
                 <div className="text-center font-thin flex items-center justify-center mb-3">
                     <CheckoutButton 
                       priceId={'price_1Pe4OYRomQdDoc7IJpfJFW8O'}
                     />
                 </div>
-                <OrderTerms className="px-2 pb-3 text-center" />
               </div>
               <div className="flex flex-col leading-loose text-sm lg:text-md">
                 <div className="flex gap-2">
@@ -282,13 +282,13 @@ const Pricing = () => {
                   />
                 </p>
                 <p className="text-4xl text-center leading-loose text-blog-black dark:text-blog-white">€2,500</p>
+                <OrderTerms className="px-2 pb-3 text-center" />
                 {/* button section */}
                 <div className="text-center font-thin flex items-center justify-center mb-3 text-blog-black dark:text-blog-white">
                   <CheckoutButton 
                     priceId={'price_1Pe4S4RomQdDoc7IvoWyNYt8'}
                   />
                 </div>
-                <OrderTerms className="px-2 pb-3 text-center" />
               </div>
               <div className="flex flex-col leading-loose text-sm lg:text-md text-blog-black dark:text-blog-white">
                 <div className="flex gap-2">
@@ -389,11 +389,10 @@ const Pricing = () => {
                       <span className="text-5xl font-bold tracking-tight text-black">€3500</span>
                       <span className="text-sm font-semibold leading-6 tracking-wide text-black">EURO</span>
                     </p>
-                    <CheckoutButton 
-                      priceId={'price_1PepHnRomQdDoc7ILk13S3dE'} 
-                      text={'Get it now'}
-                    />
                     <OrderTerms className="mt-3 text-center text-black" />
+                    <CheckoutButton
+                      priceId={'price_1PepHnRomQdDoc7ILk13S3dE'}
+                    />
                     <p className="mt-6 text-xs leading-5 text-black">
                       <FormattedMessage
                         id="pricing-invoices-receipts-available"

@@ -503,8 +503,8 @@ export default function LinksPage({ locale, digitalProducts = [] }: LinksPagePro
                     className="w-full sm:w-auto sm:flex-shrink-0"
                     onClickCapture={() => trackLinkClick(link.id)}
                   >
+                    <OrderTerms className="mb-2 text-gray-700 sm:max-w-[14rem]" />
                     <CheckoutButton priceId={'price_1PepBzRomQdDoc7IMPkYqS78'} />
-                    <OrderTerms className="text-gray-700 sm:max-w-[14rem]" />
                   </div>
                 </div>
               );
@@ -867,6 +867,7 @@ function DigitalBuyRow({ product }: { product: DigitalProduct }) {
           />
         </span>
       </label>
+      <OrderTerms className="text-gray-700" />
       <div className="w-full" onClickCapture={() => ready && trackLinkClick('digital-downloads-buy')}>
         <CheckoutButton
           items={[{ id: product.id, quantity: 1 }]}
@@ -878,7 +879,6 @@ function DigitalBuyRow({ product }: { product: DigitalProduct }) {
             { price }
           )}
         />
-        <OrderTerms className="text-gray-700" />
       </div>
     </div>
   );

@@ -29,7 +29,7 @@ export function PrivacyNote({ className = "" }: { className?: string }) {
   );
 }
 
-/** Next to every button that starts a paid order */
+/** Above every button that starts a paid order, so it is seen before ordering */
 export function OrderTerms({ className = "" }: { className?: string }) {
   return (
     <p className={`font-poppins text-xs ${className}`}>
