@@ -22,7 +22,7 @@ import Image from "next/image";
 import moment from "moment";
 
 import { supaClient } from "../../supa-client";
-import { useSession } from "../../lib/use-session";
+import { useIsAdmin } from "../../lib/use-is-admin";
 
 import { RootState } from "../../lib/interfaces/interface";
 import { fetchInviteEvents } from "../../redux/actions/actions";
@@ -47,7 +47,7 @@ interface InvitePageProps {
 function Invite({ seoData }: InvitePageProps) {
   const intl = useIntl();
   const dispatch = useDispatch();
-  const { session } = useSession();
+  const isAdmin = useIsAdmin();
   
   const selectInviteEvents = (state: RootState) => state.inviteEventsReducer;
   const { inviteEvents } = useSelector(selectInviteEvents);
@@ -249,6 +249,7 @@ function Invite({ seoData }: InvitePageProps) {
       <Head>
         <title>{seoData.title}</title>
         <meta name="description" content={seoData.description} />
+        <meta name="robots" content="noindex, nofollow" />
 
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:site" content="Blog Post" />
@@ -544,7 +545,7 @@ function Invite({ seoData }: InvitePageProps) {
                                             </div>
 
                                             {/* RSVP Management - Admin Only */}
-                                            {session?.user?.id === process.env.NEXT_PUBLIC_SWAPNIL_ID && (
+                                            {isAdmin && (
                                               <>
                                                 {/* RSVP Summary - Clickable Accordion */}
                                                 <div className="mb-3 sm:mb-4">
@@ -731,7 +732,7 @@ function Invite({ seoData }: InvitePageProps) {
                                               </div>
                                               
                                               {/* RSVP Summary - Clickable Accordion - Admin Only */}
-                                              {session?.user?.id === process.env.NEXT_PUBLIC_SWAPNIL_ID && (
+                                              {isAdmin && (
                                                 <div className="mb-3 sm:mb-4">
                                                   {expandedRSVP === inviteEvent.id ? (
                                                     // Full RSVP details. The component's own header

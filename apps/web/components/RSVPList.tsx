@@ -16,7 +16,7 @@ import {
   faComment,
   faClock
 } from '@fortawesome/free-solid-svg-icons';
-import { useSession } from '../lib/use-session';
+import { useIsAdmin } from '../lib/use-is-admin';
 import { toast } from 'react-hot-toast';
 
 interface RSVP {
@@ -331,13 +331,12 @@ const RSVPList: React.FC<RSVPListProps> = ({ eventId, eventTitle, showSummaryOnl
   const [rsvps, setRsvps] = useState<RSVP[]>([]);
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState(false);
-  const { session } = useSession();
   const intl = useIntl();
 
   // Check if user is admin. The page already gates this component behind the same
   // check; this guards the contact details specifically, so the component stays
   // safe to reuse somewhere less protected.
-  const isAdmin = session?.user?.id === process.env.NEXT_PUBLIC_SWAPNIL_ID;
+  const isAdmin = useIsAdmin();
 
   // Auto-expand for admins - always expand when not in summary mode
   useEffect(() => {
