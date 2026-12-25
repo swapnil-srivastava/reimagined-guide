@@ -4937,6 +4937,72 @@
       "value": "Verify to continue"
     }
   ],
+  "consent-accept": [
+    {
+      "type": 0,
+      "value": "Accept all"
+    }
+  ],
+  "consent-body": [
+    {
+      "type": 0,
+      "value": "This site stores only what it needs to work. A few pages can also show content from Giphy and Spotify. May that load without asking each time? You can change this whenever you like with the fingerprint button."
+    }
+  ],
+  "consent-customize": [
+    {
+      "type": 0,
+      "value": "Customize"
+    }
+  ],
+  "consent-heading": [
+    {
+      "type": 0,
+      "value": "Your privacy"
+    }
+  ],
+  "consent-media-body": [
+    {
+      "type": 0,
+      "value": "Show content from Giphy and Spotify straight away. They receive your IP address and may set their own cookies."
+    }
+  ],
+  "consent-media-title": [
+    {
+      "type": 0,
+      "value": "External media"
+    }
+  ],
+  "consent-necessary-body": [
+    {
+      "type": 0,
+      "value": "Sign-in, cart, payment, theme and this choice. Always on."
+    }
+  ],
+  "consent-necessary-title": [
+    {
+      "type": 0,
+      "value": "Necessary"
+    }
+  ],
+  "consent-privacy-link": [
+    {
+      "type": 0,
+      "value": "Privacy policy"
+    }
+  ],
+  "consent-reject": [
+    {
+      "type": 0,
+      "value": "Reject all"
+    }
+  ],
+  "consent-save": [
+    {
+      "type": 0,
+      "value": "Save selection"
+    }
+  ],
   "convert-anonymous-back": [
     {
       "type": 0,
@@ -5075,42 +5141,6 @@
     {
       "type": 0,
       "value": "Manage Cookie Preferences"
-    }
-  ],
-  "cookies_accept_button": [
-    {
-      "type": 0,
-      "value": "Accept All"
-    }
-  ],
-  "cookies_deny_button": [
-    {
-      "type": 0,
-      "value": "Necessary Only"
-    }
-  ],
-  "cookies_description": [
-    {
-      "type": 0,
-      "value": "We use cookies to enhance your browsing experience, analyze site traffic, and personalize content. Necessary cookies enable core functionality while optional cookies help us improve our services. By clicking 'Accept All', you consent to our use of cookies as described in our Privacy Policy."
-    }
-  ],
-  "cookies_heading": [
-    {
-      "type": 0,
-      "value": "Cookie Preferences"
-    }
-  ],
-  "cookies_privacy_link": [
-    {
-      "type": 0,
-      "value": "Read our Privacy Policy for more information"
-    }
-  ],
-  "cookies_small_text": [
-    {
-      "type": 0,
-      "value": "Your Privacy Matters"
     }
   ],
   "create-product-another": [
@@ -5521,6 +5551,12 @@
     {
       "type": 0,
       "value": "Upcoming"
+    }
+  ],
+  "external-media-always": [
+    {
+      "type": 0,
+      "value": "Always allow external media"
     }
   ],
   "external-media-load": [
@@ -6787,50 +6823,6 @@
       "value": "Payment successful! Your order is being processed."
     }
   ],
-  "personalization-accept-cookies-alert": [
-    {
-      "type": 0,
-      "value": "To save personalization preferences, please accept cookies in the cookie banner."
-    }
-  ],
-  "personalization_consent_required": [
-    {
-      "type": 0,
-      "value": "To enable personalization features, please accept cookies in the cookie banner at the bottom of the page."
-    }
-  ],
-  "personalization_history": [
-    {
-      "type": 0,
-      "value": "Remember browsing history"
-    }
-  ],
-  "personalization_privacy_note": [
-    {
-      "type": 0,
-      "value": "Your preferences are stored in a cookie on your device. See our "
-    },
-    {
-      "type": 1,
-      "value": "privacyLink"
-    },
-    {
-      "type": 0,
-      "value": " for more information."
-    }
-  ],
-  "personalization_recommendations": [
-    {
-      "type": 0,
-      "value": "Enable personalized recommendations"
-    }
-  ],
-  "personalization_title": [
-    {
-      "type": 0,
-      "value": "Personalization Settings"
-    }
-  ],
   "play-page-title": [
     {
       "type": 0,
@@ -7027,18 +7019,6 @@
     {
       "type": 0,
       "value": "Back to Home"
-    }
-  ],
-  "preferences.intro": [
-    {
-      "type": 0,
-      "value": "Customize your experience on our platform by adjusting your personalization settings. These settings will be saved according to your cookie preferences."
-    }
-  ],
-  "preferences.title": [
-    {
-      "type": 0,
-      "value": "User Preferences"
     }
   ],
   "price-note-delivery": [
@@ -7259,6 +7239,18 @@
       "value": "Privacy & Cookie Policy"
     }
   ],
+  "privacy-settings-intro": [
+    {
+      "type": 0,
+      "value": "Choose what this site may load. Your choice is saved in this browser for one year."
+    }
+  ],
+  "privacy-settings-title": [
+    {
+      "type": 0,
+      "value": "Privacy settings"
+    }
+  ],
   "privacy.article_views_body": [
     {
       "type": 0,
@@ -7293,6 +7285,18 @@
     {
       "type": 0,
       "value": "Shopping Cart"
+    }
+  ],
+  "privacy.media_body": [
+    {
+      "type": 0,
+      "value": "Content from Giphy and Spotify loads only if you allow it. They then receive your IP address and may set their own cookies. Your choice is saved in this browser under the name “consent” for one year. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG), which you can withdraw at any time."
+    }
+  ],
+  "privacy.media_title": [
+    {
+      "type": 0,
+      "value": "External Media"
     }
   ],
   "product-card-add-to-cart": [

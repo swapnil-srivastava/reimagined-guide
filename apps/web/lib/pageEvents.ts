@@ -2,7 +2,8 @@ import { supaClient } from "../supa-client";
 
 // Page views and link clicks (see pages/api/views/event.ts)
 
-const SESSION_KEY = "page-events-sent";
+// Kept in memory only: storing it on the visitor's device would need consent
+const sent = new Set<string>();
 
 async function authHeader(): Promise<Record<string, string>> {
   try {
@@ -15,16 +16,10 @@ async function authHeader(): Promise<Record<string, string>> {
   }
 }
 
-/** Sends an event once per browser session; the server de-duplicates per day anyway */
+/** Sends an event once until the page is reloaded; the server de-duplicates per day anyway */
 async function send(page: string, linkId?: string): Promise<void> {
   const key = `${page}:${linkId ?? ""}`;
-  let sent: string[] = [];
-  try {
-    sent = JSON.parse(sessionStorage.getItem(SESSION_KEY) ?? "[]");
-    if (sent.includes(key)) return;
-  } catch {
-    // Storage unavailable (private mode): the server still de-duplicates
-  }
+  if (sent.has(key)) return;
 
   try {
     // keepalive lets a click still be sent while the browser leaves the page
@@ -34,11 +29,7 @@ async function send(page: string, linkId?: string): Promise<void> {
       headers: { "Content-Type": "application/json", ...(await authHeader()) },
       body: JSON.stringify(linkId ? { page, linkId } : { page }),
     });
-    try {
-      sessionStorage.setItem(SESSION_KEY, JSON.stringify([...sent, key].slice(-100)));
-    } catch {
-      // ignore
-    }
+    sent.add(key);
   } catch {
     // Tracking must never break the page
   }

@@ -1,5 +1,6 @@
 import { ReactNode, useState } from "react";
 import { FormattedMessage } from "react-intl";
+import { saveConsent, useConsent } from "../lib/consent";
 
 interface ExternalMediaProps {
   /** Company the content comes from, e.g. "Giphy" */
@@ -10,13 +11,15 @@ interface ExternalMediaProps {
 }
 
 /**
- * Holds back content from another company until the visitor asks for it.
- * Nothing in `children` is rendered, so nothing is requested, before the click.
+ * Holds back content from another company until the visitor asks for it, here
+ * or for the whole site ("External media" in the privacy settings). Until then
+ * nothing in `children` is rendered, so nothing is requested.
  */
 const ExternalMedia = ({ provider, className = "", children }: ExternalMediaProps) => {
+  const consent = useConsent();
   const [allowed, setAllowed] = useState(false);
 
-  if (allowed) return <div className={className}>{children}</div>;
+  if (allowed || consent?.media) return <div className={className}>{children}</div>;
 
   return (
     <div
@@ -40,6 +43,17 @@ const ExternalMedia = ({ provider, className = "", children }: ExternalMediaProp
           description="Button that loads content from another company"
           defaultMessage="Load from {provider}"
           values={{ provider }}
+        />
+      </button>
+      <button
+        type="button"
+        onClick={() => saveConsent({ media: true })}
+        className="min-h-[40px] rounded px-2 underline underline-offset-2 hover:no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+      >
+        <FormattedMessage
+          id="external-media-always"
+          description="Button that allows content from other companies on the whole site"
+          defaultMessage="Always allow external media"
         />
       </button>
     </div>
