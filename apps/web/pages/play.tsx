@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import type { NextPage } from 'next';
 import SpotifyPlayer from "../components/SpotifyPlayer";
+import ExternalMedia from "../components/ExternalMedia";
 import { FormattedMessage } from "react-intl";
 
 const Play: NextPage = () => {
@@ -15,7 +16,9 @@ const Play: NextPage = () => {
                     description="Title for the play page"
                 />
             </h1>
-            <SpotifyPlayer uri="spotify:playlist:37i9dQZF1DXcBWIGoYBM5M" />
+            <ExternalMedia provider="Spotify" className="w-full max-w-lg mx-auto min-h-[184px]">
+              <SpotifyPlayer uri="spotify:playlist:37i9dQZF1DXcBWIGoYBM5M" />
+            </ExternalMedia>
         </div>
       </div>
     </main>

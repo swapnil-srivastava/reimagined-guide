@@ -1647,6 +1647,38 @@
       "value": "À Venir"
     }
   ],
+  "external-media-load": [
+    {
+      "type": 0,
+      "value": "Charger depuis "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
+  "external-media-notice": [
+    {
+      "type": 0,
+      "value": "Ce contenu provient de "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": ". Son chargement transmet votre adresse IP à "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "favorite-button-add": [
     {
       "type": 0,

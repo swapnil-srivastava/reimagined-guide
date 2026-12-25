@@ -13,10 +13,6 @@ export default function Document() {
                 
                 {/* RSS feed of approved posts */}
                 <link rel="alternate" type="application/rss+xml" title="Swapnil's Odyssey" href="/rss.xml" />
-
-                {/* Preconnect for performance */}
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
             </Head>
             <body className="bg-blog-white dark:bg-fun-blue-500">
                 <Main />

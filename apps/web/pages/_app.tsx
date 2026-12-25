@@ -23,13 +23,14 @@ import CartSync from "../components/CartSync";
 import Footer from "../components/Footer";
 import TestShopNotice from "../components/TestShopNotice";
 import dynamic from 'next/dynamic';
+import Head from 'next/head';
 
 // Import CookiesBanner with SSR disabled to prevent hydration errors
 const CookiesBanner = dynamic(() => import("../components/CookiesBanner"), { 
   ssr: false
 });
 
-import { Roboto, Poppins } from 'next/font/google'
+import { Roboto, Poppins, Noto_Sans } from 'next/font/google'
 
 const roboto = Roboto({
   weight: '400',
@@ -41,6 +42,13 @@ const poppins = Poppins({
   weight: '400',
   subsets: ['latin'],
   variable: '--font-poppins',
+})
+
+// Used by every <button> (globals.css). Served from our own domain like the
+// other two; set on :root because dialogs and toasts render outside <main>.
+const notoSans = Noto_Sans({
+  weight: ['400', '700'],
+  subsets: ['latin'],
 })
 
 config.autoAddCss = false;
@@ -67,6 +75,9 @@ function MyApp({ Component, pageProps }) {
 
   return (
     <>
+       <Head>
+         <style dangerouslySetInnerHTML={{ __html: `:root{--font-noto-sans:${notoSans.style.fontFamily}}` }} />
+       </Head>
        <main className={`${roboto.variable} ${poppins.variable}`}>
         <ThemeProvider 
           attribute="class"

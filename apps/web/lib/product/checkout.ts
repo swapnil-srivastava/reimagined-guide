@@ -1,5 +1,5 @@
 import axios from "axios";
-import { loadStripe } from "@stripe/stripe-js";
+import { loadStripe } from "@stripe/stripe-js/pure";
 import { supaClient } from "../../supa-client";
 
 // Starts a card checkout for the given items. The server prices every item

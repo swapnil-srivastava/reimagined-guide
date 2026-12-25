@@ -1647,6 +1647,42 @@
       "value": "Bevorstehend"
     }
   ],
+  "external-media-load": [
+    {
+      "type": 0,
+      "value": "Von "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " laden"
+    }
+  ],
+  "external-media-notice": [
+    {
+      "type": 0,
+      "value": "Dieser Inhalt kommt von "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": ". Beim Laden wird deine IP-Adresse an "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " übertragen."
+    }
+  ],
   "favorite-button-add": [
     {
       "type": 0,

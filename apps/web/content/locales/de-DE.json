@@ -598,5 +598,7 @@
   "products-filter-downloads": "Digitale Downloads",
   "links-digital-downloads-see-all": "Alle Downloads ansehen",
   "links-digital-downloads-buy": "Kaufen {price}",
-  "checkout-withdrawal-waiver": "Ich möchte meinen Download sofort erhalten. Ich stimme zu, dass die Lieferung vor Ablauf der 14-tägigen Widerrufsfrist beginnt, und mir ist bekannt, dass ich mein Widerrufsrecht damit verliere."
+  "checkout-withdrawal-waiver": "Ich möchte meinen Download sofort erhalten. Ich stimme zu, dass die Lieferung vor Ablauf der 14-tägigen Widerrufsfrist beginnt, und mir ist bekannt, dass ich mein Widerrufsrecht damit verliere.",
+  "external-media-notice": "Dieser Inhalt kommt von {provider}. Beim Laden wird deine IP-Adresse an {provider} übertragen.",
+  "external-media-load": "Von {provider} laden"
 }

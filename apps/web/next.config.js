@@ -14,6 +14,11 @@ const nextConfig = {
   },
   images: {
     remotePatterns: [
+      // Video previews in posts (THUMBNAIL_HOSTS in lib/videoEmbed.ts)
+      { protocol: 'https', hostname: 'i.ytimg.com' },
+      { protocol: 'https', hostname: 'i.vimeocdn.com' },
+      { protocol: 'https', hostname: 'cdn.loom.com' },
+      { protocol: 'https', hostname: '**.dmcdn.net' },
       {
         protocol: 'https',
         hostname: 'lh3.googleusercontent.com',

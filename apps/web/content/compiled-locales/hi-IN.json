@@ -1643,6 +1643,38 @@
       "value": "आगामी"
     }
   ],
+  "external-media-load": [
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " से लोड करें"
+    }
+  ],
+  "external-media-notice": [
+    {
+      "type": 0,
+      "value": "यह सामग्री "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " से आती है। इसे लोड करने पर आपका IP पता "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " को भेजा जाता है।"
+    }
+  ],
   "favorite-button-add": [
     {
       "type": 0,

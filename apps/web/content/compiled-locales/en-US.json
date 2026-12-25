@@ -5523,6 +5523,38 @@
       "value": "Upcoming"
     }
   ],
+  "external-media-load": [
+    {
+      "type": 0,
+      "value": "Load from "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
+  "external-media-notice": [
+    {
+      "type": 0,
+      "value": "This content comes from "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": ". Loading it sends your IP address to "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "favorite-button-add": [
     {
       "type": 0,
