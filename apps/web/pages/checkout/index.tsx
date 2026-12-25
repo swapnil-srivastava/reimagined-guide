@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { parseShippingAddress } from '../../lib/shippingAddress';
+import { parseDeliveryAddress } from '../../lib/shippingAddress';
 import { ADDRESS_ORDER } from '../../lib/address/savedAddresses';
 import { FormattedMessage, useIntl } from "react-intl";
 import Image from "next/image";
@@ -43,6 +43,7 @@ import { addToCartAddressCreate, cartClear } from "../../redux/actions/actions";
 
 // Cart
 import PriceNote from "../../components/PriceNote";
+import { OrderTerms } from "../../components/LegalNotes";
 import { useCartTotals } from "../../components/useCartTotals";
 import { rememberCartCheckout } from "../../lib/cart/cartStorage";
 
@@ -91,7 +92,7 @@ function Checkout() {
   // straight here): the buyer goes back to the cart; the server refuses it as well
   const deliveryMissing = (cartItems || []).length > 0 && !onlyDigital && !selectedDeliveryId;
   // Same for the address: a parcel needs somewhere to go, and the order keeps it
-  const shippingAddress = onlyDigital ? null : parseShippingAddress(customerAddress);
+  const shippingAddress = onlyDigital ? null : parseDeliveryAddress(customerAddress);
   const addressMissing = (cartItems || []).length > 0 && !onlyDigital && !shippingAddress;
   const [promo, setPromo] = useState<AppliedPromo | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
@@ -108,7 +109,7 @@ function Checkout() {
     const checkAddress = async () => {
       // Keep the address chosen in the cart; only when none is chosen yet
       // (checkout opened directly) use the customer's newest saved address
-      if (profile && !parseShippingAddress(customerAddressRef.current)) {
+      if (profile && !parseDeliveryAddress(customerAddressRef.current)) {
         const { data, error } = await supaClient
           .from('addresses')
           .select('*')
@@ -530,6 +531,8 @@ function Checkout() {
                   </label>
                 )}
 
+                <OrderTerms className="mb-4 text-gray-700" />
+
                 {/* Payment Buttons */}
                 <div className="space-y-4">
                   {/* hCaptcha Widget - shown only when needed for anonymous checkout */}
@@ -567,9 +570,9 @@ function Checkout() {
                         />
                       ) : (
                         <FormattedMessage
-                          id="checkout-pay-with-card"
-                          description="Pay with Card"
-                          defaultMessage="Pay with Card"
+                          id="checkout-order-and-pay-card"
+                          description="Checkout: card button. German law (§ 312j BGB) wants a label that says the order costs money"
+                          defaultMessage="Order and pay by card"
                         />
                       )}
                     </div>

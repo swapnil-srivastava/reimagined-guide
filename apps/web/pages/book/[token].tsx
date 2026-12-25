@@ -18,6 +18,7 @@ import {
 
 import Metatags from "../../components/Metatags";
 import { Button, Notice, inputClass } from "../../components/booking/admin/ui";
+import { PrivacyNote } from "../../components/LegalNotes";
 import MonthCalendar from "../../components/booking/book/MonthCalendar";
 import TimeList from "../../components/booking/book/TimeList";
 import TimeZoneSelect from "../../components/booking/book/TimeZoneSelect";
@@ -636,6 +637,7 @@ const BookPage: NextPage = () => {
             </div>
           </>
         )}
+        {!moving && <PrivacyNote className="text-[var(--text-muted)]" />}
         <Button type="submit" variant="accent" disabled={saving} className="w-full sm:w-auto sm:self-start px-8">
           {intl.formatMessage(saving ? (moving ? m.rescheduling : m.booking) : moving ? m.confirmMove : m.confirm)}
         </Button>

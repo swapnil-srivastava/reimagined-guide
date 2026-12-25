@@ -7,6 +7,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { GetStaticProps } from 'next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import CheckoutButton from '../components/CheckoutButton';
+import { ConsentCheck, OrderTerms, privacyLink } from '../components/LegalNotes';
 import { recordLinkClick, recordPageView } from '../lib/pageEvents';
 import { createClient } from '@supabase/supabase-js';
 import { formatFileSize } from '../lib/product/digital';
@@ -278,6 +279,7 @@ export default function LinksPage({ locale, digitalProducts = [] }: LinksPagePro
   const [email, setEmail] = useState('');
   // Honeypot: hidden from people, filled in by bots
   const [website, setWebsite] = useState('');
+  const [consent, setConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [subscribeError, setSubscribeError] = useState<string | null>(null);
@@ -296,7 +298,7 @@ export default function LinksPage({ locale, digitalProducts = [] }: LinksPagePro
       const response = await fetch('/api/newsletter/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, website, locale, source: 'links' }),
+        body: JSON.stringify({ email, website, consent, locale, source: 'links' }),
       });
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
@@ -304,6 +306,7 @@ export default function LinksPage({ locale, digitalProducts = [] }: LinksPagePro
       }
       setSubmitted(true);
       setEmail('');
+      setConsent(false);
     } catch (error: any) {
       setSubscribeError(
         error?.message && error.message !== 'subscribe failed'
@@ -500,6 +503,7 @@ export default function LinksPage({ locale, digitalProducts = [] }: LinksPagePro
                     onClickCapture={() => trackLinkClick(link.id)}
                   >
                     <CheckoutButton priceId={'price_1PepBzRomQdDoc7IMPkYqS78'} />
+                    <OrderTerms className="text-gray-700 sm:max-w-[14rem]" />
                   </div>
                 </div>
               );
@@ -687,6 +691,14 @@ export default function LinksPage({ locale, digitalProducts = [] }: LinksPagePro
                            focus:outline-none focus:ring-2 focus:ring-caribbean-green-500 
                            focus:border-transparent transition-all duration-200"
                 />
+                <ConsentCheck checked={consent} onChange={setConsent} className="text-blog-black">
+                  <FormattedMessage
+                    id="links-newsletter-consent"
+                    description="Newsletter sign-up: consent, required"
+                    defaultMessage="I am 16 or older and want the newsletter by email. I can unsubscribe at any time with the link in every email. More in the <link>privacy policy</link>."
+                    values={{ link: privacyLink }}
+                  />
+                </ConsentCheck>
                 <button
                   type="submit"
                   disabled={isSubmitting}
@@ -857,6 +869,7 @@ function DigitalBuyRow({ product }: { product: DigitalProduct }) {
             { price }
           )}
         />
+        <OrderTerms className="text-gray-700" />
       </div>
     </div>
   );

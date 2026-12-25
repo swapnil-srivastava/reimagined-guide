@@ -6,6 +6,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus, faTrash, faHeart, faPaperPlane } from '@fortawesome/free-solid-svg-icons';
 import toast from 'react-hot-toast';
+import { ConsentCheck, privacyLink } from './LegalNotes';
 
 interface Kid {
   name: string;
@@ -25,7 +26,11 @@ const RSVPForm: React.FC<RSVPFormProps> = ({ eventId }) => {
   const [isAttending, setIsAttending] = useState(false);
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [allergyConsent, setAllergyConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Same rows as the ones that are sent
+  const hasAllergies = kids.some((kid) => kid.name.trim() && kid.allergies.trim());
 
   // Theme tokens resolve against the active `theme-<color>-<mode>` class on
   // <html>, so a single definition covers light and dark. The fields are
@@ -135,7 +140,9 @@ const RSVPForm: React.FC<RSVPFormProps> = ({ eventId }) => {
           message: message.trim(), 
           isAttending, 
           email: email.trim(), 
-          phone: phone.trim() 
+          phone: phone.trim(),
+          consent,
+          allergyConsent: hasAllergies && allergyConsent,
         }),
       });
       
@@ -152,6 +159,8 @@ const RSVPForm: React.FC<RSVPFormProps> = ({ eventId }) => {
         setIsAttending(false);
         setEmail('');
         setPhone('');
+        setConsent(false);
+        setAllergyConsent(false);
       } else {
         const errorData = await response.json();
         throw new Error(errorData.message || 'Failed to submit RSVP');
@@ -402,6 +411,26 @@ const RSVPForm: React.FC<RSVPFormProps> = ({ eventId }) => {
             })}
             sx={getInputStyles()}
           />
+        </div>
+
+        <div className="space-y-3">
+          <ConsentCheck checked={consent} onChange={setConsent}>
+            <FormattedMessage
+              id="rsvpform-consent"
+              description="Invite reply: consent to use the details, required"
+              defaultMessage="I agree that my details, and those of the children I am responsible for, are used to plan this event. I can withdraw my consent at any time. More in the <link>privacy policy</link>."
+              values={{ link: privacyLink }}
+            />
+          </ConsentCheck>
+          {hasAllergies && (
+            <ConsentCheck checked={allergyConsent} onChange={setAllergyConsent}>
+              <FormattedMessage
+                id="rsvpform-allergy-consent"
+                description="Invite reply: explicit consent for health data, shown when an allergy is entered"
+                defaultMessage="I explicitly agree that the allergy details (health data) are used to plan food for this event."
+              />
+            </ConsentCheck>
+          )}
         </div>
 
         {/* Submit Button */}

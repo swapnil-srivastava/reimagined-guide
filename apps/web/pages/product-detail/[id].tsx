@@ -1,4 +1,5 @@
 import PriceNote from '../../components/PriceNote';
+import { OrderTerms } from '../../components/LegalNotes';
 import React, { useState, useEffect } from 'react';
 import { useAddToCart } from '../../components/useAddToCart';
 import { addableQuantity, quantityInCart } from '../../lib/cart/stock';
@@ -366,6 +367,7 @@ export default function ProductDetail() {
                         />
                       </span>
                     </label>
+                    <OrderTerms className="text-[var(--text-muted)]" />
                   </div>
                 )}
 

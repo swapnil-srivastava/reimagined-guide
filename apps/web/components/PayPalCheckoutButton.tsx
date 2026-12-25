@@ -180,7 +180,8 @@ const PayPalCheckoutButton: React.FC<PayPalCheckoutButtonProps> = ({
             layout: 'vertical',
             color: 'gold',
             shape: 'rect',
-            label: 'paypal',
+            // Reads “Buy now”: an order button has to say that it costs money
+            label: 'buynow',
             height: 55,
             tagline: false,
           }}

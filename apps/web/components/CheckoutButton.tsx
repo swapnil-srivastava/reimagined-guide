@@ -33,7 +33,7 @@ const CheckoutButton = ({
   items,
   withdrawalWaiver,
   disabled = false,
-  text = "Let's get started",
+  text,
   allowAnonymous = true, // Enable anonymous checkout by default for service_package
 }: CheckoutButtonProps) => {
   const intl = useIntl();
@@ -228,7 +228,13 @@ const CheckoutButton = ({
             defaultMessage="Verify to continue"
           />
         ) : (
-          text
+          text ?? (
+            <FormattedMessage
+              id="checkoutbutton-order-and-pay"
+              description="Order button for a paid package. German law (§ 312j BGB) wants a label that says the order costs money"
+              defaultMessage="Order and pay"
+            />
+          )
         )}
       </button>
     </div>

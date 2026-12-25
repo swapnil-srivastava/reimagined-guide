@@ -603,5 +603,22 @@
   "footer.legal-nav": "Rechtliches",
   "footer.refunds": "Erstattung",
   "footer.terms": "AGB",
-  "footer.withdrawal": "Widerrufsrecht"
+  "footer.withdrawal": "Widerrufsrecht",
+  "legal-privacy-note": "Wie wir Ihre Daten verwenden, steht in der <link>Datenschutzerklärung</link>.",
+  "legal-order-terms": "Es gelten unsere <terms>AGB</terms>. Bitte lesen Sie auch die <withdrawal>Widerrufsbelehrung</withdrawal>, die Hinweise zu <refunds>Erstattung und Stornierung</refunds> und unsere <privacy>Datenschutzerklärung</privacy>.",
+  "rsvpform-consent": "Ich willige ein, dass meine Angaben und die der Kinder, für die ich sorgeberechtigt bin, zur Planung dieser Veranstaltung verwendet werden. Ich kann die Einwilligung jederzeit widerrufen. Mehr in der <link>Datenschutzerklärung</link>.",
+  "rsvpform-allergy-consent": "Ich willige ausdrücklich ein, dass die Angaben zu Allergien (Gesundheitsdaten) zur Planung des Essens für diese Veranstaltung verwendet werden.",
+  "links-newsletter-consent": "Ich bin mindestens 16 Jahre alt und möchte den Newsletter per E-Mail erhalten. Ich kann mich jederzeit über den Link in jeder E-Mail abmelden. Mehr in der <link>Datenschutzerklärung</link>.",
+  "hcaptcha-notice": "Geschützt durch hCaptcha. Es gelten dessen <privacy>Datenschutzerklärung</privacy> und <terms>Nutzungsbedingungen</terms>.",
+  "checkout-order-and-pay-card": "Zahlungspflichtig bestellen (Karte)",
+  "checkoutbutton-order-and-pay": "Zahlungspflichtig bestellen",
+  "address-default-country": "Deutschland",
+  "address-missing-postcode": "Postleitzahl (5 Ziffern, z. B. 10115)",
+  "address-missing-country": "Deutschland als Land (wir liefern derzeit nur dorthin)",
+  "cart-add-address-first": "Fügen Sie unten eine Lieferadresse in Deutschland hinzu, um fortzufahren.",
+  "cart-address-and-delivery-first": "Fügen Sie unten eine Lieferadresse in Deutschland hinzu und wählen Sie eine Lieferoption, um fortzufahren.",
+  "address-missing-fields": "Noch erforderlich: {fields}",
+  "cart-choose-delivery-first": "Wählen Sie unten eine Lieferoption, um fortzufahren.",
+  "address-missing-street": "Straße und Hausnummer",
+  "address-missing-city": "Ort"
 }

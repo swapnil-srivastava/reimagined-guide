@@ -53,6 +53,11 @@ export function parseRsvp(body: unknown): { row: RsvpRow } | { error: string } {
     kids.push({ name, age, allergies });
   }
 
+  // Consent is the only legal basis for these details, and allergies (health
+  // data) need their own. Nothing is saved without it.
+  if (input.consent !== true) return { error: "Consent is missing" };
+  if (kids.some((kid) => kid.allergies) && input.allergyConsent !== true) return { error: "Consent for allergies is missing" };
+
   return {
     row: {
       event_id: input.eventId,

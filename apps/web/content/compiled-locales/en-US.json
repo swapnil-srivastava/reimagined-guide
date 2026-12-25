@@ -29,6 +29,12 @@
       "value": "Save"
     }
   ],
+  "address-default-country": [
+    {
+      "type": 0,
+      "value": "Germany"
+    }
+  ],
   "address-form-title": [
     {
       "type": 0,
@@ -44,7 +50,7 @@
   "address-missing-country": [
     {
       "type": 0,
-      "value": "country"
+      "value": "Germany as the country (we only deliver there for now)"
     }
   ],
   "address-missing-fields": [
@@ -60,7 +66,7 @@
   "address-missing-postcode": [
     {
       "type": 0,
-      "value": "postal code (like 10115 or SW1A 1AA)"
+      "value": "postal code (5 digits, like 10115)"
     }
   ],
   "address-missing-street": [
@@ -4386,7 +4392,7 @@
   "cart-add-address-first": [
     {
       "type": 0,
-      "value": "Add a delivery address below to continue."
+      "value": "Add a delivery address in Germany below to continue."
     }
   ],
   "cart-add-another-address": [
@@ -4420,7 +4426,7 @@
   "cart-address-and-delivery-first": [
     {
       "type": 0,
-      "value": "Add a delivery address and choose a delivery option below to continue."
+      "value": "Add a delivery address in Germany and choose a delivery option below to continue."
     }
   ],
   "cart-address-choose": [
@@ -4775,6 +4781,12 @@
       "value": "Item Total"
     }
   ],
+  "checkout-order-and-pay-card": [
+    {
+      "type": 0,
+      "value": "Order and pay by card"
+    }
+  ],
   "checkout-order-summary": [
     {
       "type": 0,
@@ -4821,12 +4833,6 @@
     {
       "type": 0,
       "value": "Secure Checkout"
-    }
-  ],
-  "checkout-pay-with-card": [
-    {
-      "type": 0,
-      "value": "Pay with Card"
     }
   ],
   "checkout-payment-or": [
@@ -4911,6 +4917,12 @@
     {
       "type": 0,
       "value": "Please log in to complete your purchase"
+    }
+  ],
+  "checkoutbutton-order-and-pay": [
+    {
+      "type": 0,
+      "value": "Order and pay"
     }
   ],
   "checkoutbutton-processing": [
@@ -5777,6 +5789,40 @@
       "value": "Captcha configuration missing"
     }
   ],
+  "hcaptcha-notice": [
+    {
+      "type": 0,
+      "value": "Protected by hCaptcha. Its "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "privacy policy"
+        }
+      ],
+      "type": 8,
+      "value": "privacy"
+    },
+    {
+      "type": 0,
+      "value": " and "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "terms"
+        }
+      ],
+      "type": 8,
+      "value": "terms"
+    },
+    {
+      "type": 0,
+      "value": " apply."
+    }
+  ],
   "hcaptcha-verification-label": [
     {
       "type": 0,
@@ -6217,6 +6263,88 @@
       "value": "Upcoming Events"
     }
   ],
+  "legal-order-terms": [
+    {
+      "type": 0,
+      "value": "Our "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "terms and conditions"
+        }
+      ],
+      "type": 8,
+      "value": "terms"
+    },
+    {
+      "type": 0,
+      "value": " apply. Please also read about your "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "right of withdrawal"
+        }
+      ],
+      "type": 8,
+      "value": "withdrawal"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "refunds and cancellation"
+        }
+      ],
+      "type": 8,
+      "value": "refunds"
+    },
+    {
+      "type": 0,
+      "value": " and our "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "privacy policy"
+        }
+      ],
+      "type": 8,
+      "value": "privacy"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "legal-privacy-note": [
+    {
+      "type": 0,
+      "value": "How we use your data is explained in the "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "privacy policy"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "links-attribution": [
     {
       "type": 0,
@@ -6279,6 +6407,26 @@
     {
       "type": 0,
       "value": "Get Weekly Tech Insights"
+    }
+  ],
+  "links-newsletter-consent": [
+    {
+      "type": 0,
+      "value": "I am 16 or older and want the newsletter by email. I can unsubscribe at any time with the link in every email. More in the "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "privacy policy"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": "."
     }
   ],
   "links-section-heading": [
@@ -8618,6 +8766,32 @@
     {
       "type": 0,
       "value": "Total Guests"
+    }
+  ],
+  "rsvpform-allergy-consent": [
+    {
+      "type": 0,
+      "value": "I explicitly agree that the allergy details (health data) are used to plan food for this event."
+    }
+  ],
+  "rsvpform-consent": [
+    {
+      "type": 0,
+      "value": "I agree that my details, and those of the children I am responsible for, are used to plan this event. I can withdraw my consent at any time. More in the "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "privacy policy"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": "."
     }
   ],
   "rsvpform-contact-optional": [

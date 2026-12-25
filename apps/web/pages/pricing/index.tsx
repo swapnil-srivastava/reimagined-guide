@@ -6,6 +6,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import Head from "next/head";
 
 import CheckoutButton from "../../components/CheckoutButton";
+import { OrderTerms } from "../../components/LegalNotes";
 import Metatags from "../../components/Metatags";
 
 const Pricing = () => {
@@ -154,6 +155,7 @@ const Pricing = () => {
                       priceId={'price_1PepBzRomQdDoc7IMPkYqS78'}
                     />
                 </div>
+                <OrderTerms className="px-2 pb-3 text-center text-blog-black" />
 
               </div>
 
@@ -226,6 +228,7 @@ const Pricing = () => {
                       priceId={'price_1Pe4OYRomQdDoc7IJpfJFW8O'}
                     />
                 </div>
+                <OrderTerms className="px-2 pb-3 text-center" />
               </div>
               <div className="flex flex-col leading-loose text-sm lg:text-md">
                 <div className="flex gap-2">
@@ -285,6 +288,7 @@ const Pricing = () => {
                     priceId={'price_1Pe4S4RomQdDoc7IvoWyNYt8'}
                   />
                 </div>
+                <OrderTerms className="px-2 pb-3 text-center" />
               </div>
               <div className="flex flex-col leading-loose text-sm lg:text-md text-blog-black dark:text-blog-white">
                 <div className="flex gap-2">
@@ -389,6 +393,7 @@ const Pricing = () => {
                       priceId={'price_1PepHnRomQdDoc7ILk13S3dE'} 
                       text={'Get it now'}
                     />
+                    <OrderTerms className="mt-3 text-center text-black" />
                     <p className="mt-6 text-xs leading-5 text-black">
                       <FormattedMessage
                         id="pricing-invoices-receipts-available"

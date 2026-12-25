@@ -35,6 +35,46 @@
       "value": "Speichern"
     }
   ],
+  "address-default-country": [
+    {
+      "type": 0,
+      "value": "Deutschland"
+    }
+  ],
+  "address-missing-city": [
+    {
+      "type": 0,
+      "value": "Ort"
+    }
+  ],
+  "address-missing-country": [
+    {
+      "type": 0,
+      "value": "Deutschland als Land (wir liefern derzeit nur dorthin)"
+    }
+  ],
+  "address-missing-fields": [
+    {
+      "type": 0,
+      "value": "Noch erforderlich: "
+    },
+    {
+      "type": 1,
+      "value": "fields"
+    }
+  ],
+  "address-missing-postcode": [
+    {
+      "type": 0,
+      "value": "Postleitzahl (5 Ziffern, z. B. 10115)"
+    }
+  ],
+  "address-missing-street": [
+    {
+      "type": 0,
+      "value": "Straße und Hausnummer"
+    }
+  ],
   "addressform-address-updated": [
     {
       "type": 0,
@@ -1257,6 +1297,24 @@
       "value": "Adresse Hinzufügen"
     }
   ],
+  "cart-add-address-first": [
+    {
+      "type": 0,
+      "value": "Fügen Sie unten eine Lieferadresse in Deutschland hinzu, um fortzufahren."
+    }
+  ],
+  "cart-address-and-delivery-first": [
+    {
+      "type": 0,
+      "value": "Fügen Sie unten eine Lieferadresse in Deutschland hinzu und wählen Sie eine Lieferoption, um fortzufahren."
+    }
+  ],
+  "cart-choose-delivery-first": [
+    {
+      "type": 0,
+      "value": "Wählen Sie unten eine Lieferoption, um fortzufahren."
+    }
+  ],
   "cart-continue-shopping": [
     {
       "type": 0,
@@ -1431,6 +1489,12 @@
       "value": "Artikel Gesamt"
     }
   ],
+  "checkout-order-and-pay-card": [
+    {
+      "type": 0,
+      "value": "Zahlungspflichtig bestellen (Karte)"
+    }
+  ],
   "checkout-order-summary": [
     {
       "type": 0,
@@ -1531,6 +1595,12 @@
     {
       "type": 0,
       "value": "Bitte melden Sie sich an, um eine neue Stripe-Checkout-Sitzung zu erstellen"
+    }
+  ],
+  "checkoutbutton-order-and-pay": [
+    {
+      "type": 0,
+      "value": "Zahlungspflichtig bestellen"
     }
   ],
   "consent-accept": [
@@ -1885,6 +1955,40 @@
     {
       "type": 0,
       "value": "Widerrufsrecht"
+    }
+  ],
+  "hcaptcha-notice": [
+    {
+      "type": 0,
+      "value": "Geschützt durch hCaptcha. Es gelten dessen "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "Datenschutzerklärung"
+        }
+      ],
+      "type": 8,
+      "value": "privacy"
+    },
+    {
+      "type": 0,
+      "value": " und "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "Nutzungsbedingungen"
+        }
+      ],
+      "type": 8,
+      "value": "terms"
+    },
+    {
+      "type": 0,
+      "value": "."
     }
   ],
   "heart-button-add-to-favorites": [
@@ -2303,6 +2407,88 @@
       "value": "Bevorstehende Ereignisse"
     }
   ],
+  "legal-order-terms": [
+    {
+      "type": 0,
+      "value": "Es gelten unsere "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "AGB"
+        }
+      ],
+      "type": 8,
+      "value": "terms"
+    },
+    {
+      "type": 0,
+      "value": ". Bitte lesen Sie auch die "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "Widerrufsbelehrung"
+        }
+      ],
+      "type": 8,
+      "value": "withdrawal"
+    },
+    {
+      "type": 0,
+      "value": ", die Hinweise zu "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "Erstattung und Stornierung"
+        }
+      ],
+      "type": 8,
+      "value": "refunds"
+    },
+    {
+      "type": 0,
+      "value": " und unsere "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "Datenschutzerklärung"
+        }
+      ],
+      "type": 8,
+      "value": "privacy"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "legal-privacy-note": [
+    {
+      "type": 0,
+      "value": "Wie wir Ihre Daten verwenden, steht in der "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "Datenschutzerklärung"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "links-digital-downloads-buy": [
     {
       "type": 0,
@@ -2329,6 +2515,26 @@
     {
       "type": 0,
       "value": "Digitale Downloads"
+    }
+  ],
+  "links-newsletter-consent": [
+    {
+      "type": 0,
+      "value": "Ich bin mindestens 16 Jahre alt und möchte den Newsletter per E-Mail erhalten. Ich kann mich jederzeit über den Link in jeder E-Mail abmelden. Mehr in der "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "Datenschutzerklärung"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": "."
     }
   ],
   "load_more_button": [
@@ -3467,6 +3673,32 @@
     {
       "type": 0,
       "value": "Mit:"
+    }
+  ],
+  "rsvpform-allergy-consent": [
+    {
+      "type": 0,
+      "value": "Ich willige ausdrücklich ein, dass die Angaben zu Allergien (Gesundheitsdaten) zur Planung des Essens für diese Veranstaltung verwendet werden."
+    }
+  ],
+  "rsvpform-consent": [
+    {
+      "type": 0,
+      "value": "Ich willige ein, dass meine Angaben und die der Kinder, für die ich sorgeberechtigt bin, zur Planung dieser Veranstaltung verwendet werden. Ich kann die Einwilligung jederzeit widerrufen. Mehr in der "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "Datenschutzerklärung"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": "."
     }
   ],
   "rsvpform-contact-optional": [

@@ -91,6 +91,17 @@ const HCaptchaWidget = forwardRef<HCaptcha, HCaptchaWidgetProps>(
           theme={resolvedTheme?.endsWith('-dark') ? 'dark' : 'light'}
           size={size}
         />
+        <p className="max-w-xs text-center text-xs text-gray-600">
+          <FormattedMessage
+            id="hcaptcha-notice"
+            description="Under the captcha: hCaptcha's own terms, required by hCaptcha"
+            defaultMessage="Protected by hCaptcha. Its <privacy>privacy policy</privacy> and <terms>terms</terms> apply."
+            values={{
+              privacy: (chunks) => <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer" className="underline">{chunks}</a>,
+              terms: (chunks) => <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noopener noreferrer" className="underline">{chunks}</a>,
+            }}
+          />
+        </p>
       </div>
     );
   }
