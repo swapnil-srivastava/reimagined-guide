@@ -65,4 +65,5 @@ site keeps Poppins and the theme variables.
   (backup Daily), Plivo phone (backup Exotel), MSG91 SMS (backup Exotel), Gupshup
   WhatsApp (backup MSG91), Razorpay payments.
 - Go-live for the shop still uses Stripe test mode and PayPal sandbox. Switching to
-  live keys is deferred by Swapnil; don't do it unasked.
+  live keys is deferred by Swapnil; don't do it unasked. Steps and VAT rules:
+  `docs/deployment/SHOP-GO-LIVE.md`.

@@ -52,6 +52,7 @@ Detailed guides for specific features and functionality.
 Guides for deploying and configuring the application.
 
 - **[PayPal Deployment Guide](deployment/PAYPAL-DEPLOYMENT-GUIDE.md)** - Setting up PayPal payment integration in production
+- **[Shop Go-Live Guide](deployment/SHOP-GO-LIVE.md)** - Moving the shop from test to real payments, and when VAT starts
 
 ---
 
