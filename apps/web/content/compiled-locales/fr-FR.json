@@ -2545,6 +2545,94 @@
       "value": "."
     }
   ],
+  "legal-request-email": [
+    {
+      "type": 0,
+      "value": "Votre adresse e-mail"
+    }
+  ],
+  "legal-request-email-hint": [
+    {
+      "type": 0,
+      "value": "Nous y envoyons la confirmation."
+    }
+  ],
+  "legal-request-error-email": [
+    {
+      "type": 0,
+      "value": "Veuillez vérifier l'adresse e-mail."
+    }
+  ],
+  "legal-request-error-failed": [
+    {
+      "type": 0,
+      "value": "Votre envoi ne nous est pas parvenu. Réessayez ou écrivez-nous à l'adresse indiquée dans l'Impressum."
+    }
+  ],
+  "legal-request-error-limit": [
+    {
+      "type": 0,
+      "value": "Trop de tentatives. Attendez dix minutes ou écrivez-nous à l'adresse indiquée dans l'Impressum."
+    }
+  ],
+  "legal-request-error-message": [
+    {
+      "type": 0,
+      "value": "Votre message est trop long."
+    }
+  ],
+  "legal-request-error-name": [
+    {
+      "type": 0,
+      "value": "Veuillez saisir votre nom."
+    }
+  ],
+  "legal-request-error-order": [
+    {
+      "type": 0,
+      "value": "Veuillez saisir votre numéro de commande, ou ce que vous avez acheté et quand."
+    }
+  ],
+  "legal-request-message": [
+    {
+      "type": 0,
+      "value": "Message (facultatif)"
+    }
+  ],
+  "legal-request-name": [
+    {
+      "type": 0,
+      "value": "Votre nom"
+    }
+  ],
+  "legal-request-no-receipt": [
+    {
+      "type": 0,
+      "value": "Nous n'avons pas pu envoyer la confirmation à "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": ". Faites une capture d'écran de cette page et écrivez-nous à l'adresse indiquée dans l'Impressum."
+    }
+  ],
+  "legal-request-receipt": [
+    {
+      "type": 0,
+      "value": "Une confirmation est en route vers "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "links-digital-downloads-buy": [
     {
       "type": 0,
@@ -3053,6 +3141,56 @@
     {
       "type": 0,
       "value": "Ce qui est inclus"
+    }
+  ],
+  "privacy-request-access": [
+    {
+      "type": 0,
+      "value": "M'envoyer une copie de mes données"
+    }
+  ],
+  "privacy-request-correction": [
+    {
+      "type": 0,
+      "value": "Rectifier mes données"
+    }
+  ],
+  "privacy-request-deletion": [
+    {
+      "type": 0,
+      "value": "Supprimer mes données"
+    }
+  ],
+  "privacy-request-done": [
+    {
+      "type": 0,
+      "value": "Nous avons reçu votre demande le "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    },
+    {
+      "type": 0,
+      "value": ". Nous répondons dans un délai d'un mois."
+    }
+  ],
+  "privacy-request-kind": [
+    {
+      "type": 0,
+      "value": "Que souhaitez-vous ?"
+    }
+  ],
+  "privacy-request-objection": [
+    {
+      "type": 0,
+      "value": "Limiter l'utilisation de mes données ou m'y opposer"
+    }
+  ],
+  "privacy-request-send": [
+    {
+      "type": 0,
+      "value": "Envoyer la demande"
     }
   ],
   "privacy-settings-intro": [
@@ -4263,6 +4401,178 @@
     {
       "type": 0,
       "value": "Utilisateur Anonyme"
+    }
+  ],
+  "withdraw-confirm": [
+    {
+      "type": 0,
+      "value": "Confirmer la rétractation"
+    }
+  ],
+  "withdraw-done": [
+    {
+      "type": 0,
+      "value": "Nous avons reçu votre rétractation le "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "withdraw-intro": [
+    {
+      "type": 0,
+      "value": "Remplissez ce formulaire pour vous rétracter d'une commande. Vous n'avez pas à donner de motif. Les conditions et la suite sont expliquées sous "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "droit de rétractation"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "withdraw-order": [
+    {
+      "type": 0,
+      "value": "Numéro de commande, ou ce que vous avez acheté et quand"
+    }
+  ],
+  "withdraw-order-hint": [
+    {
+      "type": 0,
+      "value": "Pour vous rétracter d'une partie de la commande seulement, indiquez les produits."
+    }
+  ],
+  "withdraw-title": [
+    {
+      "type": 0,
+      "value": "Se rétracter du contrat"
+    }
+  ],
+  "your-data-delete-busy": [
+    {
+      "type": 0,
+      "value": "Suppression…"
+    }
+  ],
+  "your-data-delete-button": [
+    {
+      "type": 0,
+      "value": "Supprimer mon compte"
+    }
+  ],
+  "your-data-delete-confirm": [
+    {
+      "type": 0,
+      "value": "Je comprends que cette action est irréversible."
+    }
+  ],
+  "your-data-delete-guest": [
+    {
+      "type": 0,
+      "value": "Vous utilisez un compte invité. Il sera supprimé avec vos adresses et favoris enregistrés."
+    }
+  ],
+  "your-data-delete-kept": [
+    {
+      "type": 0,
+      "value": "Nous conservons les commandes, avec leurs téléchargements et appels réservés, pendant les durées indiquées dans la politique de confidentialité, surtout parce que le droit fiscal l'exige. Elles ne sont plus liées à un compte et n'apparaissent plus sous « Mes commandes ». Téléchargez donc d'abord vos données."
+    }
+  ],
+  "your-data-delete-text": [
+    {
+      "type": 0,
+      "value": "Cela supprime votre profil, vos adresses, votre panier, vos favoris, vos articles et réactions, votre inscription à la newsletter et vos réponses aux invitations."
+    }
+  ],
+  "your-data-delete-title": [
+    {
+      "type": 0,
+      "value": "Supprimer votre compte"
+    }
+  ],
+  "your-data-error-admin": [
+    {
+      "type": 0,
+      "value": "Les comptes administrateur ne peuvent pas être supprimés ici."
+    }
+  ],
+  "your-data-error-failed": [
+    {
+      "type": 0,
+      "value": "Cela n'a pas fonctionné et rien n'a été modifié. Réessayez ou utilisez le formulaire ci-dessous."
+    }
+  ],
+  "your-data-error-limit": [
+    {
+      "type": 0,
+      "value": "Trop de tentatives. Veuillez attendre dix minutes."
+    }
+  ],
+  "your-data-error-patient": [
+    {
+      "type": 0,
+      "value": "Votre compte contient des dossiers patients que nous devons conserver. Utilisez le formulaire ci-dessous et nous réglerons cela avec vous."
+    }
+  ],
+  "your-data-error-signed-out": [
+    {
+      "type": 0,
+      "value": "Votre session a expiré. Veuillez vous reconnecter."
+    }
+  ],
+  "your-data-export-busy": [
+    {
+      "type": 0,
+      "value": "Préparation…"
+    }
+  ],
+  "your-data-export-button": [
+    {
+      "type": 0,
+      "value": "Télécharger mes données"
+    }
+  ],
+  "your-data-export-text": [
+    {
+      "type": 0,
+      "value": "Un fichier avec tout ce qui est enregistré sur votre compte : profil, adresses, commandes, réservations, favoris et articles."
+    }
+  ],
+  "your-data-export-title": [
+    {
+      "type": 0,
+      "value": "Télécharger vos données"
+    }
+  ],
+  "your-data-request-text": [
+    {
+      "type": 0,
+      "value": "Par exemple si vous avez commandé ou répondu à une invitation sans compte."
+    }
+  ],
+  "your-data-request-title": [
+    {
+      "type": 0,
+      "value": "Envoyer une demande"
+    }
+  ],
+  "your-data-title": [
+    {
+      "type": 0,
+      "value": "Vos données"
     }
   ]
 }

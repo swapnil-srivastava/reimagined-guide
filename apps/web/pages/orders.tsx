@@ -126,6 +126,18 @@ function OrderCard({ order }: { order: OrderRow }) {
         <span className={STATUS_PILL}>{statusLabel(intl, order.status)}</span>
       </header>
       <OrderItems order={order} />
+      {order.status.toLowerCase() !== "refunded" && (
+        <Link
+          href={{ pathname: "/withdraw", query: { order: orderNumber(order) } }}
+          className="mt-3 inline-flex min-h-[44px] items-center text-sm underline underline-offset-4 hover:no-underline"
+        >
+          <FormattedMessage
+            id="withdraw-title"
+            description="Withdrawal function: page title, footer button and link on an order. The law asks for this wording; German: Vertrag widerrufen"
+            defaultMessage="Withdraw from contract"
+          />
+        </Link>
+      )}
     </article>
   );
 }

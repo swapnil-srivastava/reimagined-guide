@@ -61,7 +61,7 @@ test("every link on a legal page leads to a page or file of the site", () => {
   for (const source of Object.values(pages)) {
     for (const lang of LANGS) {
       const text = JSON.stringify(source(lang, readBusiness(lang, env)));
-      for (const [, path] of text.matchAll(/\]\((\/[^)]+)\)/g)) {
+      for (const [, path] of text.matchAll(/\]\((\/[^)#]+)(?:#[^)]*)?\)/g)) {
         assert.ok([`pages${path}.tsx`, `pages${path}/index.tsx`, `public${path}`].some((f) => existsSync(f)), path);
       }
     }

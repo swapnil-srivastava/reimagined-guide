@@ -2549,6 +2549,94 @@
       "value": "."
     }
   ],
+  "legal-request-email": [
+    {
+      "type": 0,
+      "value": "Ihre E-Mail-Adresse"
+    }
+  ],
+  "legal-request-email-hint": [
+    {
+      "type": 0,
+      "value": "Dorthin senden wir die Bestätigung."
+    }
+  ],
+  "legal-request-error-email": [
+    {
+      "type": 0,
+      "value": "Bitte prüfen Sie die E-Mail-Adresse."
+    }
+  ],
+  "legal-request-error-failed": [
+    {
+      "type": 0,
+      "value": "Das ist nicht bei uns angekommen. Bitte versuchen Sie es noch einmal oder schreiben Sie uns an die Adresse im Impressum."
+    }
+  ],
+  "legal-request-error-limit": [
+    {
+      "type": 0,
+      "value": "Zu viele Versuche. Bitte warten Sie zehn Minuten oder schreiben Sie uns an die Adresse im Impressum."
+    }
+  ],
+  "legal-request-error-message": [
+    {
+      "type": 0,
+      "value": "Ihre Nachricht ist zu lang."
+    }
+  ],
+  "legal-request-error-name": [
+    {
+      "type": 0,
+      "value": "Bitte geben Sie Ihren Namen ein."
+    }
+  ],
+  "legal-request-error-order": [
+    {
+      "type": 0,
+      "value": "Bitte geben Sie Ihre Bestellnummer ein, oder was Sie wann gekauft haben."
+    }
+  ],
+  "legal-request-message": [
+    {
+      "type": 0,
+      "value": "Nachricht (freiwillig)"
+    }
+  ],
+  "legal-request-name": [
+    {
+      "type": 0,
+      "value": "Ihr Name"
+    }
+  ],
+  "legal-request-no-receipt": [
+    {
+      "type": 0,
+      "value": "Wir konnten die Bestätigung nicht an "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": " senden. Bitte machen Sie einen Screenshot dieser Seite und schreiben Sie uns an die Adresse im Impressum."
+    }
+  ],
+  "legal-request-receipt": [
+    {
+      "type": 0,
+      "value": "Eine Bestätigung ist unterwegs an "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "links-digital-downloads-buy": [
     {
       "type": 0,
@@ -3057,6 +3145,56 @@
     {
       "type": 0,
       "value": "Was ist enthalten"
+    }
+  ],
+  "privacy-request-access": [
+    {
+      "type": 0,
+      "value": "Kopie meiner Daten senden"
+    }
+  ],
+  "privacy-request-correction": [
+    {
+      "type": 0,
+      "value": "Meine Daten berichtigen"
+    }
+  ],
+  "privacy-request-deletion": [
+    {
+      "type": 0,
+      "value": "Meine Daten löschen"
+    }
+  ],
+  "privacy-request-done": [
+    {
+      "type": 0,
+      "value": "Ihre Anfrage ist am "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    },
+    {
+      "type": 0,
+      "value": " bei uns eingegangen. Wir antworten innerhalb eines Monats."
+    }
+  ],
+  "privacy-request-kind": [
+    {
+      "type": 0,
+      "value": "Was möchten Sie?"
+    }
+  ],
+  "privacy-request-objection": [
+    {
+      "type": 0,
+      "value": "Nutzung meiner Daten einschränken oder widersprechen"
+    }
+  ],
+  "privacy-request-send": [
+    {
+      "type": 0,
+      "value": "Anfrage senden"
     }
   ],
   "privacy-settings-intro": [
@@ -4267,6 +4405,178 @@
     {
       "type": 0,
       "value": "Anonymer Benutzer"
+    }
+  ],
+  "withdraw-confirm": [
+    {
+      "type": 0,
+      "value": "Widerruf bestätigen"
+    }
+  ],
+  "withdraw-done": [
+    {
+      "type": 0,
+      "value": "Ihr Widerruf ist am "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    },
+    {
+      "type": 0,
+      "value": " bei uns eingegangen."
+    }
+  ],
+  "withdraw-intro": [
+    {
+      "type": 0,
+      "value": "Mit diesem Formular können Sie eine Bestellung widerrufen. Einen Grund müssen Sie nicht angeben. Wann das gilt und wie es weitergeht, steht in der "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "Widerrufsbelehrung"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "withdraw-order": [
+    {
+      "type": 0,
+      "value": "Bestellnummer, oder was Sie wann gekauft haben"
+    }
+  ],
+  "withdraw-order-hint": [
+    {
+      "type": 0,
+      "value": "Wenn Sie nur einen Teil der Bestellung widerrufen möchten, nennen Sie die Produkte."
+    }
+  ],
+  "withdraw-title": [
+    {
+      "type": 0,
+      "value": "Vertrag widerrufen"
+    }
+  ],
+  "your-data-delete-busy": [
+    {
+      "type": 0,
+      "value": "Wird gelöscht…"
+    }
+  ],
+  "your-data-delete-button": [
+    {
+      "type": 0,
+      "value": "Mein Konto löschen"
+    }
+  ],
+  "your-data-delete-confirm": [
+    {
+      "type": 0,
+      "value": "Mir ist klar, dass sich das nicht rückgängig machen lässt."
+    }
+  ],
+  "your-data-delete-guest": [
+    {
+      "type": 0,
+      "value": "Sie nutzen ein Gastkonto. Es wird zusammen mit Ihren gespeicherten Adressen und Favoriten gelöscht."
+    }
+  ],
+  "your-data-delete-kept": [
+    {
+      "type": 0,
+      "value": "Bestellungen mit ihren Downloads und gebuchten Gesprächen behalten wir für die in der Datenschutzerklärung genannten Fristen, vor allem weil das Steuerrecht es verlangt. Sie sind dann mit keinem Konto mehr verknüpft und erscheinen nicht mehr unter „Meine Bestellungen“. Laden Sie Ihre Daten deshalb vorher herunter."
+    }
+  ],
+  "your-data-delete-text": [
+    {
+      "type": 0,
+      "value": "Gelöscht werden Ihr Profil, Ihre Adressen, Ihr Warenkorb, Ihre Favoriten, Beiträge und Reaktionen, Ihre Newsletter-Anmeldung und Ihre Antworten auf Einladungen."
+    }
+  ],
+  "your-data-delete-title": [
+    {
+      "type": 0,
+      "value": "Konto löschen"
+    }
+  ],
+  "your-data-error-admin": [
+    {
+      "type": 0,
+      "value": "Admin-Konten können hier nicht gelöscht werden."
+    }
+  ],
+  "your-data-error-failed": [
+    {
+      "type": 0,
+      "value": "Das hat nicht geklappt, und es wurde nichts geändert. Bitte versuchen Sie es noch einmal oder nutzen Sie das Formular unten."
+    }
+  ],
+  "your-data-error-limit": [
+    {
+      "type": 0,
+      "value": "Zu viele Versuche. Bitte warten Sie zehn Minuten."
+    }
+  ],
+  "your-data-error-patient": [
+    {
+      "type": 0,
+      "value": "Zu Ihrem Konto gibt es Patientenunterlagen, die wir aufbewahren müssen. Bitte nutzen Sie das Formular unten, dann klären wir das mit Ihnen."
+    }
+  ],
+  "your-data-error-signed-out": [
+    {
+      "type": 0,
+      "value": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an."
+    }
+  ],
+  "your-data-export-busy": [
+    {
+      "type": 0,
+      "value": "Wird vorbereitet…"
+    }
+  ],
+  "your-data-export-button": [
+    {
+      "type": 0,
+      "value": "Meine Daten herunterladen"
+    }
+  ],
+  "your-data-export-text": [
+    {
+      "type": 0,
+      "value": "Eine Datei mit allem, was zu Ihrem Konto gespeichert ist: Profil, Adressen, Bestellungen, Termine, Favoriten und Beiträge."
+    }
+  ],
+  "your-data-export-title": [
+    {
+      "type": 0,
+      "value": "Ihre Daten herunterladen"
+    }
+  ],
+  "your-data-request-text": [
+    {
+      "type": 0,
+      "value": "Zum Beispiel, wenn Sie ohne Konto bestellt oder auf eine Einladung geantwortet haben."
+    }
+  ],
+  "your-data-request-title": [
+    {
+      "type": 0,
+      "value": "Anfrage senden"
+    }
+  ],
+  "your-data-title": [
+    {
+      "type": 0,
+      "value": "Ihre Daten"
     }
   ]
 }

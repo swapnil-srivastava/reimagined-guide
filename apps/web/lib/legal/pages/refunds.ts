@@ -19,7 +19,7 @@ export const refunds: LegalPageSource = (lang, b) =>
           { heading: "Pakete", body: ["Sie können innerhalb von 14 Tagen nach Vertragsschluss widerrufen. Haben wir auf Ihren Wunsch schon begonnen, zahlen Sie nur den bereits erbrachten Teil."] },
           {
             heading: "So geht es",
-            body: [{ list: [`Schreiben Sie an ${b.email} und nennen Sie Ihre Bestellnummer.`, "Bei Waren: Senden Sie sie innerhalb von 14 Tagen nach Ihrer Nachricht zurück.", "Wir erstatten spätestens 14 Tage nach Eingang Ihres Widerrufs auf demselben Zahlungsweg. Bei Waren dürfen wir warten, bis sie zurück sind oder Sie den Versand nachweisen."] }],
+            body: [{ list: [`Nutzen Sie das Formular [Vertrag widerrufen](/withdraw) oder schreiben Sie an ${b.email} und nennen Sie Ihre Bestellnummer.`, "Bei Waren: Senden Sie sie innerhalb von 14 Tagen nach Ihrer Nachricht zurück.", "Wir erstatten spätestens 14 Tage nach Eingang Ihres Widerrufs auf demselben Zahlungsweg. Bei Waren dürfen wir warten, bis sie zurück sind oder Sie den Versand nachweisen."] }],
           },
           { heading: "Beschädigt oder falsch geliefert", body: ["Bitte schreiben Sie uns, am besten mit einem Foto. Wir liefern Ersatz oder erstatten nach den gesetzlichen Regeln und tragen die Kosten."] },
         ],
@@ -35,7 +35,7 @@ export const refunds: LegalPageSource = (lang, b) =>
           { heading: "Packages", body: ["You can withdraw within 14 days of the conclusion of the contract. If we have already started at your request, you pay only for the part already provided."] },
           {
             heading: "How to do it",
-            body: [{ list: [`Write to ${b.email} and include your order number.`, "For goods: send them back within 14 days of your message.", "We refund you at the latest 14 days after receiving your withdrawal, using the same payment method. For goods we may wait until they are back or you prove you sent them."] }],
+            body: [{ list: [`Use the form [Withdraw from contract](/withdraw), or write to ${b.email} and include your order number.`, "For goods: send them back within 14 days of your message.", "We refund you at the latest 14 days after receiving your withdrawal, using the same payment method. For goods we may wait until they are back or you prove you sent them."] }],
           },
           { heading: "Damaged or wrong delivery", body: ["Please write to us, ideally with a photo. We replace the item or refund you under the statutory rules and bear the costs."] },
         ],

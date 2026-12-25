@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
+import { defineMessage, defineMessages, FormattedMessage, useIntl } from 'react-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeart, faGlobe, faCog } from '@fortawesome/free-solid-svg-icons';
 
@@ -17,6 +17,12 @@ const labels = defineMessages({
   withdrawal: { id: 'footer.withdrawal', description: 'Footer link to the right of withdrawal', defaultMessage: 'Right of withdrawal' },
   refunds: { id: 'footer.refunds', description: 'Footer link to refunds and cancellation', defaultMessage: 'Refunds' },
   credits: { id: 'footer.credits', description: 'Footer link to licences and credits', defaultMessage: 'Licences' },
+});
+
+const withdrawLabel = defineMessage({
+  id: 'withdraw-title',
+  description: 'Withdrawal function: page title, footer button and link on an order. The law asks for this wording; German: Vertrag widerrufen',
+  defaultMessage: 'Withdraw from contract',
 });
 
 const legalLinks = [
@@ -43,6 +49,10 @@ export default function Footer() {
               {intl.formatMessage(label)}
             </Link>
           ))}
+          {/* The law (§ 356a BGB) wants this one to stand out and be on every page */}
+          <Link href="/withdraw" prefetch={false} className={`${linkClass} my-1 border border-[var(--text-primary)] px-4`}>
+            {intl.formatMessage(withdrawLabel)}
+          </Link>
         </nav>
         <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
           <nav className="flex flex-wrap items-center justify-center gap-x-6">

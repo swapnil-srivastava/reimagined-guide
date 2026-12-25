@@ -1066,6 +1066,42 @@ export type Database = {
         }
         Relationships: []
       }
+      legal_requests: {
+        Row: {
+          id: string
+          kind: string
+          name: string
+          email: string
+          order_ref: string | null
+          message: string | null
+          locale: string | null
+          received_at: string
+          handled_at: string | null
+        }
+        Insert: {
+          id?: string
+          kind: string
+          name: string
+          email: string
+          order_ref?: string | null
+          message?: string | null
+          locale?: string | null
+          received_at?: string
+          handled_at?: string | null
+        }
+        Update: {
+          id?: string
+          kind?: string
+          name?: string
+          email?: string
+          order_ref?: string | null
+          message?: string | null
+          locale?: string | null
+          received_at?: string
+          handled_at?: string | null
+        }
+        Relationships: []
+      }
       saved_carts: {
         Row: {
           user_id: string
@@ -1533,6 +1569,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      export_user_data: {
+        Args: { p_user: string }
+        Returns: Json
+      }
+      delete_user_account: {
+        Args: { p_user: string }
+        Returns: Json
+      }
       save_cart: {
         Args: { p_items: Json }
         Returns: string
