@@ -142,7 +142,7 @@ export default function ProductDetail() {
           description: 'Product added to cart',
           defaultMessage: 'Added to cart!'
         }),
-        { position: 'bottom-center' }
+        { position: 'top-center' }
       );
     } catch (error) {
       toast.error(

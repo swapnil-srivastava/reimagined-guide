@@ -186,11 +186,17 @@ function AwesomeNavBar() {
         }
       />
 
+      {/* Cart on every page; replaces the floating cart button on /products */}
+      <NavBarItem nextrouteurl>
+        <CartLink />
+      </NavBarItem>
+
       {/* user is not signed-in or has not created username */}
       {!profile?.username && (
         <NavBarItem nextrouteurl>
           <Link href={loginHref(router.asPath)}>
-            <div className="w-[calc(2.5rem)] h-[calc(2.5rem)] flex items-center justify-center cursor-pointer rounded-full hover:bg-blog-white hover:bg-opacity-50 transition-colors">
+            {/* Also in the dropdown, so the narrowest phones skip the icon */}
+            <div className="hidden min-[375px]:flex w-[calc(2.5rem)] h-[calc(2.5rem)] items-center justify-center cursor-pointer rounded-full hover:bg-blog-white hover:bg-opacity-50 transition-colors">
               <BasicTooltip title={intl.formatMessage({
                 id: 'nav-login-tooltip',
                 description: 'Login',
@@ -210,7 +216,8 @@ function AwesomeNavBar() {
         <>
             <NavBarItem nextrouteurl>
               <Link href="/admin">
-                <div className="w-[calc(2.5rem)] h-[calc(2.5rem)] flex items-center justify-center cursor-pointer rounded-full hover:bg-blog-white hover:bg-opacity-50 transition-colors">
+                {/* On phones this is in the dropdown, to make room for the cart */}
+                <div className="hidden md:flex w-[calc(2.5rem)] h-[calc(2.5rem)] items-center justify-center cursor-pointer rounded-full hover:bg-blog-white hover:bg-opacity-50 transition-colors">
                   <BasicTooltip title={intl.formatMessage({
                     id: 'nav-write-post-tooltip',
                     description: 'Write a post',
@@ -265,7 +272,7 @@ function AwesomeNavBar() {
           {profile?.username && (
             <NavBarItem nextrouteurl>
               <BasicTooltip title={profile?.full_name} placement="bottom">
-                <div className="w-[calc(2.5rem)] h-[calc(2.5rem)] rounded-full cursor-pointer flex items-center justify-center overflow-hidden border-2 border-gray-400 hover:border-gray-500 transition-colors">
+                <div className="hidden min-[375px]:flex w-[calc(2.5rem)] h-[calc(2.5rem)] rounded-full cursor-pointer items-center justify-center overflow-hidden border-2 border-gray-400 hover:border-gray-500 transition-colors">
                   <Link href={`/${profile?.username}`} legacyBehavior>
                     {profile?.avatar_url ? (
                       <Image
@@ -301,6 +308,44 @@ function AwesomeNavBar() {
   );
 }
 
+function CartLink() {
+  const intl = useIntl();
+  const cartItems = useSelector((state: RootState) => state.cart?.cartItems) ?? [];
+  // Units, the same number the cart page shows
+  const count = cartItems.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+  const label = intl.formatMessage(
+    {
+      id: "floating-cart-tooltip",
+      description: "View cart tooltip",
+      defaultMessage: "View Cart ({count} {count, plural, one {item} other {items}})",
+    },
+    { count }
+  );
+
+  return (
+    <BasicTooltip title={label} placement="bottom">
+      <Link
+        href="/cart"
+        aria-label={label}
+        className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-blog-white hover:bg-opacity-50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--text-primary)]"
+      >
+        <RoundButton>
+          <FontAwesomeIcon icon={faShoppingCart} size="lg" />
+        </RoundButton>
+        {count > 0 && (
+          <span
+            data-testid="nav-cart-count"
+            aria-hidden="true"
+            className="absolute -top-0.5 -right-0.5 min-w-[1.25rem] h-5 px-1 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs leading-5 text-center font-poppins"
+          >
+            {count > 99 ? "99+" : count}
+          </span>
+        )}
+      </Link>
+    </BasicTooltip>
+  );
+}
+
 interface NavBarProps {
   children: React.ReactNode;
   logoSrc: string;
@@ -321,7 +366,7 @@ function NavBar({ children, logoSrc }: NavBarProps) {
           "
     >
       {/* Dynamic logo based on theme with randomizer */}
-      <div className="basis-1/2 md:basis-1/3 flex items-center md:text-2xl m-1">
+      <div className="shrink-0 w-12 md:w-auto md:basis-1/3 flex items-center md:text-2xl md:m-1">
         <Link href="/" legacyBehavior>
           <Image
             width={75}
@@ -332,7 +377,7 @@ function NavBar({ children, logoSrc }: NavBarProps) {
           />
         </Link>
       </div>
-      <ul className="w-full h-full flex justify-end items-center">
+      <ul className="flex-1 min-w-0 h-full flex justify-end items-center">
         {children}
       </ul>
     </nav>
@@ -438,6 +483,21 @@ function DropdownMenu({ closeDropdown }: { closeDropdown?: () => void }) {
                 />
               </div>
             </DropdownItem>
+          )}
+
+          {profile?.username && (
+            <div className="md:hidden">
+              <DropdownItem
+                leftIcon={<FontAwesomeIcon icon={faPencil} size="lg" />}
+                onClick={() => router.push('/admin')}
+              >
+                <FormattedMessage
+                  id="nav-write-post-tooltip"
+                  description="Write a post"
+                  defaultMessage="Write a post"
+                />
+              </DropdownItem>
+            </div>
           )}
 
           {profile?.id && (
@@ -654,7 +714,7 @@ function NavBarItem({ nextrouteurl, children, ...props }) {
   return (
     <li className="flex items-center h-full" ref={dropdownRef}>
       <div
-        className="h-full flex items-center justify-center px-1"
+        className="h-full flex items-center justify-center md:px-1"
       >
         {nextrouteurl && children}
         {!nextrouteurl && (

@@ -101,7 +101,7 @@ export default function HeartButton({ product }: HeartButtonProps) {
             defaultMessage: "Removed from favorites"
           }),
           { 
-            position: 'bottom-center',
+            position: 'top-center',
             duration: 2000 
           }
         );
@@ -124,7 +124,7 @@ export default function HeartButton({ product }: HeartButtonProps) {
             defaultMessage: "Added to favorites"
           }),
           { 
-            position: 'bottom-center',
+            position: 'top-center',
             duration: 2000 
           }
         );
