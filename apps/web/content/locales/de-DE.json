@@ -400,10 +400,6 @@
   "pricing-up-to-10-pages": "Bis zu 10 Seiten",
   "pricing-up-to-5-pages": "Bis zu 5 Seiten",
   "pricing-whats-included": "Was ist enthalten",
-  "privacy-policy-overview-text": "Diese Datenschutz- und Cookie-Richtlinie erklärt, wie wir Ihre Informationen sammeln, verwenden und schützen, wenn Sie unsere Website besuchen. Wir verpflichten uns, die Privatsphäre und Sicherheit Ihrer Daten zu gewährleisten.",
-  "privacy-policy-overview-title": "Überblick",
-  "privacy-policy-title": "Datenschutz- und Cookie-Richtlinie",
-  "privacy.back_to_home": "Zurück zur Startseite",
   "product-card-add-to-cart": "In den Warenkorb",
   "product-card-add-to-cart-error": "Fehler beim Hinzufügen zum Warenkorb. Bitte versuchen Sie es erneut.",
   "product-card-added": "Hinzugefügt!",
@@ -601,6 +597,11 @@
   "external-media-always": "Externe Medien immer erlauben",
   "privacy-settings-title": "Datenschutz-Einstellungen",
   "privacy-settings-intro": "Wähle, was diese Website laden darf. Deine Auswahl wird ein Jahr lang in diesem Browser gespeichert.",
-  "privacy.media_title": "Externe Medien",
-  "privacy.media_body": "Inhalte von Giphy und Spotify werden nur geladen, wenn du es erlaubst. Diese Anbieter erhalten dann deine IP-Adresse und können eigene Cookies setzen. Deine Auswahl wird unter dem Namen „consent“ ein Jahr lang in diesem Browser gespeichert. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die du jederzeit widerrufen kannst."
+  "footer.cookies": "Cookies",
+  "footer.credits": "Lizenzen",
+  "footer.impressum": "Impressum",
+  "footer.legal-nav": "Rechtliches",
+  "footer.refunds": "Erstattung",
+  "footer.terms": "AGB",
+  "footer.withdrawal": "Widerrufsrecht"
 }

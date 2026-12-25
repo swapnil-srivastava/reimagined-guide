@@ -1821,6 +1821,30 @@
       "value": "von Swapnil Srivastava"
     }
   ],
+  "footer.cookies": [
+    {
+      "type": 0,
+      "value": "Cookies"
+    }
+  ],
+  "footer.credits": [
+    {
+      "type": 0,
+      "value": "Lizenzen"
+    }
+  ],
+  "footer.impressum": [
+    {
+      "type": 0,
+      "value": "Impressum"
+    }
+  ],
+  "footer.legal-nav": [
+    {
+      "type": 0,
+      "value": "Rechtliches"
+    }
+  ],
   "footer.preferences": [
     {
       "type": 0,
@@ -1833,6 +1857,12 @@
       "value": "Datenschutz"
     }
   ],
+  "footer.refunds": [
+    {
+      "type": 0,
+      "value": "Erstattung"
+    }
+  ],
   "footer.rights": [
     {
       "type": 0,
@@ -1843,6 +1873,18 @@
     {
       "type": 0,
       "value": "Tech"
+    }
+  ],
+  "footer.terms": [
+    {
+      "type": 0,
+      "value": "AGB"
+    }
+  ],
+  "footer.withdrawal": [
+    {
+      "type": 0,
+      "value": "Widerrufsrecht"
     }
   ],
   "heart-button-add-to-favorites": [
@@ -2751,24 +2793,6 @@
       "value": "Was ist enthalten"
     }
   ],
-  "privacy-policy-overview-text": [
-    {
-      "type": 0,
-      "value": "Diese Datenschutz- und Cookie-Richtlinie erklärt, wie wir Ihre Informationen sammeln, verwenden und schützen, wenn Sie unsere Website besuchen. Wir verpflichten uns, die Privatsphäre und Sicherheit Ihrer Daten zu gewährleisten."
-    }
-  ],
-  "privacy-policy-overview-title": [
-    {
-      "type": 0,
-      "value": "Überblick"
-    }
-  ],
-  "privacy-policy-title": [
-    {
-      "type": 0,
-      "value": "Datenschutz- und Cookie-Richtlinie"
-    }
-  ],
   "privacy-settings-intro": [
     {
       "type": 0,
@@ -2779,24 +2803,6 @@
     {
       "type": 0,
       "value": "Datenschutz-Einstellungen"
-    }
-  ],
-  "privacy.back_to_home": [
-    {
-      "type": 0,
-      "value": "Zurück zur Startseite"
-    }
-  ],
-  "privacy.media_body": [
-    {
-      "type": 0,
-      "value": "Inhalte von Giphy und Spotify werden nur geladen, wenn du es erlaubst. Diese Anbieter erhalten dann deine IP-Adresse und können eigene Cookies setzen. Deine Auswahl wird unter dem Namen „consent“ ein Jahr lang in diesem Browser gespeichert. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die du jederzeit widerrufen kannst."
-    }
-  ],
-  "privacy.media_title": [
-    {
-      "type": 0,
-      "value": "Externe Medien"
     }
   ],
   "product-card-add-to-cart": [

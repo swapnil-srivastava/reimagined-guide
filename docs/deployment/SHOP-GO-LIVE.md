@@ -41,6 +41,9 @@ IHK membership normally follows from the trade registration.
 | Stripe | `/api/webhook` | `checkout.session.completed`, `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed` | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` |
 | PayPal | `/api/paypal-webhook` | `PAYMENT.CAPTURE.REFUNDED`, `CUSTOMER.DISPUTE.CREATED`, `CUSTOMER.DISPUTE.RESOLVED` | `NEXT_PUBLIC_PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_WEBHOOK_ID`, `PAYPAL_MODE=live` |
 
+Set `LEGAL_NAME`, `LEGAL_ADDRESS`, `LEGAL_EMAIL` and `LEGAL_PHONE` in Vercel too, for the legal
+pages (`LEGAL_TAX_ID` is optional), then redeploy. A page with details missing says it is a draft.
+
 Leave `NEXT_PUBLIC_SHOP_VAT` unset while the small-business rule applies.
 
 ## 3. Test with real payments

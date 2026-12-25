@@ -36,9 +36,9 @@ async function visitor() {
 
 test("before a choice: no outside requests, nothing saved, banner returns", async () => {
   const v = await visitor();
-  for (const path of ["/", "/links", "/play", "/cancel", "/does-not-exist", "/privacy-policy"]) {
+  for (const path of ["/", "/links", "/play", "/cancel", "/does-not-exist", "/privacy-policy", "/impressum", "/withdrawal"]) {
     await v.open(path);
-    assert.ok(await v.banner.isVisible(), `banner on ${path}`);
+    await v.banner.waitFor({ timeout: 10000 }).catch(() => assert.fail(`no banner on ${path}`));
   }
   await v.page.getByRole("button", { name: "Manage Cookie Preferences" }).click();
   assert.ok(!(await v.banner.isVisible()), "closed without a choice");
@@ -46,7 +46,7 @@ test("before a choice: no outside requests, nothing saved, banner returns", asyn
   assert.equal(await v.saved(), null);
   assert.equal(await v.page.evaluate(() => localStorage.getItem("cookie_consent")), null);
   await v.open("/play");
-  assert.ok(await v.banner.isVisible());
+  await v.banner.waitFor({ timeout: 10000 });
   await v.context.close();
 });
 
