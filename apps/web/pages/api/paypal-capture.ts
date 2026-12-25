@@ -1,6 +1,7 @@
 // pages/api/paypal-capture.ts
 import type { NextApiRequest, NextApiResponse } from 'next';
 import paypal from '@paypal/checkout-server-sdk';
+import { billingCountryRefused, DOWNLOAD_COUNTRY_MESSAGE } from '../../lib/downloadCountries';
 import { grantOrderDownloads } from '../../lib/server/downloads';
 import { supaServerClient } from '../../supa-server-client';
 import { soldOutLines, stockShortfalls, type StockRow } from '../../lib/server/paymentHoldText';
@@ -65,6 +66,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const orderUnit = orderResult.purchase_units?.[0];
     const userId: string = orderUnit?.custom_id || '';
     const paidItems: any[] = orderUnit?.items || [];
+    const billingCountry: string | null = orderResult.payer?.address?.country_code || null;
 
     // Only the buyer who created the order may capture it
     if (userId) {
@@ -80,8 +82,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (supaServerClient && paidItems.length > 0) {
       const wanted = paidItems.map((item: any) => ({ product_id: (item?.sku as string) || null, quantity: parseInt(item?.quantity, 10) || 0 }));
       const ids = wanted.map((item) => item.product_id).filter((id): id is string => Boolean(id));
-      const { data: stockRows, error: stockError } = await supaServerClient.from('products').select('id, name, stock').in('id', ids);
+      const { data: stockRows, error: stockError } = await supaServerClient.from('products').select('id, name, stock, kind').in('id', ids);
       if (!stockError) {
+        // A download bought with a PayPal account from a country we don't sell
+        // downloads to: stop before any money moves
+        if (billingCountryRefused(billingCountry) && (stockRows ?? []).some((row) => row.kind === 'digital')) {
+          return res.status(409).json({ message: `${DOWNLOAD_COUNTRY_MESSAGE} You have not been charged.` });
+        }
         const short = stockShortfalls(wanted, (stockRows ?? []) as StockRow[]);
         if (short.length > 0) {
           return res.status(409).json({
@@ -168,6 +175,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           metadata: {
             customer_email: payerEmail || null,
             paypal_order_id: orderId,
+            ...(billingCountry ? { billing_country: billingCountry } : {}),
             ...(savedAddress ? { shipping_address: savedAddress } : {}),
             ...(discount > 0 ? { discount, ...(promoCode ? { promo_code: promoCode } : {}) } : {}),
           },

@@ -2,6 +2,7 @@ import Stripe from "stripe";
 import { supaServerClient } from "../../supa-server-client";
 import { ADMIN_EMAIL, SITE_URL, escapeHtml, sendMail } from "./mailer";
 import { emailLayout, paragraph } from "./emailLayout";
+import { DOWNLOAD_COUNTRY_MESSAGE } from "../downloadCountries";
 import { soldOutLines, type HeldShortfall } from "./paymentHoldText";
 
 // Card payments for shop carts are only reserved at checkout (Stripe manual
@@ -40,6 +41,15 @@ export const stripeHold: PaymentHold = {
   },
 };
 
+/** country: a download paid with a card from a country we don't sell downloads to */
+export type ReleaseReason = "sold_out" | "capture_failed" | "country";
+
+const ADMIN_REASON: Record<ReleaseReason, { subject: string; because: string }> = {
+  sold_out: { subject: "sold out", because: "stock ran out while the buyer paid" },
+  capture_failed: { subject: "payment not taken", because: "Stripe would not take the reserved payment" },
+  country: { subject: "country not served", because: "the card is from a country where downloads are not sold" },
+};
+
 /**
  * The order was saved and its stock lowered, but something was short (or the
  * capture failed): release the payment, put the stock back (mark_order_refunded
@@ -52,7 +62,7 @@ export async function releaseHeldOrder(options: {
   orderNumber: string;
   customerEmail: string | null;
   shortfalls: HeldShortfall[];
-  reason: "sold_out" | "capture_failed";
+  reason: ReleaseReason;
 }): Promise<void> {
   const { hold, paymentRef, orderId, orderNumber, customerEmail, shortfalls, reason } = options;
   let released = true;
@@ -85,7 +95,7 @@ export async function releaseHeldOrder(options: {
       (reason === "sold_out"
         ? paragraph("Sorry, while you were paying, the last of these sold out:") +
           paragraph(items.map((line) => escapeHtml(line)).join("<br>"))
-        : paragraph("Sorry, we couldn't complete your payment.")) +
+        : paragraph(reason === "country" ? `Sorry, we couldn't complete your order. ${DOWNLOAD_COUNTRY_MESSAGE}` : "Sorry, we couldn't complete your payment.")) +
       paragraph(
         released
           ? "We have cancelled your order and released the amount reserved on your card, so you have not been charged. Depending on your bank, the reservation can take a few days to disappear from your statement."
@@ -100,9 +110,7 @@ export async function releaseHeldOrder(options: {
   }
 
   const adminLines = [
-    reason === "sold_out"
-      ? `Order ${orderNumber} was cancelled because stock ran out while the buyer paid.`
-      : `Order ${orderNumber} was cancelled because Stripe would not take the reserved payment.`,
+    `Order ${orderNumber} was cancelled because ${ADMIN_REASON[reason].because}.`,
     ...items,
     released
       ? "The card reservation was released, so the buyer was not charged. Stock was put back."
@@ -110,7 +118,7 @@ export async function releaseHeldOrder(options: {
   ];
   await sendMail(
     ADMIN_EMAIL,
-    `Order ${orderNumber} cancelled: ${reason === "sold_out" ? "sold out" : "payment not taken"}`,
+    `Order ${orderNumber} cancelled: ${ADMIN_REASON[reason].subject}`,
     emailLayout({
       preheader: adminLines[0],
       title: "Order cancelled",

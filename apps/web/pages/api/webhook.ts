@@ -20,12 +20,13 @@ import {
   StockShortfall,
 } from '../../lib/server/stock';
 import { handleChargeRefunded } from '../../lib/server/refunds';
-import { releaseHeldOrder, stripeHold } from '../../lib/server/paymentHold';
+import { releaseHeldOrder, stripeHold, type ReleaseReason } from '../../lib/server/paymentHold';
 import { orderNumber } from '../../lib/orders';
 import { handleStripeDispute } from '../../lib/server/disputes';
 import { createBookingLink } from '../../lib/server/booking';
 import { escapeHtml } from '../../lib/server/mailer';
 import { SITE_URL } from '../../lib/site';
+import { billingCountryRefused } from '../../lib/downloadCountries';
 import { withGuaranteeNotice, withGuaranteeText } from '../../lib/legal/guarantee';
 import { addressFromMetadata, addressLines, SavedShippingAddress } from '../../lib/shippingAddress';
 
@@ -203,6 +204,10 @@ const handler = async (
         if (sessionMetadata.has_digital === 'true') {
           orderMetadata.has_digital = true;
           orderMetadata.withdrawal_waiver = sessionMetadata.withdrawal_waiver || null;
+          // Where the buyer says they live, and the card's billing country (for tax)
+          if (sessionMetadata.download_country) orderMetadata.download_country = sessionMetadata.download_country;
+          const billingCountry = session.customer_details?.address?.country;
+          if (billingCountry) orderMetadata.billing_country = billingCountry;
         }
         // Where to send the parcel (see /api/checkout), with the buyer's name
         const shippingAddress = addressFromMetadata(sessionMetadata);
@@ -322,8 +327,16 @@ const handler = async (
             }
 
             if (heldPayment) {
-              // Sold out while the buyer paid: release the card, never charge
-              let releaseReason: 'sold_out' | 'capture_failed' | null = stockShortfalls.length > 0 ? 'sold_out' : null;
+              // Sold out while the buyer paid, or a download for a country we
+              // don't sell to: release the card, never charge
+              let releaseReason: ReleaseReason | null = stockShortfalls.length > 0 ? 'sold_out' : null;
+              if (
+                !releaseReason &&
+                sessionMetadata.has_digital === 'true' &&
+                billingCountryRefused(session.customer_details?.address?.country)
+              ) {
+                releaseReason = 'country';
+              }
               if (!releaseReason) {
                 try {
                   await stripeHold.capture(paymentIntentId);

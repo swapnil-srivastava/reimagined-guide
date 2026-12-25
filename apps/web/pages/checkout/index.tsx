@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
+import DownloadCountrySelect from '../../components/DownloadCountrySelect';
 import { parseDeliveryAddress } from '../../lib/shippingAddress';
 import { ADDRESS_ORDER } from '../../lib/address/savedAddresses';
 import { FormattedMessage, useIntl } from "react-intl";
@@ -89,6 +90,9 @@ function Checkout() {
   // Downloads only: nothing is shipped, so no address, delivery method or delivery cost
   const onlyDigital = (cartItems || []).length > 0 && (cartItems || []).every((item) => item.kind === 'digital');
   const waiverMissing = hasDigital && !withdrawalWaiver;
+  // Tax on a download depends on where the buyer lives (lib/downloadCountries.ts)
+  const [downloadCountry, setDownloadCountry] = useState('');
+  const countryMissing = hasDigital && !downloadCountry;
   // Something to ship but no delivery option picked (e.g. typed /checkout, or came
   // straight here): the buyer goes back to the cart; the server refuses it as well
   const deliveryMissing = (cartItems || []).length > 0 && !onlyDigital && !selectedDeliveryId;
@@ -210,6 +214,7 @@ function Checkout() {
           shippingAddress: shippingAddress || undefined,
           promoCode: promo?.code || undefined,
           withdrawalWaiver: hasDigital ? withdrawalWaiver : undefined,
+          downloadCountry: hasDigital ? downloadCountry : undefined,
         }),
       });
 
@@ -513,6 +518,15 @@ function Checkout() {
                   <PriceNote total={promo ? promo.total : totalCost} className="text-sm text-right text-gray-600" />
                 </div>
 
+                {hasDigital && (
+                  <DownloadCountrySelect
+                    value={downloadCountry}
+                    onChange={setDownloadCountry}
+                    className="mb-4 text-sm text-[#0a0a0a]"
+                    selectClassName="border-gray-300 bg-white text-[#0a0a0a]"
+                  />
+                )}
+
                 {/* Withdrawal waiver: only when the cart has a download */}
                 {hasDigital && (
                   <label className="flex items-start gap-3 mb-4 rounded-xl border border-gray-300 bg-gray-50 p-4 text-sm text-[#0a0a0a] font-poppins cursor-pointer">
@@ -553,7 +567,7 @@ function Checkout() {
                   {/* Stripe Payment Button */}
                   <button
                     onClick={handleStripeCheckout}
-                    disabled={isProcessing || !cartItems || cartItems.length === 0 || (showCaptcha && !captchaToken) || waiverMissing || deliveryMissing || addressMissing}
+                    disabled={isProcessing || !cartItems || cartItems.length === 0 || (showCaptcha && !captchaToken) || waiverMissing || countryMissing || deliveryMissing || addressMissing}
                     className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 hover:brightness-110 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed on-accent text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105 disabled:transform-none"
                   >
                     <div className="flex items-center justify-center gap-3">
@@ -604,7 +618,8 @@ function Checkout() {
                     shippingAddress={shippingAddress}
                     promoCode={promo?.code}
                     withdrawalWaiver={hasDigital ? withdrawalWaiver : undefined}
-                    disabled={isProcessing || !cartItems || cartItems.length === 0 || waiverMissing || deliveryMissing || addressMissing}
+                    downloadCountry={hasDigital ? downloadCountry : undefined}
+                    disabled={isProcessing || !cartItems || cartItems.length === 0 || waiverMissing || countryMissing || deliveryMissing || addressMissing}
                     onSuccess={(paypalOrderId) => {
                       // Paid: empty the cart so the same items can't be paid for twice
                       const params = new URLSearchParams({ paypal: paypalOrderId });

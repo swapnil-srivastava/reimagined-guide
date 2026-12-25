@@ -623,5 +623,11 @@
   "address-missing-city": "ville",
   "guarantee-open": "Vos droits au titre de la garantie légale",
   "guarantee-close": "Fermer",
-  "guarantee-alt": "Notice de l'UE sur la garantie légale : les biens vendus dans l'Union européenne bénéficient d'une garantie légale d'au moins deux ans. Si un bien ne correspond pas à la description ou ne fonctionne pas comme prévu, le vendeur doit proposer une réparation ou un remplacement gratuit ou, dans certains cas, une réduction de prix ou un remboursement intégral. Contactez le vendeur dès que possible et présentez une preuve d'achat."
+  "guarantee-alt": "Notice de l'UE sur la garantie légale : les biens vendus dans l'Union européenne bénéficient d'une garantie légale d'au moins deux ans. Si un bien ne correspond pas à la description ou ne fonctionne pas comme prévu, le vendeur doit proposer une réparation ou un remplacement gratuit ou, dans certains cas, une réduction de prix ou un remboursement intégral. Contactez le vendeur dès que possible et présentez une preuve d'achat.",
+  "download-country-label": "Pays où vous habitez",
+  "download-country-choose": "Choisissez votre pays",
+  "download-country-help": "Si votre pays ne figure pas dans la liste, nous ne pouvons pas encore y vendre de téléchargements.",
+  "admin-order-buyer-country": "Pays de l'acheteur",
+  "product-detail-buy-now": "Acheter maintenant",
+  "product-quick-view-buy-now": "Acheter maintenant"
 }

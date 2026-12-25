@@ -609,6 +609,12 @@
       "value": "लिखने के सुझाव"
     }
   ],
+  "admin-order-buyer-country": [
+    {
+      "type": 0,
+      "value": "खरीदार का देश"
+    }
+  ],
   "admin-post-created-success": [
     {
       "type": 0,
@@ -1693,6 +1699,24 @@
     {
       "type": 0,
       "value": "डॉक्टर का नाम"
+    }
+  ],
+  "download-country-choose": [
+    {
+      "type": 0,
+      "value": "अपना देश चुनें"
+    }
+  ],
+  "download-country-help": [
+    {
+      "type": 0,
+      "value": "अगर आपका देश सूची में नहीं है, तो हम वहाँ अभी डाउनलोड नहीं बेच सकते।"
+    }
+  ],
+  "download-country-label": [
+    {
+      "type": 0,
+      "value": "आप किस देश में रहते हैं"
     }
   ],
   "dummylogin-email-label": [
@@ -3121,6 +3145,12 @@
       "value": "उत्पादों पर वापस जाएं"
     }
   ],
+  "product-detail-buy-now": [
+    {
+      "type": 0,
+      "value": "अभी खरीदें"
+    }
+  ],
   "product-detail-fetch-error": [
     {
       "type": 0,
@@ -3239,6 +3269,12 @@
     {
       "type": 0,
       "value": "कार्ट देखें"
+    }
+  ],
+  "product-quick-view-buy-now": [
+    {
+      "type": 0,
+      "value": "अभी खरीदें"
     }
   ],
   "productcard-error-creating-product": [

@@ -1,4 +1,5 @@
 // pages/api/checkout.ts
+import { downloadCountryRefusal } from '../../lib/downloadCountries';
 import { VAT_MODE, isTestKey, paymentTaxNote } from '../../lib/shopMode';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import Stripe from 'stripe';
@@ -33,7 +34,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const { priceId, items, deliveryOptionId, shippingAddress, promoCode, withdrawalWaiver } = req.body || {};
+    const { priceId, items, deliveryOptionId, shippingAddress, promoCode, withdrawalWaiver, downloadCountry } = req.body || {};
 
     // A Buy now from the shop works without signing in, but a token that is
     // sent must be valid, so nobody can attach an order to another account
@@ -73,6 +74,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         if (withdrawalWaiver !== true) {
           return res.status(400).json({ message: WAIVER_REQUIRED_MESSAGE });
         }
+        // Tax on a download depends on where the buyer lives. The webhook
+        // compares this with the card's billing country before taking the money.
+        const refusal = downloadCountryRefusal(downloadCountry);
+        if (refusal) {
+          return res.status(400).json({ message: refusal });
+        }
+        metadata.download_country = downloadCountry;
         metadata.has_digital = 'true';
         metadata.withdrawal_waiver = new Date().toISOString();
       }
@@ -132,6 +140,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       // (shop audit S18). Service packages are charged straight away.
       ...(order_type === 'cart' ? { payment_intent_data: { capture_method: 'manual' as const } } : {}),
       mode: 'payment',
+      ...(metadata.has_digital === 'true' ? { billing_address_collection: 'required' as const } : {}),
       // Codes are made in the Stripe dashboard (Products → Coupons). The
       // webhook saves the discount and code on the order.
       allow_promotion_codes: true,

@@ -609,6 +609,12 @@
       "value": "Schreibtipps"
     }
   ],
+  "admin-order-buyer-country": [
+    {
+      "type": 0,
+      "value": "Land des Käufers"
+    }
+  ],
   "admin-post-created-success": [
     {
       "type": 0,
@@ -1697,6 +1703,24 @@
     {
       "type": 0,
       "value": "Arztname"
+    }
+  ],
+  "download-country-choose": [
+    {
+      "type": 0,
+      "value": "Land auswählen"
+    }
+  ],
+  "download-country-help": [
+    {
+      "type": 0,
+      "value": "Ihr Land steht nicht in der Liste? Dann können wir dort noch keine Downloads verkaufen."
+    }
+  ],
+  "download-country-label": [
+    {
+      "type": 0,
+      "value": "Land, in dem Sie wohnen"
     }
   ],
   "dummylogin-email-label": [
@@ -3129,6 +3153,12 @@
       "value": "Zurück zu Produkten"
     }
   ],
+  "product-detail-buy-now": [
+    {
+      "type": 0,
+      "value": "Jetzt kaufen"
+    }
+  ],
   "product-detail-fetch-error": [
     {
       "type": 0,
@@ -3247,6 +3277,12 @@
     {
       "type": 0,
       "value": "Warenkorb Anzeigen"
+    }
+  ],
+  "product-quick-view-buy-now": [
+    {
+      "type": 0,
+      "value": "Jetzt kaufen"
     }
   ],
   "productcard-error-creating-product": [

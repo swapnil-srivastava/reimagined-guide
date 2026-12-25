@@ -1,3 +1,4 @@
+import DownloadCountrySelect from '../../components/DownloadCountrySelect';
 import PriceNote from '../../components/PriceNote';
 import GuaranteeNotice from '../../components/GuaranteeNotice';
 import { OrderTerms } from '../../components/LegalNotes';
@@ -53,6 +54,8 @@ export default function ProductDetail() {
   const [buying, setBuying] = useState(false);
   // Downloads only: the EU withdrawal waiver, needed for Buy now
   const [waiver, setWaiver] = useState(false);
+  const [country, setCountry] = useState('');
+  const downloadReady = waiver && country !== '';
 
   // Fetch product data
   useEffect(() => {
@@ -172,7 +175,7 @@ export default function ProductDetail() {
     setBuying(true);
     try {
       if (isDigital(product)) {
-        await startCheckout([{ id: product.id, quantity: 1 }], { withdrawalWaiver: waiver });
+        await startCheckout([{ id: product.id, quantity: 1 }], { withdrawalWaiver: waiver, downloadCountry: country });
       } else {
         // Already holding every unit in stock: just open the cart
         const wanted = clampQuantity(quantity, product.stock ?? 0);
@@ -354,6 +357,11 @@ export default function ProductDetail() {
                         {product.licence_text}
                       </p>
                     )}
+                    <DownloadCountrySelect
+                      value={country}
+                      onChange={setCountry}
+                      selectClassName="border-[var(--border-control)] bg-[var(--surface-inset)] text-[var(--text-primary)]"
+                    />
                     <label className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-inset)] p-3 cursor-pointer">
                       <input
                         type="checkbox"
@@ -429,7 +437,7 @@ export default function ProductDetail() {
                   <button type="button" onClick={handleAddToCart} disabled={addingToCart || soldOut} className={`${mainButton} flex-1`}>
                     {soldOut ? stockText : addLabel}
                   </button>
-                  <button type="button" onClick={handleBuyNow} disabled={buying || soldOut || (digital && !waiver)} aria-busy={buying} className={`${outlineButton} flex-1`}>
+                  <button type="button" onClick={handleBuyNow} disabled={buying || soldOut || (digital && !downloadReady)} aria-busy={buying} className={`${outlineButton} flex-1`}>
                     {buyLabel}
                   </button>
                 </div>
@@ -491,7 +499,7 @@ export default function ProductDetail() {
             <button type="button" onClick={handleAddToCart} disabled={addingToCart || soldOut} className={`${mainButton} flex-1`}>
               {soldOut ? stockText : addLabel}
             </button>
-            <button type="button" onClick={handleBuyNow} disabled={buying || soldOut || (digital && !waiver)} aria-busy={buying} className={`${outlineButton} px-4`}>
+            <button type="button" onClick={handleBuyNow} disabled={buying || soldOut || (digital && !downloadReady)} aria-busy={buying} className={`${outlineButton} px-4`}>
               {buyLabel}
             </button>
           </div>

@@ -7,7 +7,7 @@ import { supaClient } from "../../supa-client";
 // token. Resolves once the browser is on its way to Stripe; throws on failure.
 export async function startCheckout(
   items: { id: string | number; quantity: number }[],
-  options: { withdrawalWaiver?: boolean } = {}
+  options: { withdrawalWaiver?: boolean; downloadCountry?: string } = {}
 ): Promise<void> {
   const {
     data: { session },
@@ -15,7 +15,7 @@ export async function startCheckout(
   // A rejected request (e.g. a download without the waiver) throws with the server's message
   const { data } = await axios.post(
     "/api/checkout",
-    { items, ...(options.withdrawalWaiver !== undefined ? { withdrawalWaiver: options.withdrawalWaiver } : {}) },
+    { items, ...options },
     {
       headers: {
         "Content-Type": "application/json",

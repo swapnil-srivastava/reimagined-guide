@@ -53,6 +53,7 @@ const m = defineMessages({
   signedIn: { id: "admin-order-signed-in", description: "Admin order: bought while signed in", defaultMessage: "Signed in" },
   type: { id: "admin-order-type", description: "Admin order: products or package", defaultMessage: "Type" },
   method: { id: "admin-order-method", description: "Admin order: payment method", defaultMessage: "Paid by" },
+  buyerCountry: { id: "admin-order-buyer-country", description: "Admin order: country the buyer of a download lives in, needed for tax", defaultMessage: "Buyer's country" },
   promo: { id: "admin-order-promo", description: "Admin order: promo code and its discount", defaultMessage: "Promo code" },
   reference: { id: "admin-order-reference", description: "Admin order: payment id at Stripe or PayPal", defaultMessage: "Payment reference" },
   openStripe: { id: "admin-order-open-stripe", description: "Admin order: open the payment in Stripe", defaultMessage: "Open in Stripe" },
@@ -207,6 +208,8 @@ function OrderDetail() {
     [intl.formatMessage(m.type), orderTypeLabel(intl, order.order_type)],
     [intl.formatMessage(m.method), paymentMethodLabel(intl, order.payment_method)],
   ];
+  const buyerCountry = metaString(order, "download_country") ?? metaString(order, "billing_country");
+  if (buyerCountry) rows.push([intl.formatMessage(m.buyerCountry), intl.formatDisplayName(buyerCountry, { type: "region" }) ?? buyerCountry]);
   if (discount > 0) rows.push([intl.formatMessage(m.promo), `${code ?? "–"} (−${formatEuro(intl, discount)})`]);
   if (reference) {
     rows.push([

@@ -707,6 +707,12 @@
       "value": "Orders"
     }
   ],
+  "admin-order-buyer-country": [
+    {
+      "type": 0,
+      "value": "Buyer's country"
+    }
+  ],
   "admin-order-call-cancelled-by": [
     {
       "options": {
@@ -5359,6 +5365,24 @@
     {
       "type": 0,
       "value": "Download"
+    }
+  ],
+  "download-country-choose": [
+    {
+      "type": 0,
+      "value": "Choose your country"
+    }
+  ],
+  "download-country-help": [
+    {
+      "type": 0,
+      "value": "If your country isn't listed, we can't sell downloads there yet."
+    }
+  ],
+  "download-country-label": [
+    {
+      "type": 0,
+      "value": "Country you live in"
     }
   ],
   "download-error-no-file": [

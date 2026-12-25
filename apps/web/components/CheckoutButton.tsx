@@ -21,6 +21,8 @@ interface CheckoutButtonProps {
   // price needed). A download also needs the buyer's withdrawal waiver.
   items?: { id: string; quantity: number }[];
   withdrawalWaiver?: boolean;
+  // ... and the country the buyer lives in (lib/downloadCountries.ts)
+  downloadCountry?: string;
   disabled?: boolean;
   text?: string;
 
@@ -32,6 +34,7 @@ const CheckoutButton = ({
   priceId, 
   items,
   withdrawalWaiver,
+  downloadCountry,
   disabled = false,
   text,
   allowAnonymous = true, // Enable anonymous checkout by default for service_package
@@ -132,7 +135,7 @@ const CheckoutButton = ({
 
       const { data: axiosData } = await axios.post(
         "/api/checkout",
-        priceId ? { priceId } : { items, withdrawalWaiver: withdrawalWaiver === true },
+        priceId ? { priceId } : { items, withdrawalWaiver: withdrawalWaiver === true, downloadCountry },
         {
           headers: {
             "Content-Type": "application/json",

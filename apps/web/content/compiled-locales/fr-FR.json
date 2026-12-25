@@ -609,6 +609,12 @@
       "value": "Conseils d'Écriture"
     }
   ],
+  "admin-order-buyer-country": [
+    {
+      "type": 0,
+      "value": "Pays de l'acheteur"
+    }
+  ],
   "admin-post-created-success": [
     {
       "type": 0,
@@ -1697,6 +1703,24 @@
     {
       "type": 0,
       "value": "Nom du docteur"
+    }
+  ],
+  "download-country-choose": [
+    {
+      "type": 0,
+      "value": "Choisissez votre pays"
+    }
+  ],
+  "download-country-help": [
+    {
+      "type": 0,
+      "value": "Si votre pays ne figure pas dans la liste, nous ne pouvons pas encore y vendre de téléchargements."
+    }
+  ],
+  "download-country-label": [
+    {
+      "type": 0,
+      "value": "Pays où vous habitez"
     }
   ],
   "dummylogin-email-label": [
@@ -3125,6 +3149,12 @@
       "value": "Retour aux Produits"
     }
   ],
+  "product-detail-buy-now": [
+    {
+      "type": 0,
+      "value": "Acheter maintenant"
+    }
+  ],
   "product-detail-fetch-error": [
     {
       "type": 0,
@@ -3243,6 +3273,12 @@
     {
       "type": 0,
       "value": "Voir le Panier"
+    }
+  ],
+  "product-quick-view-buy-now": [
+    {
+      "type": 0,
+      "value": "Acheter maintenant"
     }
   ],
   "productcard-error-creating-product": [

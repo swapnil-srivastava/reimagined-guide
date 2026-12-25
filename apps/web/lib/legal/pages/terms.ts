@@ -55,6 +55,7 @@ export const terms: LegalPageSource = (lang, b) =>
           {
             heading: "6. Downloads",
             body: [
+              "Downloads verkaufen wir derzeit nur an Kundinnen und Kunden mit Wohnsitz in der EU, der Schweiz, den USA, Australien und Neuseeland. Stammt Ihr Zahlungsmittel aus einem anderen Land, können wir die Bestellung stornieren; Ihnen wird dann nichts berechnet.",
               "Den Download-Link erhalten Sie per E-Mail. Die mögliche Zahl der Abrufe steht beim Produkt oder in der E-Mail.",
               "Sie erhalten ein einfaches, nicht übertragbares Recht, die Datei privat zu nutzen, soweit beim Produkt nichts anderes steht. Sie dürfen die Datei nicht weiterverkaufen, veröffentlichen oder an Dritte weitergeben.",
             ],
@@ -124,6 +125,7 @@ export const terms: LegalPageSource = (lang, b) =>
           {
             heading: "6. Downloads",
             body: [
+              "We currently sell downloads only to customers who live in the EU, Switzerland, the USA, Australia or New Zealand. If your means of payment is from another country, we may cancel the order; you will then not be charged.",
               "You receive the download link by email. The number of downloads allowed is stated with the product or in the email.",
               "You receive a simple, non-transferable right to use the file privately, unless the product says otherwise. You may not resell the file, publish it or pass it on.",
             ],

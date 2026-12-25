@@ -1,3 +1,4 @@
+import DownloadCountrySelect from '../components/DownloadCountrySelect';
 import PriceNote from '../components/PriceNote';
 import { useEffect, useState } from 'react';
 import Head from 'next/head';
@@ -829,6 +830,8 @@ function DigitalDownloadsCard({ link, products, delayMs }: { link: LinkItem; pro
 function DigitalBuyRow({ product }: { product: DigitalProduct }) {
   const intl = useIntl();
   const [waiver, setWaiver] = useState(false);
+  const [country, setCountry] = useState('');
+  const ready = waiver && country !== '';
   const price = intl.formatNumber(product.price, { style: 'currency', currency: 'EUR' });
   const facts = [product.file_format, formatFileSize(product.file_size_bytes)].filter(Boolean).join(' · ');
   const tickId = `links-waiver-${product.id}`;
@@ -843,6 +846,12 @@ function DigitalBuyRow({ product }: { product: DigitalProduct }) {
       </div>
       <PriceNote className="text-xs text-gray-600" />
       {facts && <p className="text-xs text-gray-600">{facts}</p>}
+      <DownloadCountrySelect
+        value={country}
+        onChange={setCountry}
+        className="text-xs text-gray-700"
+        selectClassName="border-gray-300 bg-white text-gray-900"
+      />
       <label htmlFor={tickId} className="flex items-start gap-2 text-xs text-gray-700 cursor-pointer">
         <input
           id={tickId}
@@ -859,11 +868,12 @@ function DigitalBuyRow({ product }: { product: DigitalProduct }) {
           />
         </span>
       </label>
-      <div className="w-full" onClickCapture={() => waiver && trackLinkClick('digital-downloads-buy')}>
+      <div className="w-full" onClickCapture={() => ready && trackLinkClick('digital-downloads-buy')}>
         <CheckoutButton
           items={[{ id: product.id, quantity: 1 }]}
           withdrawalWaiver={waiver}
-          disabled={!waiver}
+          downloadCountry={country}
+          disabled={!ready}
           text={intl.formatMessage(
             { id: 'links-digital-downloads-buy', description: 'Buy button for a download on the links page', defaultMessage: 'Buy {price}' },
             { price }

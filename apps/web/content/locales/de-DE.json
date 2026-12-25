@@ -623,5 +623,11 @@
   "address-missing-city": "Ort",
   "guarantee-open": "Ihre gesetzlichen Gewährleistungsrechte",
   "guarantee-close": "Schließen",
-  "guarantee-alt": "EU-Mitteilung zur gesetzlichen Gewährleistung: Für Waren, die in der Europäischen Union verkauft werden, gilt eine gesetzliche Gewährleistung von mindestens zwei Jahren. Entsprechen Waren nicht der Beschreibung oder funktionieren sie nicht bestimmungsgemäß, muss der Verkäufer kostenlose Nachbesserung oder Ersatzlieferung anbieten, in bestimmten Fällen eine Preisminderung oder die vollständige Erstattung. Melden Sie das Problem so bald wie möglich dem Verkäufer und legen Sie einen Kaufnachweis vor."
+  "guarantee-alt": "EU-Mitteilung zur gesetzlichen Gewährleistung: Für Waren, die in der Europäischen Union verkauft werden, gilt eine gesetzliche Gewährleistung von mindestens zwei Jahren. Entsprechen Waren nicht der Beschreibung oder funktionieren sie nicht bestimmungsgemäß, muss der Verkäufer kostenlose Nachbesserung oder Ersatzlieferung anbieten, in bestimmten Fällen eine Preisminderung oder die vollständige Erstattung. Melden Sie das Problem so bald wie möglich dem Verkäufer und legen Sie einen Kaufnachweis vor.",
+  "download-country-label": "Land, in dem Sie wohnen",
+  "download-country-choose": "Land auswählen",
+  "download-country-help": "Ihr Land steht nicht in der Liste? Dann können wir dort noch keine Downloads verkaufen.",
+  "admin-order-buyer-country": "Land des Käufers",
+  "product-detail-buy-now": "Jetzt kaufen",
+  "product-quick-view-buy-now": "Jetzt kaufen"
 }
