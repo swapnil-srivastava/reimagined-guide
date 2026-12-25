@@ -29,7 +29,7 @@ export default function AdminProductsCard() {
     supaClient.rpc("is_admin").then(async ({ data }) => {
       if (data !== true) return;
       setIsAdmin(true);
-      const { data: products, error } = await supaClient.from("products").select("stock, low_stock_threshold");
+      const { data: products, error } = await supaClient.from("products").select("stock, low_stock_threshold").eq("hidden", false);
       if (error) {
         // The products migration hasn't been run yet
         console.error("Loading products failed", error);

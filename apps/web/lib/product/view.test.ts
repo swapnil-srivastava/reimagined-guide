@@ -1,7 +1,7 @@
 // Run with: pnpm test:products  (Node's built-in test runner, no extra deps)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clampQuantity, isCloseKey, nextFocusIndex, productStock } from "./view.ts";
+import { absoluteImage, clampQuantity, inShop, isCloseKey, nextFocusIndex, productStock } from "./view.ts";
 
 test("stock: missing, zero or negative stock is out of stock", () => {
   assert.deepEqual(productStock(null), { status: "out", available: 0, percent: 0 });
@@ -53,4 +53,19 @@ test("Tab focus wraps inside the dialog", () => {
   assert.equal(nextFocusIndex(-1, 3, false), 0); // focus outside the dialog: bring it back in
   assert.equal(nextFocusIndex(-1, 3, true), 2);
   assert.equal(nextFocusIndex(0, 0, false), null); // nothing focusable
+});
+
+test("only products marked hidden leave the shop", () => {
+  assert.equal(inShop({ hidden: true }), false);
+  assert.equal(inShop({ hidden: false }), true);
+  // Before the migration there is no such column
+  assert.equal(inShop({}), true);
+});
+
+test("pictures from the public folder get a full address for Stripe", () => {
+  assert.deepEqual(absoluteImage("/shop/mug.webp"), ["https://swapnilsrivastava.eu/shop/mug.webp"]);
+  assert.deepEqual(absoluteImage("https://x.supabase.co/a.png"), ["https://x.supabase.co/a.png"]);
+  assert.deepEqual(absoluteImage("//evil.example/a.png"), []);
+  assert.deepEqual(absoluteImage("mug.png"), []);
+  assert.deepEqual(absoluteImage(null), []);
 });

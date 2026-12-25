@@ -20,6 +20,7 @@ import { RootState } from "../../lib/interfaces/interface";
 // Supabase
 import { supaClient } from "../../supa-client";
 import { filterProducts } from "../../lib/product/listFilter";
+import { inShop } from "../../lib/product/view";
 
 const Products: NextPage = () => {
   const intl = useIntl();
@@ -52,7 +53,7 @@ const Products: NextPage = () => {
         setLoadProducts(true);
         const { data, error } = await supaClient.from('products').select('*');
         if (error) throw error;
-        if (!cancelled) setAllProducts(data || []);
+        if (!cancelled) setAllProducts((data || []).filter(inShop));
       } catch (error) {
         if (!cancelled) {
           toast.error(intl.formatMessage({

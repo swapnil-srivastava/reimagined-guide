@@ -87,8 +87,9 @@ async function getFavorites(userId: string, res: NextApiResponse, req: NextApiRe
     // Use the chosen client to get favorites for the authenticated user
     const { count, error: countError } = await clientToUse
       .from('favorites')
-      .select('*', { count: 'exact', head: true })
-      .eq('user_id', userId);
+      .select('id, products!inner(hidden)', { count: 'exact', head: true })
+      .eq('user_id', userId)
+      .eq('products.hidden', false);
     
     if (countError) {
       console.error('Count error:', countError);
@@ -120,6 +121,7 @@ async function getFavorites(userId: string, res: NextApiResponse, req: NextApiRe
         )
       `)
       .eq('user_id', userId)
+      .eq('products.hidden', false)
       .order(sortBy as string, { ascending: order === 'asc' })
       .range(from, to);
     

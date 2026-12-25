@@ -56,3 +56,8 @@ test("restores with fresh price and stock, and reports what changed", () => {
   assert.deepEqual(cart.gone, ["Poster"]);
   assert.deepEqual(cart.reduced, [{ name: "T-shirt", quantity: 2 }]);
 });
+
+test("a product hidden from the shop leaves the kept cart, by name", () => {
+  const cart = restoreCart([{ id: SHIRT, quantity: 2 }], [{ id: SHIRT, name: "T-shirt", stock: 9, hidden: true }]);
+  assert.deepEqual(cart, { items: [], gone: ["T-shirt"], reduced: [] });
+});

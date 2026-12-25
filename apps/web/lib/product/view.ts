@@ -1,6 +1,19 @@
 // Small pure helpers for the product page and the quick view, kept here so
 // they can be tested without a browser (see view.test.ts).
 
+/** Hidden products (products.hidden) stay out of the shop; past orders keep them */
+export const inShop = (product: { hidden?: boolean | null }): boolean => product.hidden !== true;
+
+/**
+ * Pictures kept in this site's public folder ("/shop/mug.webp") need a full
+ * address before Stripe accepts them. Anything else that isn't https is left out.
+ */
+export function absoluteImage(url: string | null | undefined): string[] {
+  if (!url) return [];
+  if (/^\/(?!\/)/.test(url)) return [`https://swapnilsrivastava.eu${url}`];
+  return /^https?:\/\//i.test(url) ? [url] : [];
+}
+
 export type StockStatus = "in" | "low" | "out";
 
 export interface ProductStock {

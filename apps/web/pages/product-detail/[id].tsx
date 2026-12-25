@@ -16,7 +16,7 @@ import Loader from '../../components/Loader';
 import Metatags from '../../components/Metatags';
 import HeartButton from '../../components/ProductHeartButton';
 import SimpleQuantityComponent from '../../components/SimpleQuantityComponent';
-import { clampQuantity, productStock } from '../../lib/product/view';
+import { clampQuantity, inShop, productStock } from '../../lib/product/view';
 import { formatFileSize, isDigital } from '../../lib/product/digital';
 import { startCheckout } from '../../lib/product/checkout';
 
@@ -68,7 +68,10 @@ export default function ProductDetail() {
           
         if (error) throw error;
         
-        if (data) {
+        // Hidden from the shop: same as a product that doesn't exist
+        if (data && !inShop(data)) {
+          setProduct(null);
+        } else if (data) {
           setProduct(data as PRODUCT);
           
           // Fetch related products (same category or by same creator)
@@ -77,6 +80,7 @@ export default function ProductDetail() {
             .from('products')
             .select('*')
             .neq('id', id)
+            .eq('hidden', false)
             .order('created_at', { ascending: false });
           
           // If we have user_id in the product, filter by that
@@ -94,6 +98,7 @@ export default function ProductDetail() {
               .from('products')
               .select('*')
               .neq('id', id)
+              .eq('hidden', false)
               .limit(4);
               
             if (!otherError && otherProducts) {

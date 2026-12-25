@@ -12,6 +12,7 @@ import {
   priceCart,
 } from '../../lib/server/pricing';
 import { PromoError, findPromo } from '../../lib/server/promo';
+import { absoluteImage } from '../../lib/product/view';
 import { ADDRESS_REQUIRED_MESSAGE, addressToMetadata, parseShippingAddress } from '../../lib/shippingAddress';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
@@ -90,7 +91,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           product_data: {
             name: item.name,
             ...(item.description ? { description: item.description } : {}),
-            images: item.image_url ? [item.image_url] : [],
+            images: absoluteImage(item.image_url),
             // The webhook copies this into order_items.product_id
             metadata: { product_id: item.product_id },
           },

@@ -68,6 +68,7 @@ interface StockedProduct {
   name: string;
   stock?: number | null;
   kind?: string | null;
+  hidden?: boolean | null;
 }
 
 export interface RestoredCart<P> {
@@ -86,7 +87,7 @@ export function restoreCart<P extends StockedProduct>(lines: CartLine[], product
     // Deleted from the shop: there is no name left to show
     if (!product) return;
     const stock = typeof product.stock === "number" ? Math.max(0, Math.floor(product.stock)) : Infinity;
-    if (stock === 0) {
+    if (stock === 0 || product.hidden) {
       result.gone.push(product.name);
       return;
     }
