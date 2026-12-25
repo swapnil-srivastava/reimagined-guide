@@ -1,5 +1,6 @@
 import { supaServerClient } from "../../supa-server-client";
 import { TAX_RATE } from "../library";
+import { inShop } from "../product/view";
 import { DELIVERY_REQUIRED_MESSAGE, deliveryCharge } from "../delivery";
 
 /**
@@ -113,7 +114,7 @@ export async function priceCart(
 
   const { data: products, error } = await supaServerClient
     .from("products")
-    .select("id, name, description, image_url, price, stock, kind")
+    .select("*")
     .in(
       "id",
       requested.map((item) => item.id)
@@ -123,7 +124,7 @@ export async function priceCart(
 
   const items: PricedItem[] = requested.map(({ id, quantity }) => {
     const product = products?.find((p) => p.id === id);
-    if (!product) throw new PricingError("A product in your cart is no longer available");
+    if (!product || !inShop(product)) throw new PricingError("A product in your cart is no longer available");
     const digital = product.kind === "digital";
     // Downloads have a limited number of copies too (stock counts for both)
     if (product.stock < (digital ? 1 : quantity)) {

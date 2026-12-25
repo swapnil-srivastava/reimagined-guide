@@ -67,6 +67,21 @@ const m = defineMessages({
   filter: { id: "products-admin-filter", description: "Products admin: label of the filter chips", defaultMessage: "Show" },
   filterAll: { id: "products-admin-filter-all", description: "Products admin filter: every product", defaultMessage: "All" },
   filterLow: { id: "products-admin-filter-low", description: "Products admin filter: low on stock or sold out", defaultMessage: "Low on stock" },
+  filterHidden: { id: "products-admin-filter-hidden", description: "Products admin filter: products hidden from the shop", defaultMessage: "Hidden" },
+  hidden: { id: "products-admin-hidden", description: "Products admin pill: the product is not shown in the shop", defaultMessage: "Hidden from shop" },
+  visibility: { id: "products-admin-visibility", description: "Products admin: section that shows or hides a product", defaultMessage: "Shop" },
+  visibleHint: {
+    id: "products-admin-visible-hint",
+    description: "Products admin: what hiding a product does",
+    defaultMessage: "Hiding takes the product off the shop, links page and favourites, and nobody can buy it. Past orders, refunds and downloads keep working.",
+  },
+  hiddenHint: {
+    id: "products-admin-hidden-hint",
+    description: "Products admin: the product is hidden now",
+    defaultMessage: "Customers can't see or buy this product. Past orders, refunds and downloads keep working.",
+  },
+  hide: { id: "products-admin-hide", description: "Products admin: hide the product from the shop", defaultMessage: "Hide from shop" },
+  show: { id: "products-admin-show", description: "Products admin: show a hidden product in the shop again", defaultMessage: "Show in shop" },
   none: { id: "products-admin-none", description: "Products admin: no product matches the search or filter", defaultMessage: "No products match." },
   noneLow: { id: "products-admin-none-low", description: "Products admin: nothing is low on stock", defaultMessage: "Nothing is low on stock." },
   soldOut: { id: "products-admin-sold-out", description: "Products admin pill: stock is 0", defaultMessage: "Sold out" },
@@ -118,11 +133,15 @@ interface ProductRow {
   stock: number;
   low_stock_threshold: number;
   image_url: string | null;
+  hidden: boolean;
 }
 
-const PRODUCT_COLUMNS = "id, name, description, price, stock, low_stock_threshold, image_url";
+const PRODUCT_COLUMNS = "id, name, description, price, stock, low_stock_threshold, image_url, hidden";
 
-type Filter = "all" | "low";
+type Filter = "all" | "low" | "hidden";
+
+/** Low on stock only matters for products that are for sale */
+const needsStock = (p: ProductRow) => !p.hidden && isLowStock(p);
 
 const AdminProducts: NextPage = () => {
   const intl = useIntl();
@@ -174,7 +193,7 @@ function ProductsAdmin() {
     return () => window.removeEventListener("beforeunload", warn);
   }, []);
 
-  const filter: Filter = router.query.filter === "low" ? "low" : "all";
+  const filter: Filter = router.query.filter === "low" || router.query.filter === "hidden" ? router.query.filter : "all";
   const setFilter = (next: Filter) =>
     router.replace({ pathname: router.pathname, query: next === "all" ? {} : { filter: next } }, undefined, { shallow: true, scroll: false });
 
@@ -198,15 +217,16 @@ function ProductsAdmin() {
   const removeProduct = (id: string) => setProducts((list) => (list ?? []).filter((p) => p.id !== id));
 
   const lowCount = useMemo(
-    () => (products ?? []).filter(isLowStock).length,
+    () => (products ?? []).filter(needsStock).length,
     [products]
   );
+  const hiddenCount = useMemo(() => (products ?? []).filter((p) => p.hidden).length, [products]);
 
   const shown = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
     const list = (products ?? []).filter(
       (p) =>
-        (filter === "all" || isLowStock(p)) &&
+        (filter === "all" || (filter === "hidden" ? p.hidden : needsStock(p))) &&
         (!needle || p.name.toLocaleLowerCase().includes(needle) || (p.description ?? "").toLocaleLowerCase().includes(needle))
     );
     // Low on stock: the emptiest first
@@ -270,6 +290,7 @@ function ProductsAdmin() {
               options={[
                 { value: "all", label: intl.formatMessage(m.filterAll) },
                 { value: "low", label: `${intl.formatMessage(m.filterLow)} (${lowCount})` },
+                { value: "hidden", label: `${intl.formatMessage(m.filterHidden)} (${hiddenCount})` },
               ]}
             />
           </div>
@@ -396,6 +417,7 @@ function ProductItem({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-sm">
             <span className="tabular-nums">{formatEuro(intl, product.price)}</span>
             <StockPill product={product} />
+            {product.hidden && <Pill tone="muted">{intl.formatMessage(m.hidden)}</Pill>}
           </div>
         </div>
         {!editing && (
@@ -406,7 +428,46 @@ function ProductItem({
       </div>
       {editing && <EditForm product={product} onClose={onClose} onRefresh={onRefresh} onDirty={onDirty} onSaved={onSaved} onGone={onGone} />}
       {editing && <DigitalFilePanel productId={product.id} />}
+      {editing && <VisibilityPanel product={product} onChanged={onRefresh} />}
     </article>
+  );
+}
+
+/** Shows or hides the product at once, apart from the form's unsaved fields */
+function VisibilityPanel({ product, onChanged }: { product: ProductRow; onChanged: (row: ProductRow) => void }) {
+  const intl = useIntl();
+  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
+
+  const toggle = async () => {
+    setBusy(true);
+    setFailure(null);
+    const { data, error } = await supaClient
+      .from("products")
+      .update({ hidden: !product.hidden })
+      .eq("id", product.id)
+      .select("hidden")
+      .maybeSingle();
+    setBusy(false);
+    if (error || !data) {
+      setFailure(error ? intl.formatMessage(m.saveFailed, { error: error.message }) : intl.formatMessage(m.gone));
+      return;
+    }
+    refreshLinksPage();
+    onChanged({ ...product, hidden: data.hidden });
+  };
+
+  return (
+    <fieldset className="mt-4 pt-4 border-t border-[var(--border-subtle)] flex flex-col gap-3 items-start">
+      <legend className="text-sm font-semibold">{intl.formatMessage(m.visibility)}</legend>
+      <p className="text-sm text-[var(--text-muted)]" aria-live="polite">
+        {intl.formatMessage(product.hidden ? m.hiddenHint : m.visibleHint)}
+      </p>
+      <Button onClick={toggle} disabled={busy}>
+        {intl.formatMessage(product.hidden ? m.show : m.hide)}
+      </Button>
+      {failure && <Notice tone="danger">{failure}</Notice>}
+    </fieldset>
   );
 }
 

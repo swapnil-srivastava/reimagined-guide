@@ -1093,6 +1093,7 @@ export type Database = {
           description: string | null
           id: string
           image_url: string | null
+          hidden: boolean
           low_stock_threshold: number
           kind: "physical" | "digital"
           file_format: string | null
@@ -1108,6 +1109,7 @@ export type Database = {
           description?: string | null
           id?: string
           image_url?: string | null
+          hidden?: boolean
           low_stock_threshold?: number
           kind?: "physical" | "digital"
           file_format?: string | null
@@ -1123,6 +1125,7 @@ export type Database = {
           description?: string | null
           id?: string
           image_url?: string | null
+          hidden?: boolean
           low_stock_threshold?: number
           kind?: "physical" | "digital"
           file_format?: string | null

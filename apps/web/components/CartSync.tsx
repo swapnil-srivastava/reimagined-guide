@@ -96,7 +96,7 @@ export default function CartSync() {
     live.current.dispatch(cartRestore(cart.items));
     const { intl } = live.current;
     cart.gone.forEach((name) =>
-      toast(intl.formatMessage({ id: "cart-restored-sold-out", description: "Toast: a product in the kept cart sold out meanwhile", defaultMessage: "{name} sold out, so we took it out of your cart." }, { name }), { icon: "ℹ️", duration: 6000 })
+      toast(intl.formatMessage({ id: "cart-restored-sold-out", description: "Toast: a product in the kept cart sold out or left the shop meanwhile", defaultMessage: "{name} is no longer available, so we took it out of your cart." }, { name }), { icon: "ℹ️", duration: 6000 })
     );
     cart.reduced.forEach(({ name, quantity }) =>
       toast(intl.formatMessage({ id: "cart-restored-reduced", description: "Toast: the kept cart held more than there is in stock", defaultMessage: "Only {quantity} of {name} in stock, so your cart now has {quantity}." }, { name, quantity }), { icon: "ℹ️", duration: 6000 })

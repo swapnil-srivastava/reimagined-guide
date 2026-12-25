@@ -4632,7 +4632,7 @@
     },
     {
       "type": 0,
-      "value": " sold out, so we took it out of your cart."
+      "value": " is no longer available, so we took it out of your cart."
     }
   ],
   "cart-sold-out": [
@@ -7807,6 +7807,12 @@
       "value": "All"
     }
   ],
+  "products-admin-filter-hidden": [
+    {
+      "type": 0,
+      "value": "Hidden"
+    }
+  ],
   "products-admin-filter-low": [
     {
       "type": 0,
@@ -7817,6 +7823,24 @@
     {
       "type": 0,
       "value": "This product no longer exists."
+    }
+  ],
+  "products-admin-hidden": [
+    {
+      "type": 0,
+      "value": "Hidden from shop"
+    }
+  ],
+  "products-admin-hidden-hint": [
+    {
+      "type": 0,
+      "value": "Customers can't see or buy this product. Past orders, refunds and downloads keep working."
+    }
+  ],
+  "products-admin-hide": [
+    {
+      "type": 0,
+      "value": "Hide from shop"
     }
   ],
   "products-admin-in-stock": [
@@ -7951,6 +7975,12 @@
     {
       "type": 0,
       "value": "Search products"
+    }
+  ],
+  "products-admin-show": [
+    {
+      "type": 0,
+      "value": "Show in shop"
     }
   ],
   "products-admin-shown": [
@@ -8104,6 +8134,18 @@
     {
       "type": 0,
       "value": "Products"
+    }
+  ],
+  "products-admin-visibility": [
+    {
+      "type": 0,
+      "value": "Shop"
+    }
+  ],
+  "products-admin-visible-hint": [
+    {
+      "type": 0,
+      "value": "Hiding takes the product off the shop, links page and favourites, and nobody can buy it. Past orders, refunds and downloads keep working."
     }
   ],
   "products-category-label": [
