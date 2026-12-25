@@ -12,6 +12,7 @@ import HCaptcha from '@hcaptcha/react-hcaptcha';
 import HCaptchaWidget from "../components/HCaptchaWidget";
 import { useRouter } from "next/router";
 import { safeReturnPath, rememberReturnPath, takeReturnPath, clearReturnPath } from "../lib/login-redirect";
+import { handOffCartToEmailLink } from "../lib/cart/cartStorage";
 
 // e.g. localhost:3000/enter
 const Enter: NextPage = () => {
@@ -103,6 +104,8 @@ function AuthCard() {
       });
 
       if (error) throw error;
+      // The link opens a new tab, which can't see this tab's cart
+      handOffCartToEmailLink();
 
       toast.success(intl.formatMessage({
         id: "auth-magic-link-sent",
@@ -156,6 +159,7 @@ function AuthCard() {
         if (error) throw error;
         
         if (data.user && !data.session) {
+          handOffCartToEmailLink();
           toast.success(intl.formatMessage({
             id: "auth-check-email-verification",
             description: "Check email for verification",

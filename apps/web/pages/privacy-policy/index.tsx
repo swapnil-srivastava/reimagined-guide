@@ -170,6 +170,22 @@ const PrivacyPolicy: NextPage = () => {
               defaultMessage="When you open an article, we count one view per reader per day. To tell readers apart without cookies, the server combines your IP address with a key that changes every day and stores only the resulting one-way hash. Your IP address is never stored, the hash can't be linked to you or across days, and view records are deleted after 90 days."
             />
           </p>
+
+          <h3 className="text-xl font-semibold mt-6 mb-2 dark:text-blog-white">
+            <FormattedMessage id="privacy.cart_title" defaultMessage="Shopping Cart" />
+          </h3>
+          <p className="mb-4 dark:text-blog-white">
+            <FormattedMessage
+              id="privacy.cart_guest_body"
+              defaultMessage="If you shop without signing in, your cart (product numbers and quantities only) is kept in your own browser tab, and only after you add a product. It is deleted when you close the tab, when you pay, or after 24 hours without a change. If you ask for a sign-in link by email, a copy waits in your browser for up to one hour so the link can bring your cart along. No consent is needed for this, because the cart can't work without it (§ 25(2) no. 2 TDDDG)."
+            />
+          </p>
+          <p className="dark:text-blog-white">
+            <FormattedMessage
+              id="privacy.cart_account_body"
+              defaultMessage="If you are signed in, your cart is saved in your account so you find it on all your devices (Art. 6(1)(b) GDPR). When you sign in, products from your guest cart are added to it. We store product numbers and quantities, use them only to show your cart and never for advertising, and delete them after 90 days without a change or together with your account. The data is stored by our provider Supabase in Frankfurt, Germany."
+            />
+          </p>
         </section>
         
         <div className="mt-8">

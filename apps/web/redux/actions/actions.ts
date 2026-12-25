@@ -51,9 +51,13 @@ export const addToCartProductQuantityInc = (payload: PRODUCT) => ({ type: types.
 // Decrement the Product quantity by 
 export const addToCartProductQuantityDec = (payload: PRODUCT) => ({ type: types.ADD_TO_CART_PRODUCT_QUANTITY_DEC, product: payload });
 
-// Address Create
-// Empties the cart once an order is paid (Stripe leaves the site, which resets it anyway)
+// Empties the cart once an order is paid, or when the customer signs out
 export const cartClear = () => ({ type: types.CART_CLEAR });
+
+// Puts the kept cart back in the page (components/CartSync.tsx); null keeps what is there
+export const cartRestore = (cartItems: ProductWithQuantity[] | null) => ({ type: types.CART_RESTORE, cartItems });
+
+// Address Create
 
 export const addToCartAddressCreate = (payload) => ({ type: types.ADD_TO_CART_ADDRESS_CREATE, address: payload });
 

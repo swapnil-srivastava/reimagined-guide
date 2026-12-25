@@ -41,6 +41,10 @@ import { supaClient } from "../../supa-client";
 // Actions
 import { addToCartAddressCreate, cartClear } from "../../redux/actions/actions";
 
+// Cart
+import { useCartTotals } from "../../components/useCartTotals";
+import { rememberCartCheckout } from "../../lib/cart/cartStorage";
+
 // Anonymous auth
 import { useAnonymousAuth } from "../../lib/use-anonymous-auth";
 
@@ -61,7 +65,8 @@ function Checkout() {
   const { user: anonymousUser, signInAnonymously } = useAnonymousAuth();
 
   const selectStore = (state: RootState) => state.cart;
-  const { cartItems } = useSelector(selectStore);
+  const { cartItems, restoring } = useSelector(selectStore);
+  useCartTotals();
 
   const selectUser = (state: RootState) => state.users;
   const { userInfo } = useSelector(selectUser);
@@ -215,6 +220,8 @@ function Checkout() {
       }
 
       const { id: sessionId, url } = await response.json();
+      // The success page empties the cart for this payment only
+      rememberCartCheckout(sessionId);
 
       // Same as CheckoutButton: Stripe's own URL needs no publishable key
       if (url) {
@@ -315,7 +322,11 @@ function Checkout() {
                       <CheckoutItemCard key={cartItem.id} cartItem={cartItem} />
                     ))
                   ) : (
-                    <EmptyCheckoutMessage />
+                    restoring ? (
+                      <p role="status" className="py-16 text-center text-blog-black dark:text-blog-white">
+                        <FormattedMessage id="cart-loading" description="Cart page: the kept cart is being loaded" defaultMessage="Loading your cart…" />
+                      </p>
+                    ) : <EmptyCheckoutMessage />
                   )}
                 </div>
               </div>

@@ -19,6 +19,7 @@ import French from "../content/compiled-locales/fr-FR.json";
 
 import AwesomeNavBar from "../components/AwesomeNavBar";
 import BuyMeCoffee from "../components/BuyMeCoffee";
+import CartSync from "../components/CartSync";
 import Footer from "../components/Footer";
 import dynamic from 'next/dynamic';
 
@@ -89,6 +90,7 @@ function MyApp({ Component, pageProps }) {
               locale={nextLocale}
               defaultLocale={nextDefaultLocale}
             >
+              <CartSync />
               <div className="flex flex-col min-h-screen">
                 <AwesomeNavBar />
                 <main className="flex-1">

@@ -67,6 +67,7 @@ const CartPage : React.FC<CartPageProps> = ({ cartItems, profile, address }) => 
     const intl = useIntl();
     
     const subTotal = useSelector((state : RootState) => state.subtotal?.subTotal);
+    const restoring = useSelector((state : RootState) => state.cart?.restoring);
     const deliveryCost = useSelector((state : RootState) => state.subtotal?.deliveryCost) || 0;
     const tax = useSelector((state : RootState) => state.subtotal?.tax);
     const totalCost = useSelector((state : RootState) => state.subtotal?.totalCost) || 0;
@@ -189,7 +190,7 @@ const CartPage : React.FC<CartPageProps> = ({ cartItems, profile, address }) => 
                       ))}
                     </div>
                   ) : (
-                    <EmptyCartMessage />
+                    restoring ? <CartLoadingMessage /> : <EmptyCartMessage />
                   )}
                 </div>
               </div>
@@ -312,6 +313,14 @@ function CartItemCard({ cartItem, onDelete }: {
 }
 
 // Empty Cart Message Component
+function CartLoadingMessage() {
+  return (
+    <p role="status" className="px-6 py-16 text-center text-blog-black dark:text-blog-white">
+      <FormattedMessage id="cart-loading" description="Cart page: the kept cart is being loaded" defaultMessage="Loading your cart…" />
+    </p>
+  );
+}
+
 function EmptyCartMessage() {
   return (
     <div className="p-12 text-center">

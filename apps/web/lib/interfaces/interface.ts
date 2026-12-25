@@ -21,6 +21,8 @@ export interface UserState {
 
 export interface CartState {
   cartItems: ProductWithQuantity[];
+  /** The kept cart is still being looked up */
+  restoring?: boolean;
 }
 
 export interface AddressState {

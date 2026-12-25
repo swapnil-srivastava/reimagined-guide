@@ -1066,6 +1066,27 @@ export type Database = {
         }
         Relationships: []
       }
+      saved_carts: {
+        Row: {
+          user_id: string
+          items: Json
+          merged: Json
+          updated_at: string
+        }
+        Insert: {
+          user_id: string
+          items?: Json
+          merged?: Json
+          updated_at?: string
+        }
+        Update: {
+          user_id?: string
+          items?: Json
+          merged?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           created_at: string | null
@@ -1509,6 +1530,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      save_cart: {
+        Args: { p_items: Json }
+        Returns: string
+      }
+      merge_guest_cart: {
+        Args: { p_cart_id: string; p_items: Json }
+        Returns: { items: Json; updated_at: string }[]
+      }
       my_host_ids: {
         Args: Record<PropertyKey, never>
         Returns: string[]
