@@ -3,9 +3,7 @@
 import Link from 'next/link';
 import { FormattedMessage } from 'react-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHeart, faGlobe, faShield, faCog, faFingerprint } from '@fortawesome/free-solid-svg-icons';
-
-import { toggleCookieSettings } from '../lib/cookies/cookieSettings';
+import { faHeart, faGlobe, faShield, faCog } from '@fortawesome/free-solid-svg-icons';
 
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-primary)]';
@@ -74,24 +72,9 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom row: cookie settings on the left. The right side stays empty
-          because the fixed Buy me a coffee button rests there (BuyMeCoffee.tsx). */}
-      <div className="flex items-center min-h-[4.5rem] px-4 py-3 pr-52">
-        <button
-          type="button"
-          onClick={toggleCookieSettings}
-          className={`inline-flex items-center gap-2 font-poppins font-normal text-sm text-left rounded-full ${focusRing}`}
-        >
-          <span className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center bg-[#004b8c] text-white">
-            <FontAwesomeIcon icon={faFingerprint} size="lg" />
-          </span>
-          <FormattedMessage
-            id="footer.cookies"
-            description="Footer: opens the cookie settings"
-            defaultMessage="Cookie settings"
-          />
-        </button>
-      </div>
+      {/* Free space where the two fixed buttons rest at the end of the page:
+          cookie settings (left) and Buy me a coffee (right) */}
+      <div className="h-24" aria-hidden="true" />
     </footer>
   );
 }

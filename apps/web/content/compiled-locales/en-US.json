@@ -5031,6 +5031,12 @@
       "value": "Save Your Account"
     }
   ],
+  "cookies-manage-preferences-aria": [
+    {
+      "type": 0,
+      "value": "Manage Cookie Preferences"
+    }
+  ],
   "cookies_accept_button": [
     {
       "type": 0,
@@ -5589,12 +5595,6 @@
     {
       "type": 0,
       "value": "by Swapnil Srivastava"
-    }
-  ],
-  "footer.cookies": [
-    {
-      "type": 0,
-      "value": "Cookie settings"
     }
   ],
   "footer.preferences": [

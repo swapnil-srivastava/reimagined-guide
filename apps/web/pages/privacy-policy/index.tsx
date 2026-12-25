@@ -157,8 +157,8 @@ const PrivacyPolicy: NextPage = () => {
           
           <h3 className="text-xl font-semibold mb-2 dark:text-blog-white">Managing Your Cookie Preferences</h3>
           <p className="dark:text-blog-white">
-            You can change your cookie preferences at any time by clicking the &quot;Cookie settings&quot; 
-            button in the footer of any page.
+            You can change your cookie preferences at any time by clicking the round fingerprint
+            button at the bottom left corner of any page.
           </p>
 
           <h3 className="text-xl font-semibold mt-6 mb-2 dark:text-blog-white">

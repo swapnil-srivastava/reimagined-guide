@@ -1,16 +1,18 @@
 'use client';
 
 import { useEffect, useState } from "react";
-import { FormattedMessage } from "react-intl";
+import { faFingerprint } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { FormattedMessage, useIntl } from "react-intl";
 import Link from 'next/link';
 
 import { getLocalStorage, setLocalStorage } from "../lib/library";
-import { COOKIE_SETTINGS_EVENT } from "../lib/cookies/cookieSettings";
 import { removeNonNecessaryCookies } from "../lib/cookies/cookieManager";
 
 // https://www.cookiebot.com/ Refer this link in the future
 
 const CookiesBanner = () => {
+    const intl = useIntl();
     const [cookiesVisible, setCookiesVisible] = useState<boolean>(false);
     const [cookieConsent, setCookieConsent] = useState<boolean>(true);
     
@@ -28,11 +30,21 @@ const CookiesBanner = () => {
     }, []);
 
 
-    // The fingerprint button in the footer opens and closes these settings
+    // While someone types in a form field the button steps aside on phones, so it
+    // never covers the field (shop audit S14)
+    const [typing, setTyping] = useState<boolean>(false);
     useEffect(() => {
-        const toggle = () => setCookiesVisible((visible) => !visible);
-        window.addEventListener(COOKIE_SETTINGS_EVENT, toggle);
-        return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, toggle);
+        const isField = (target: EventTarget | null) =>
+            target instanceof HTMLElement &&
+            target.matches("textarea, select, input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit])");
+        const onFocusIn = (event: FocusEvent) => setTyping(isField(event.target));
+        const onFocusOut = (event: FocusEvent) => setTyping(isField(event.relatedTarget));
+        document.addEventListener("focusin", onFocusIn);
+        document.addEventListener("focusout", onFocusOut);
+        return () => {
+            document.removeEventListener("focusin", onFocusIn);
+            document.removeEventListener("focusout", onFocusOut);
+        };
     }, []);
 
     // Update localStorage whenever consent changes
@@ -140,6 +152,20 @@ const CookiesBanner = () => {
                     </button>
                 </div>
             </div>
+
+            {/* Floating button: opens and closes the cookie settings */}
+            <button
+                type="button"
+                className={`${typing ? "hidden md:block" : "block"} fixed left-4 bottom-4 z-50 text-sm px-4 py-4 bg-[#004b8c] text-white rounded-full transition-all duration-300 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-primary)]`}
+                onClick={() => setCookiesVisible(!cookiesVisible)}
+                aria-label={intl.formatMessage({
+                    id: "cookies-manage-preferences-aria",
+                    description: "Manage Cookie Preferences",
+                    defaultMessage: "Manage Cookie Preferences"
+                })}
+            >
+                <FontAwesomeIcon icon={faFingerprint} size="2x" />
+            </button>
        </div>
       </>
     );
