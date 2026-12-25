@@ -520,7 +520,6 @@ function Checkout() {
 
                 {hasDigital && (
                   <DownloadCountrySelect
-                    value={downloadCountry}
                     onChange={setDownloadCountry}
                     className="mb-4 text-sm text-[#0a0a0a]"
                     selectClassName="border-gray-300 bg-white text-[#0a0a0a]"

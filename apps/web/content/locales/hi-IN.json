@@ -669,5 +669,8 @@
   "download-country-help": "अगर आपका देश सूची में नहीं है, तो हम वहाँ अभी डाउनलोड नहीं बेच सकते।",
   "admin-order-buyer-country": "खरीदार का देश",
   "product-detail-buy-now": "अभी खरीदें",
-  "product-quick-view-buy-now": "अभी खरीदें"
+  "product-quick-view-buy-now": "अभी खरीदें",
+  "download-province-label": "प्रांत या क्षेत्र",
+  "download-province-choose": "अपना प्रांत चुनें",
+  "download-province-help": "हम सस्केचेवान में अभी डाउनलोड नहीं बेच सकते।"
 }

@@ -847,7 +847,6 @@ function DigitalBuyRow({ product }: { product: DigitalProduct }) {
       <PriceNote className="text-xs text-gray-600" />
       {facts && <p className="text-xs text-gray-600">{facts}</p>}
       <DownloadCountrySelect
-        value={country}
         onChange={setCountry}
         className="text-xs text-gray-700"
         selectClassName="border-gray-300 bg-white text-gray-900"

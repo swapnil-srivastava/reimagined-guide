@@ -629,5 +629,8 @@
   "download-country-help": "Ihr Land steht nicht in der Liste? Dann können wir dort noch keine Downloads verkaufen.",
   "admin-order-buyer-country": "Land des Käufers",
   "product-detail-buy-now": "Jetzt kaufen",
-  "product-quick-view-buy-now": "Jetzt kaufen"
+  "product-quick-view-buy-now": "Jetzt kaufen",
+  "download-province-label": "Provinz oder Territorium",
+  "download-province-choose": "Provinz auswählen",
+  "download-province-help": "In Saskatchewan können wir noch keine Downloads verkaufen."
 }

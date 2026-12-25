@@ -1723,6 +1723,24 @@
       "value": "Land, in dem Sie wohnen"
     }
   ],
+  "download-province-choose": [
+    {
+      "type": 0,
+      "value": "Provinz auswählen"
+    }
+  ],
+  "download-province-help": [
+    {
+      "type": 0,
+      "value": "In Saskatchewan können wir noch keine Downloads verkaufen."
+    }
+  ],
+  "download-province-label": [
+    {
+      "type": 0,
+      "value": "Provinz oder Territorium"
+    }
+  ],
   "dummylogin-email-label": [
     {
       "type": 0,

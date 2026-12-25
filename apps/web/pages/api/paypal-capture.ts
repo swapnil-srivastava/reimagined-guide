@@ -1,7 +1,7 @@
 // pages/api/paypal-capture.ts
 import type { NextApiRequest, NextApiResponse } from 'next';
 import paypal from '@paypal/checkout-server-sdk';
-import { billingCountryRefused, DOWNLOAD_COUNTRY_MESSAGE } from '../../lib/downloadCountries';
+import { billingPlaceRefused, DOWNLOAD_COUNTRY_MESSAGE } from '../../lib/downloadCountries';
 import { grantOrderDownloads } from '../../lib/server/downloads';
 import { supaServerClient } from '../../supa-server-client';
 import { soldOutLines, stockShortfalls, type StockRow } from '../../lib/server/paymentHoldText';
@@ -66,7 +66,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const orderUnit = orderResult.purchase_units?.[0];
     const userId: string = orderUnit?.custom_id || '';
     const paidItems: any[] = orderUnit?.items || [];
-    const billingCountry: string | null = orderResult.payer?.address?.country_code || null;
+    // PayPal often sends only the country of the account, not the province
+    const payerAddress = orderResult.payer?.address;
+    const billingCountry: string | null = payerAddress?.country_code || null;
 
     // Only the buyer who created the order may capture it
     if (userId) {
@@ -86,7 +88,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       if (!stockError) {
         // A download bought with a PayPal account from a country we don't sell
         // downloads to: stop before any money moves
-        if (billingCountryRefused(billingCountry) && (stockRows ?? []).some((row) => row.kind === 'digital')) {
+        if (billingPlaceRefused({ country: billingCountry, state: payerAddress?.admin_area_1, postal_code: payerAddress?.postal_code }) && (stockRows ?? []).some((row) => row.kind === 'digital')) {
           return res.status(409).json({ message: `${DOWNLOAD_COUNTRY_MESSAGE} You have not been charged.` });
         }
         const short = stockShortfalls(wanted, (stockRows ?? []) as StockRow[]);

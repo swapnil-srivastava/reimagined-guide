@@ -26,7 +26,7 @@ import { handleStripeDispute } from '../../lib/server/disputes';
 import { createBookingLink } from '../../lib/server/booking';
 import { escapeHtml } from '../../lib/server/mailer';
 import { SITE_URL } from '../../lib/site';
-import { billingCountryRefused } from '../../lib/downloadCountries';
+import { billingPlaceRefused } from '../../lib/downloadCountries';
 import { withGuaranteeNotice, withGuaranteeText } from '../../lib/legal/guarantee';
 import { addressFromMetadata, addressLines, SavedShippingAddress } from '../../lib/shippingAddress';
 
@@ -333,7 +333,7 @@ const handler = async (
               if (
                 !releaseReason &&
                 sessionMetadata.has_digital === 'true' &&
-                billingCountryRefused(session.customer_details?.address?.country)
+                billingPlaceRefused(session.customer_details?.address)
               ) {
                 releaseReason = 'country';
               }

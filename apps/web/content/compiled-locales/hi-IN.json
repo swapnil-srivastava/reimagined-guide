@@ -1719,6 +1719,24 @@
       "value": "आप किस देश में रहते हैं"
     }
   ],
+  "download-province-choose": [
+    {
+      "type": 0,
+      "value": "अपना प्रांत चुनें"
+    }
+  ],
+  "download-province-help": [
+    {
+      "type": 0,
+      "value": "हम सस्केचेवान में अभी डाउनलोड नहीं बेच सकते।"
+    }
+  ],
+  "download-province-label": [
+    {
+      "type": 0,
+      "value": "प्रांत या क्षेत्र"
+    }
+  ],
   "dummylogin-email-label": [
     {
       "type": 0,

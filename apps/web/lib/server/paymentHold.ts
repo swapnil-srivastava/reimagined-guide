@@ -47,7 +47,7 @@ export type ReleaseReason = "sold_out" | "capture_failed" | "country";
 const ADMIN_REASON: Record<ReleaseReason, { subject: string; because: string }> = {
   sold_out: { subject: "sold out", because: "stock ran out while the buyer paid" },
   capture_failed: { subject: "payment not taken", because: "Stripe would not take the reserved payment" },
-  country: { subject: "country not served", because: "the card is from a country where downloads are not sold" },
+  country: { subject: "country not served", because: "the card is from a place where downloads are not sold" },
 };
 
 /**

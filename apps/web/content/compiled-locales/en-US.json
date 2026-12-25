@@ -5513,6 +5513,24 @@
       "value": "This download is no longer available, for example because the order was refunded."
     }
   ],
+  "download-province-choose": [
+    {
+      "type": 0,
+      "value": "Choose your province"
+    }
+  ],
+  "download-province-help": [
+    {
+      "type": 0,
+      "value": "We can't sell downloads in Saskatchewan yet."
+    }
+  ],
+  "download-province-label": [
+    {
+      "type": 0,
+      "value": "Province or territory"
+    }
+  ],
   "dummylogin-email-label": [
     {
       "type": 0,

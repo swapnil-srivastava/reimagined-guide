@@ -209,7 +209,12 @@ function OrderDetail() {
     [intl.formatMessage(m.method), paymentMethodLabel(intl, order.payment_method)],
   ];
   const buyerCountry = metaString(order, "download_country") ?? metaString(order, "billing_country");
-  if (buyerCountry) rows.push([intl.formatMessage(m.buyerCountry), intl.formatDisplayName(buyerCountry, { type: "region" }) ?? buyerCountry]);
+  if (buyerCountry) {
+    // "CA-ON" for Canada, a country code otherwise
+    const [country, province] = buyerCountry.split("-");
+    const name = intl.formatDisplayName(country, { type: "region" }) ?? country;
+    rows.push([intl.formatMessage(m.buyerCountry), province ? `${name} (${province})` : name]);
+  }
   if (discount > 0) rows.push([intl.formatMessage(m.promo), `${code ?? "–"} (−${formatEuro(intl, discount)})`]);
   if (reference) {
     rows.push([

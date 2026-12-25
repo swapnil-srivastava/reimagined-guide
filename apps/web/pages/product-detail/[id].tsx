@@ -358,7 +358,6 @@ export default function ProductDetail() {
                       </p>
                     )}
                     <DownloadCountrySelect
-                      value={country}
                       onChange={setCountry}
                       selectClassName="border-[var(--border-control)] bg-[var(--surface-inset)] text-[var(--text-primary)]"
                     />
