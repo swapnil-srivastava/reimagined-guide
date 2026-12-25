@@ -140,6 +140,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       // (shop audit S18). Service packages are charged straight away.
       ...(order_type === 'cart' ? { payment_intent_data: { capture_method: 'manual' as const } } : {}),
       mode: 'payment',
+      // Stripe asks for the card's country by itself. Only the full address shows
+      // a Canadian province, and Saskatchewan has to be told apart.
+      ...(metadata.download_country?.startsWith('CA-') ? { billing_address_collection: 'required' as const } : {}),
       // Codes are made in the Stripe dashboard (Products → Coupons). The
       // webhook saves the discount and code on the order.
       allow_promotion_codes: true,
