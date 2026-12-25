@@ -44,6 +44,7 @@ import { addToCartAddressCreate, cartClear } from "../../redux/actions/actions";
 // Cart
 import PriceNote from "../../components/PriceNote";
 import { OrderTerms } from "../../components/LegalNotes";
+import GuaranteeNotice from "../../components/GuaranteeNotice";
 import { useCartTotals } from "../../components/useCartTotals";
 import { rememberCartCheckout } from "../../lib/cart/cartStorage";
 
@@ -531,7 +532,8 @@ function Checkout() {
                   </label>
                 )}
 
-                <OrderTerms className="mb-4 text-gray-700" />
+                <OrderTerms className="text-gray-700" />
+                {!onlyDigital && <GuaranteeNotice className="mb-3 text-gray-700" />}
 
                 {/* Payment Buttons */}
                 <div className="space-y-4">

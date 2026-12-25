@@ -25,6 +25,8 @@ import { orderNumber } from '../../lib/orders';
 import { handleStripeDispute } from '../../lib/server/disputes';
 import { createBookingLink } from '../../lib/server/booking';
 import { escapeHtml } from '../../lib/server/mailer';
+import { SITE_URL } from '../../lib/site';
+import { withGuaranteeNotice, withGuaranteeText } from '../../lib/legal/guarantee';
 import { addressFromMetadata, addressLines, SavedShippingAddress } from '../../lib/shippingAddress';
 
 /**
@@ -698,13 +700,15 @@ const handler = async (
 
         // Send email to customer
         if (customerEmail) {
+          // Only an order with goods has a delivery address
+          const ships = Boolean(orderMetadata.shipping_address);
           try {
             await postMarkClient.sendEmail({
               From: process.env.EMAIL,
               To: customerEmail,
               Subject: customerEmailSubject,
-              HtmlBody: customerEmailHtml,
-              TextBody: customerEmailText,
+              HtmlBody: withGuaranteeNotice(customerEmailHtml, ships, SITE_URL),
+              TextBody: withGuaranteeText(customerEmailText, ships),
               MessageStream: "outbound",
             });
             console.log(`✅ Customer email sent to: ${customerEmail} (type: ${orderType})`);

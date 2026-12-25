@@ -620,5 +620,8 @@
   "address-missing-fields": "Noch erforderlich: {fields}",
   "cart-choose-delivery-first": "Wählen Sie unten eine Lieferoption, um fortzufahren.",
   "address-missing-street": "Straße und Hausnummer",
-  "address-missing-city": "Ort"
+  "address-missing-city": "Ort",
+  "guarantee-open": "Ihre gesetzlichen Gewährleistungsrechte",
+  "guarantee-close": "Schließen",
+  "guarantee-alt": "EU-Mitteilung zur gesetzlichen Gewährleistung: Für Waren, die in der Europäischen Union verkauft werden, gilt eine gesetzliche Gewährleistung von mindestens zwei Jahren. Entsprechen Waren nicht der Beschreibung oder funktionieren sie nicht bestimmungsgemäß, muss der Verkäufer kostenlose Nachbesserung oder Ersatzlieferung anbieten, in bestimmten Fällen eine Preisminderung oder die vollständige Erstattung. Melden Sie das Problem so bald wie möglich dem Verkäufer und legen Sie einen Kaufnachweis vor."
 }

@@ -1,4 +1,5 @@
 import PriceNote from '../../components/PriceNote';
+import GuaranteeNotice from '../../components/GuaranteeNotice';
 import { OrderTerms } from '../../components/LegalNotes';
 import React, { useState, useEffect } from 'react';
 import { useAddToCart } from '../../components/useAddToCart';
@@ -328,6 +329,7 @@ export default function ProductDetail() {
 
                 <p className="text-2xl text-[color-mix(in_srgb,var(--accent-ink)_45%,var(--text-primary))]">€ {product.price}</p>
                 <PriceNote delivery={!digital} />
+                {!digital && <GuaranteeNotice />}
 
                 {product.description && (
                   <p className="leading-relaxed text-[var(--text-muted)] whitespace-pre-line">{product.description}</p>

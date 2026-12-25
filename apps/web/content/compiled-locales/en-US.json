@@ -5783,6 +5783,24 @@
       "value": "Right of withdrawal"
     }
   ],
+  "guarantee-alt": [
+    {
+      "type": 0,
+      "value": "EU notice on the legal guarantee: goods sold in the European Union have a legal guarantee of at least two years. If goods do not match the description or do not work as intended, the seller must offer free repair or replacement, or in some cases a price reduction or full refund. Contact the seller as soon as possible and show proof of purchase."
+    }
+  ],
+  "guarantee-close": [
+    {
+      "type": 0,
+      "value": "Close"
+    }
+  ],
+  "guarantee-open": [
+    {
+      "type": 0,
+      "value": "Your legal guarantee rights"
+    }
+  ],
   "hcaptcha-missing-key": [
     {
       "type": 0,

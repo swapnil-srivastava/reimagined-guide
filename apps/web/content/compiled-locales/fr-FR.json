@@ -1953,6 +1953,24 @@
       "value": "Droit de rétractation"
     }
   ],
+  "guarantee-alt": [
+    {
+      "type": 0,
+      "value": "Notice de l'UE sur la garantie légale : les biens vendus dans l'Union européenne bénéficient d'une garantie légale d'au moins deux ans. Si un bien ne correspond pas à la description ou ne fonctionne pas comme prévu, le vendeur doit proposer une réparation ou un remplacement gratuit ou, dans certains cas, une réduction de prix ou un remboursement intégral. Contactez le vendeur dès que possible et présentez une preuve d'achat."
+    }
+  ],
+  "guarantee-close": [
+    {
+      "type": 0,
+      "value": "Fermer"
+    }
+  ],
+  "guarantee-open": [
+    {
+      "type": 0,
+      "value": "Vos droits au titre de la garantie légale"
+    }
+  ],
   "hcaptcha-notice": [
     {
       "type": 0,

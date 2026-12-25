@@ -16,6 +16,8 @@ import {
   shortfallWarningText,
   StockShortfall,
 } from '../../lib/server/stock';
+import { SITE_URL } from '../../lib/site';
+import { withGuaranteeNotice, withGuaranteeText } from '../../lib/legal/guarantee';
 import { addressLines, parseShippingAddress, SavedShippingAddress } from '../../lib/shippingAddress';
 
 // PayPal environment setup
@@ -397,8 +399,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         await sendMail(
           payerEmail,
           "🎉 Your Order is Confirmed! - Swapnil's Odyssey",
-          customerEmailHtml,
-          `Order Confirmed!\n\nThank you for your purchase via PayPal!\n\nOrder Details:\n${orderItemsText}\nTotal: €${totalAmount.toFixed(2)}\n\nVisit us at https://swapnilsrivastava.eu`
+          withGuaranteeNotice(customerEmailHtml, Boolean(savedAddress), SITE_URL),
+          withGuaranteeText(`Order Confirmed!\n\nThank you for your purchase via PayPal!\n\nOrder Details:\n${orderItemsText}\nTotal: €${totalAmount.toFixed(2)}\n\nVisit us at https://swapnilsrivastava.eu`, Boolean(savedAddress))
         );
       }
 
