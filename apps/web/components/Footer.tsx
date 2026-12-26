@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { defineMessage, defineMessages, FormattedMessage, useIntl } from 'react-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHeart, faGlobe, faCog } from '@fortawesome/free-solid-svg-icons';
+import { faHeart, faGlobe, faCog, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
 
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-primary)]';
@@ -50,8 +50,11 @@ export default function Footer() {
             </Link>
           ))}
           {/* The law (§ 356a BGB) wants this one to stand out and be on every page */}
-          <Link href="/withdraw" prefetch={false} className={`${linkClass} my-1 border border-[var(--text-primary)] px-4`}>
-            {intl.formatMessage(withdrawLabel)}
+          <Link href="/withdraw" prefetch={false} className={`group inline-flex min-h-[44px] items-center rounded-full text-sm ${focusRing}`}>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-ink)] px-4 py-1.5 text-[color-mix(in_srgb,var(--bg-primary)_90%,black)] transition-opacity group-hover:opacity-90 motion-reduce:transition-none">
+              <FontAwesomeIcon icon={faRotateLeft} className="w-3.5 h-3.5" />
+              {intl.formatMessage(withdrawLabel)}
+            </span>
           </Link>
         </nav>
         <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
