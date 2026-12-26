@@ -545,8 +545,8 @@ function Checkout() {
                   </label>
                 )}
 
-                <OrderTerms className="text-gray-700" />
-                {!onlyDigital && <GuaranteeNotice className="mb-3 text-gray-700" />}
+                <OrderTerms className={`${onlyDigital ? 'mb-5' : 'mb-2'} text-gray-700`} />
+                {!onlyDigital && <GuaranteeNotice className="mb-5 text-gray-700" />}
 
                 {/* Payment Buttons */}
                 <div className="space-y-4">
