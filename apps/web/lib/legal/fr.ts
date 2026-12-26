@@ -1,4 +1,5 @@
 // French texts of the legal pages. The German version is the binding one.
+import { SITE_HOST } from "./host";
 import { TEST_SHOP, VAT_MODE } from "../shopMode";
 import { EXTERNAL_MEDIA, NECESSARY, ON_USE, storageTable } from "./storage";
 import type { Business, LegalBlock, LegalDocument } from "./types";
@@ -76,7 +77,8 @@ export const privacy: Page = (b) => ({
               ["Newsletter : e-mail, langue, dates d'inscription, de confirmation et de désinscription, adresse IP sous forme de hachage à sens unique", "Envoi après votre confirmation par e-mail (double opt-in), protection contre les abus", "Consentement ; preuve et protection contre les abus : intérêt légitime", "Jusqu'au retrait du consentement ; ensuite preuve du consentement [À COMPLÉTER : p. ex. 3 ans]"],
               ["Réponse à une invitation : nom de famille, prénoms et âges des enfants, allergies, e-mail, téléphone, message", "Organisation de la fête", "Consentement ; pour les allergies (données de santé), consentement explicite selon l'art. 9, par. 2, point a) du RGPD", "[À COMPLÉTER : p. ex. 30 jours après la fête]"],
               ["Consultations d'articles, de pages et de liens : hachage à sens unique de l'adresse IP, qui change chaque jour", "Compter sans reconnaître les personnes", "Intérêt légitime (connaître l'audience)", "90 jours, puis uniquement des totaux"],
-              ["Limitation du nombre de requêtes : hachage à sens unique de l'adresse IP", "Protection contre les abus", "Intérêt légitime (sécurité)", "[À COMPLÉTER : fixer un délai de suppression]"],
+              ["Limitation du nombre de requêtes : hachage à sens unique de l'adresse IP", "Protection contre les abus", "Intérêt légitime (sécurité)", "2 jours au maximum"],
+              ["Rétractation ou demande sur vos données envoyée par notre formulaire : nom, e-mail, commande, message, langue, heure", "Traitement et accusé de réception", "Obligation légale (§ 356a du BGB, art. 12 du RGPD)", "Rétractation : 6 ans à partir de la fin de l'année ; demande sur vos données : [À COMPLÉTER : p. ex. 3 ans à partir de la fin de l'année]"],
               ["Rapports d'erreur : message d'erreur, navigateur, page sans paramètres de recherche ; en cas d'erreur, un enregistrement dont les textes et images sont masqués", "Trouver et corriger les erreurs", "Intérêt légitime (site stable)", "90 jours au maximum"],
             ],
           },
@@ -121,7 +123,7 @@ export const privacy: Page = (b) => ({
       body: [
         "Vous avez le droit :",
         { list: ["d'accéder à vos données et d'en obtenir une copie (art. 15 du RGPD)", "de les faire rectifier (art. 16 du RGPD)", "de les faire effacer (art. 17 du RGPD)", "de faire limiter leur traitement (art. 18 du RGPD)", "à la portabilité de vos données (art. 20 du RGPD)", "de retirer un consentement à tout moment pour l'avenir (art. 7, par. 3 du RGPD)"] },
-        `Pour exercer ces droits, écrivez à ${b.email}. Vous pouvez modifier vous-même votre profil et votre adresse dans votre compte.`,
+        `Sous [Vos données](/user-preferences#your-data), vous pouvez télécharger vos données, supprimer votre compte ou nous envoyer une demande, même sans compte. Ou écrivez à ${b.email}. Vous pouvez modifier vous-même votre profil et votre adresse dans votre compte.`,
         { h3: "Droit d'opposition (art. 21 du RGPD)" },
         "Vous pouvez vous opposer à tout moment, pour des raisons tenant à votre situation particulière, à un traitement fondé sur un intérêt légitime.",
         { h3: "Réclamation" },
@@ -214,6 +216,7 @@ const instructions = (b: Business, start: string, extra: LegalBlock[], goods = f
   "Vous avez le droit de vous rétracter du présent contrat sans donner de motif dans un délai de quatorze jours.",
   `Le délai de rétractation expire quatorze jours après le jour ${start}`,
   `Pour exercer le droit de rétractation, vous devez nous notifier (${b.name}, ${b.address}, téléphone : ${b.phone}, e-mail : ${b.email}) votre décision de rétractation du présent contrat au moyen d'une déclaration dénuée d'ambiguïté (par exemple, lettre envoyée par la poste ou courrier électronique). Vous pouvez utiliser le modèle de formulaire de rétractation mais ce n'est pas obligatoire.`,
+  `Vous pouvez également remplir et transmettre le modèle de formulaire de rétractation ou toute autre déclaration dénuée d'ambiguïté sur notre site internet [${SITE_HOST}/withdraw](/withdraw). Si vous utilisez cette option, nous vous enverrons sans délai un accusé de réception de la rétractation sur un support durable (par exemple, par courriel), avec son contenu ainsi que la date et l'heure de sa réception.`,
   "Pour que le délai de rétractation soit respecté, il suffit que vous transmettiez votre communication relative à l'exercice du droit de rétractation avant l'expiration du délai de rétractation.",
   { h3: "Effets de la rétractation" },
   `En cas de rétractation de votre part du présent contrat, nous vous rembourserons tous les paiements reçus de vous, y compris les frais de livraison (à l'exception des frais supplémentaires découlant du fait que vous avez choisi, le cas échéant, un mode de livraison autre que le mode moins coûteux de livraison standard proposé par nous) sans retard excessif et, en tout état de cause, au plus tard quatorze jours à compter du jour où nous sommes informés de votre décision de rétractation du présent contrat. Nous procéderons au remboursement en utilisant le même moyen de paiement que celui que vous aurez utilisé pour la transaction initiale, sauf si vous convenez expressément d'un moyen différent ; en tout état de cause, ce remboursement n'occasionnera pas de frais pour vous.${
@@ -290,7 +293,7 @@ export const refunds: Page = (b) => ({
     { heading: "Forfaits", body: ["Vous pouvez vous rétracter dans les 14 jours suivant la conclusion du contrat. Si nous avons déjà commencé à votre demande, vous ne payez que la partie déjà fournie."] },
     {
       heading: "Comment faire",
-      body: [{ list: [`Écrivez à ${b.email} en indiquant votre numéro de commande.`, "Pour les biens : renvoyez-les dans les 14 jours suivant votre message.", "Nous vous remboursons au plus tard 14 jours après réception de votre rétractation, par le même moyen de paiement. Pour les biens, nous pouvons attendre leur retour ou votre preuve d'expédition."] }],
+      body: [{ list: [`Utilisez le formulaire [Se rétracter du contrat](/withdraw) ou écrivez à ${b.email} en indiquant votre numéro de commande.`, "Pour les biens : renvoyez-les dans les 14 jours suivant votre message.", "Nous vous remboursons au plus tard 14 jours après réception de votre rétractation, par le même moyen de paiement. Pour les biens, nous pouvons attendre leur retour ou votre preuve d'expédition."] }],
     },
     { heading: "Bien endommagé ou erreur de livraison", body: ["Écrivez-nous, si possible avec une photo. Nous remplaçons le bien ou vous remboursons selon les règles légales et prenons les frais en charge."] },
   ],

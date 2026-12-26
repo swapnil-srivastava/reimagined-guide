@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
+import { defineMessage, defineMessages, FormattedMessage, useIntl } from 'react-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHeart, faGlobe, faCog } from '@fortawesome/free-solid-svg-icons';
+import { faHeart, faGlobe, faCog, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
 
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-primary)]';
@@ -17,6 +17,12 @@ const labels = defineMessages({
   withdrawal: { id: 'footer.withdrawal', description: 'Footer link to the right of withdrawal', defaultMessage: 'Right of withdrawal' },
   refunds: { id: 'footer.refunds', description: 'Footer link to refunds and cancellation', defaultMessage: 'Refunds' },
   credits: { id: 'footer.credits', description: 'Footer link to licences and credits', defaultMessage: 'Licences' },
+});
+
+const withdrawLabel = defineMessage({
+  id: 'withdraw-title',
+  description: 'Withdrawal function: page title, footer button and link on an order. The law asks for this wording; German: Vertrag widerrufen',
+  defaultMessage: 'Withdraw from contract',
 });
 
 const legalLinks = [
@@ -36,13 +42,20 @@ export default function Footer() {
       <div className="px-4 pt-4 sm:px-6 lg:px-8">
         <nav
           aria-label={intl.formatMessage({ id: 'footer.legal-nav', description: 'Name of the group of legal links in the footer', defaultMessage: 'Legal' })}
-          className="mb-1 flex flex-wrap items-center justify-center gap-x-5 border-b border-[var(--border-subtle)] sm:justify-start"
+          className="mb-4 flex flex-wrap items-center justify-center gap-x-5 border-b pb-4 border-[var(--border-subtle)] sm:justify-start"
         >
           {legalLinks.map(({ href, label }) => (
             <Link key={href} href={href} prefetch={false} className={linkClass}>
               {intl.formatMessage(label)}
             </Link>
           ))}
+          {/* The law (§ 356a BGB) wants this one to stand out and be on every page */}
+          <Link href="/withdraw" prefetch={false} className={`group inline-flex min-h-[44px] items-center rounded-full text-sm ${focusRing}`}>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-ink)] px-4 py-1.5 text-[color-mix(in_srgb,var(--bg-primary)_90%,black)] transition-opacity group-hover:opacity-90 motion-reduce:transition-none">
+              <FontAwesomeIcon icon={faRotateLeft} className="w-3.5 h-3.5" />
+              {intl.formatMessage(withdrawLabel)}
+            </span>
+          </Link>
         </nav>
         <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
           <nav className="flex flex-wrap items-center justify-center gap-x-6">

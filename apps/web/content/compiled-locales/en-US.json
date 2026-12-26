@@ -6405,6 +6405,94 @@
       "value": "."
     }
   ],
+  "legal-request-email": [
+    {
+      "type": 0,
+      "value": "Your email"
+    }
+  ],
+  "legal-request-email-hint": [
+    {
+      "type": 0,
+      "value": "We send the confirmation here."
+    }
+  ],
+  "legal-request-error-email": [
+    {
+      "type": 0,
+      "value": "Please check the email address."
+    }
+  ],
+  "legal-request-error-failed": [
+    {
+      "type": 0,
+      "value": "This didn't reach us. Please try again, or write to us at the address in the Impressum."
+    }
+  ],
+  "legal-request-error-limit": [
+    {
+      "type": 0,
+      "value": "Too many tries. Please wait ten minutes, or write to us at the address in the Impressum."
+    }
+  ],
+  "legal-request-error-message": [
+    {
+      "type": 0,
+      "value": "Your message is too long."
+    }
+  ],
+  "legal-request-error-name": [
+    {
+      "type": 0,
+      "value": "Please enter your name."
+    }
+  ],
+  "legal-request-error-order": [
+    {
+      "type": 0,
+      "value": "Please enter your order number, or what you bought and when."
+    }
+  ],
+  "legal-request-message": [
+    {
+      "type": 0,
+      "value": "Message (optional)"
+    }
+  ],
+  "legal-request-name": [
+    {
+      "type": 0,
+      "value": "Your name"
+    }
+  ],
+  "legal-request-no-receipt": [
+    {
+      "type": 0,
+      "value": "We couldn't send the confirmation to "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": ". Please take a screenshot of this page and write to us at the address in the Impressum."
+    }
+  ],
+  "legal-request-receipt": [
+    {
+      "type": 0,
+      "value": "A confirmation is on its way to "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "links-attribution": [
     {
       "type": 0,
@@ -7469,6 +7557,56 @@
     {
       "type": 0,
       "value": "What's included"
+    }
+  ],
+  "privacy-request-access": [
+    {
+      "type": 0,
+      "value": "Send me a copy of my data"
+    }
+  ],
+  "privacy-request-correction": [
+    {
+      "type": 0,
+      "value": "Correct my data"
+    }
+  ],
+  "privacy-request-deletion": [
+    {
+      "type": 0,
+      "value": "Delete my data"
+    }
+  ],
+  "privacy-request-done": [
+    {
+      "type": 0,
+      "value": "We received your request on "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    },
+    {
+      "type": 0,
+      "value": ". We answer within one month."
+    }
+  ],
+  "privacy-request-kind": [
+    {
+      "type": 0,
+      "value": "What would you like?"
+    }
+  ],
+  "privacy-request-objection": [
+    {
+      "type": 0,
+      "value": "Restrict or object to how my data is used"
+    }
+  ],
+  "privacy-request-send": [
+    {
+      "type": 0,
+      "value": "Send request"
     }
   ],
   "privacy-settings-intro": [
@@ -9650,6 +9788,64 @@
       "value": "count"
     }
   ],
+  "withdraw-confirm": [
+    {
+      "type": 0,
+      "value": "Confirm withdrawal"
+    }
+  ],
+  "withdraw-done": [
+    {
+      "type": 0,
+      "value": "We received your withdrawal on "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "withdraw-intro": [
+    {
+      "type": 0,
+      "value": "Fill in this form to withdraw from an order. You don't need to give a reason. When it applies and what happens next is explained under "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "right of withdrawal"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "withdraw-order": [
+    {
+      "type": 0,
+      "value": "Order number, or what you bought and when"
+    }
+  ],
+  "withdraw-order-hint": [
+    {
+      "type": 0,
+      "value": "To withdraw from part of an order only, name the products."
+    }
+  ],
+  "withdraw-title": [
+    {
+      "type": 0,
+      "value": "Withdraw from contract"
+    }
+  ],
   "workflow-awaiting": [
     {
       "type": 0,
@@ -9730,6 +9926,120 @@
     {
       "type": 0,
       "value": "Take this post off the website? It will need a new approval to go live again."
+    }
+  ],
+  "your-data-delete-busy": [
+    {
+      "type": 0,
+      "value": "Deleting…"
+    }
+  ],
+  "your-data-delete-button": [
+    {
+      "type": 0,
+      "value": "Delete my account"
+    }
+  ],
+  "your-data-delete-confirm": [
+    {
+      "type": 0,
+      "value": "I understand that this can't be undone."
+    }
+  ],
+  "your-data-delete-guest": [
+    {
+      "type": 0,
+      "value": "You are using a guest account. This deletes it with your saved addresses and favourites."
+    }
+  ],
+  "your-data-delete-kept": [
+    {
+      "type": 0,
+      "value": "We keep orders, with their downloads and booked calls, for the periods in our privacy policy, mainly because tax law requires it. They are no longer linked to an account. You won't see them under “My orders” any more, so download your data first."
+    }
+  ],
+  "your-data-delete-text": [
+    {
+      "type": 0,
+      "value": "This deletes your profile, addresses, cart, favourites, posts and reactions, your newsletter sign-up and your invite replies."
+    }
+  ],
+  "your-data-delete-title": [
+    {
+      "type": 0,
+      "value": "Delete your account"
+    }
+  ],
+  "your-data-error-admin": [
+    {
+      "type": 0,
+      "value": "Admin accounts can't be deleted here."
+    }
+  ],
+  "your-data-error-failed": [
+    {
+      "type": 0,
+      "value": "That didn't work, and nothing was changed. Please try again, or use the form below."
+    }
+  ],
+  "your-data-error-limit": [
+    {
+      "type": 0,
+      "value": "Too many tries. Please wait ten minutes."
+    }
+  ],
+  "your-data-error-patient": [
+    {
+      "type": 0,
+      "value": "Your account has patient records that we must keep. Please use the form below, and we will sort it out with you."
+    }
+  ],
+  "your-data-error-signed-out": [
+    {
+      "type": 0,
+      "value": "Your session has expired. Please sign in again."
+    }
+  ],
+  "your-data-export-busy": [
+    {
+      "type": 0,
+      "value": "Preparing…"
+    }
+  ],
+  "your-data-export-button": [
+    {
+      "type": 0,
+      "value": "Download my data"
+    }
+  ],
+  "your-data-export-text": [
+    {
+      "type": 0,
+      "value": "A file with everything saved about your account: profile, addresses, orders, bookings, favourites and posts."
+    }
+  ],
+  "your-data-export-title": [
+    {
+      "type": 0,
+      "value": "Download your data"
+    }
+  ],
+  "your-data-request-text": [
+    {
+      "type": 0,
+      "value": "For example if you ordered or replied to an invitation without an account."
+    }
+  ],
+  "your-data-request-title": [
+    {
+      "type": 0,
+      "value": "Send a request"
+    }
+  ],
+  "your-data-title": [
+    {
+      "type": 0,
+      "value": "Your data"
     }
   ]
 }

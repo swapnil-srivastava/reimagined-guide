@@ -2541,6 +2541,94 @@
       "value": " में बताया गया है।"
     }
   ],
+  "legal-request-email": [
+    {
+      "type": 0,
+      "value": "आपका ईमेल"
+    }
+  ],
+  "legal-request-email-hint": [
+    {
+      "type": 0,
+      "value": "पुष्टि हम यहीं भेजते हैं।"
+    }
+  ],
+  "legal-request-error-email": [
+    {
+      "type": 0,
+      "value": "कृपया ईमेल पता जाँचें।"
+    }
+  ],
+  "legal-request-error-failed": [
+    {
+      "type": 0,
+      "value": "यह हम तक नहीं पहुँचा। कृपया फिर कोशिश करें या Impressum में दिए पते पर हमें लिखें।"
+    }
+  ],
+  "legal-request-error-limit": [
+    {
+      "type": 0,
+      "value": "बहुत ज़्यादा कोशिशें। कृपया दस मिनट रुकें या Impressum में दिए पते पर हमें लिखें।"
+    }
+  ],
+  "legal-request-error-message": [
+    {
+      "type": 0,
+      "value": "आपका संदेश बहुत लंबा है।"
+    }
+  ],
+  "legal-request-error-name": [
+    {
+      "type": 0,
+      "value": "कृपया अपना नाम लिखें।"
+    }
+  ],
+  "legal-request-error-order": [
+    {
+      "type": 0,
+      "value": "कृपया ऑर्डर नंबर लिखें, या आपने क्या और कब खरीदा।"
+    }
+  ],
+  "legal-request-message": [
+    {
+      "type": 0,
+      "value": "संदेश (वैकल्पिक)"
+    }
+  ],
+  "legal-request-name": [
+    {
+      "type": 0,
+      "value": "आपका नाम"
+    }
+  ],
+  "legal-request-no-receipt": [
+    {
+      "type": 0,
+      "value": "हम "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": " पर पुष्टि नहीं भेज सके। कृपया इस पेज का स्क्रीनशॉट लें और Impressum में दिए पते पर हमें लिखें।"
+    }
+  ],
+  "legal-request-receipt": [
+    {
+      "type": 0,
+      "value": "पुष्टि "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": " पर भेजी जा रही है।"
+    }
+  ],
   "links-digital-downloads-buy": [
     {
       "type": 0,
@@ -3049,6 +3137,56 @@
     {
       "type": 0,
       "value": "क्या शामिल है"
+    }
+  ],
+  "privacy-request-access": [
+    {
+      "type": 0,
+      "value": "मुझे मेरे डेटा की कॉपी भेजें"
+    }
+  ],
+  "privacy-request-correction": [
+    {
+      "type": 0,
+      "value": "मेरा डेटा ठीक करें"
+    }
+  ],
+  "privacy-request-deletion": [
+    {
+      "type": 0,
+      "value": "मेरा डेटा मिटाएँ"
+    }
+  ],
+  "privacy-request-done": [
+    {
+      "type": 0,
+      "value": "आपका अनुरोध हमें "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    },
+    {
+      "type": 0,
+      "value": " को मिला। हम एक महीने के भीतर जवाब देते हैं।"
+    }
+  ],
+  "privacy-request-kind": [
+    {
+      "type": 0,
+      "value": "आप क्या चाहते हैं?"
+    }
+  ],
+  "privacy-request-objection": [
+    {
+      "type": 0,
+      "value": "मेरे डेटा का इस्तेमाल सीमित करें या उस पर आपत्ति"
+    }
+  ],
+  "privacy-request-send": [
+    {
+      "type": 0,
+      "value": "अनुरोध भेजें"
     }
   ],
   "privacy-settings-intro": [
@@ -4573,6 +4711,178 @@
     {
       "type": 0,
       "value": "अनाम उपयोगकर्ता"
+    }
+  ],
+  "withdraw-confirm": [
+    {
+      "type": 0,
+      "value": "अनुबंध वापसी की पुष्टि करें"
+    }
+  ],
+  "withdraw-done": [
+    {
+      "type": 0,
+      "value": "अनुबंध वापसी की आपकी सूचना हमें "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    },
+    {
+      "type": 0,
+      "value": " को मिली।"
+    }
+  ],
+  "withdraw-intro": [
+    {
+      "type": 0,
+      "value": "किसी ऑर्डर का अनुबंध वापस लेने के लिए यह फ़ॉर्म भरें। कारण बताना ज़रूरी नहीं है। यह कब लागू होता है और आगे क्या होता है, यह "
+    },
+    {
+      "children": [
+        {
+          "type": 0,
+          "value": "वापसी के अधिकार"
+        }
+      ],
+      "type": 8,
+      "value": "link"
+    },
+    {
+      "type": 0,
+      "value": " में लिखा है।"
+    }
+  ],
+  "withdraw-order": [
+    {
+      "type": 0,
+      "value": "ऑर्डर नंबर, या आपने क्या और कब खरीदा"
+    }
+  ],
+  "withdraw-order-hint": [
+    {
+      "type": 0,
+      "value": "ऑर्डर का केवल एक हिस्सा वापस लेने के लिए उन उत्पादों के नाम लिखें।"
+    }
+  ],
+  "withdraw-title": [
+    {
+      "type": 0,
+      "value": "अनुबंध वापस लें"
+    }
+  ],
+  "your-data-delete-busy": [
+    {
+      "type": 0,
+      "value": "मिटाया जा रहा है…"
+    }
+  ],
+  "your-data-delete-button": [
+    {
+      "type": 0,
+      "value": "मेरा खाता मिटाएँ"
+    }
+  ],
+  "your-data-delete-confirm": [
+    {
+      "type": 0,
+      "value": "मैं समझता/समझती हूँ कि इसे वापस नहीं किया जा सकता।"
+    }
+  ],
+  "your-data-delete-guest": [
+    {
+      "type": 0,
+      "value": "आप अतिथि खाता इस्तेमाल कर रहे हैं। यह आपके सेव किए गए पतों और पसंदीदा के साथ मिट जाएगा।"
+    }
+  ],
+  "your-data-delete-kept": [
+    {
+      "type": 0,
+      "value": "ऑर्डर, उनके डाउनलोड और बुक की गई कॉल हम गोपनीयता नीति में बताई अवधि तक रखते हैं, मुख्य रूप से इसलिए कि कर कानून यह माँगता है। वे फिर किसी खाते से जुड़े नहीं रहते और “मेरे ऑर्डर” में नहीं दिखते, इसलिए पहले अपना डेटा डाउनलोड कर लें।"
+    }
+  ],
+  "your-data-delete-text": [
+    {
+      "type": 0,
+      "value": "इससे आपकी प्रोफ़ाइल, पते, कार्ट, पसंदीदा, पोस्ट और प्रतिक्रियाएँ, न्यूज़लेटर साइन-अप और निमंत्रणों के जवाब मिट जाते हैं।"
+    }
+  ],
+  "your-data-delete-title": [
+    {
+      "type": 0,
+      "value": "अपना खाता मिटाएँ"
+    }
+  ],
+  "your-data-error-admin": [
+    {
+      "type": 0,
+      "value": "एडमिन खाते यहाँ नहीं मिटाए जा सकते।"
+    }
+  ],
+  "your-data-error-failed": [
+    {
+      "type": 0,
+      "value": "यह नहीं हो पाया, और कुछ भी बदला नहीं गया। कृपया फिर कोशिश करें या नीचे का फ़ॉर्म इस्तेमाल करें।"
+    }
+  ],
+  "your-data-error-limit": [
+    {
+      "type": 0,
+      "value": "बहुत ज़्यादा कोशिशें। कृपया दस मिनट रुकें।"
+    }
+  ],
+  "your-data-error-patient": [
+    {
+      "type": 0,
+      "value": "आपके खाते में मरीज़ के रिकॉर्ड हैं जिन्हें हमें रखना होता है। कृपया नीचे का फ़ॉर्म इस्तेमाल करें, हम आपके साथ मिलकर इसे सुलझाएँगे।"
+    }
+  ],
+  "your-data-error-signed-out": [
+    {
+      "type": 0,
+      "value": "आपका सत्र खत्म हो गया है। कृपया फिर से साइन इन करें।"
+    }
+  ],
+  "your-data-export-busy": [
+    {
+      "type": 0,
+      "value": "तैयार हो रहा है…"
+    }
+  ],
+  "your-data-export-button": [
+    {
+      "type": 0,
+      "value": "मेरा डेटा डाउनलोड करें"
+    }
+  ],
+  "your-data-export-text": [
+    {
+      "type": 0,
+      "value": "एक फ़ाइल जिसमें आपके खाते के बारे में सेव किया गया सब कुछ है: प्रोफ़ाइल, पते, ऑर्डर, बुकिंग, पसंदीदा और पोस्ट।"
+    }
+  ],
+  "your-data-export-title": [
+    {
+      "type": 0,
+      "value": "अपना डेटा डाउनलोड करें"
+    }
+  ],
+  "your-data-request-text": [
+    {
+      "type": 0,
+      "value": "जैसे अगर आपने बिना खाते के ऑर्डर किया या किसी निमंत्रण का जवाब दिया।"
+    }
+  ],
+  "your-data-request-title": [
+    {
+      "type": 0,
+      "value": "अनुरोध भेजें"
+    }
+  ],
+  "your-data-title": [
+    {
+      "type": 0,
+      "value": "आपका डेटा"
     }
   ]
 }

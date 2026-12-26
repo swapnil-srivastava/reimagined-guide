@@ -9,6 +9,8 @@ import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 // The choice lives in the browser, so there is nothing to render on the server
 const ConsentChoices = dynamic(() => import("../components/ConsentChoices"), { ssr: false });
 
+const YourData = dynamic(() => import("../components/YourData"), { ssr: false });
+
 const UserPreferences: NextPage = () => {
   const intl = useIntl();
   return (
@@ -36,6 +38,7 @@ const UserPreferences: NextPage = () => {
         <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-5">
           <ConsentChoices open />
         </div>
+        <YourData />
         <Link href="/" className="mt-8 inline-flex min-h-[44px] items-center gap-2 underline-offset-4 hover:underline">
           <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
           <FormattedMessage id="preferences.back_to_home" description="Link back to the home page" defaultMessage="Back to Home" />

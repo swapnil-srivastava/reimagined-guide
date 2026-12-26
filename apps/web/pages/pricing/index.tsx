@@ -389,7 +389,7 @@ const Pricing = () => {
                       <span className="text-5xl font-bold tracking-tight text-black">€3500</span>
                       <span className="text-sm font-semibold leading-6 tracking-wide text-black">EURO</span>
                     </p>
-                    <OrderTerms className="mt-3 text-center text-black" />
+                    <OrderTerms className="mt-3 mb-4 text-center text-black" />
                     <CheckoutButton
                       priceId={'price_1PepHnRomQdDoc7ILk13S3dE'}
                     />
