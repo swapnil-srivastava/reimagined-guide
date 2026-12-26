@@ -42,7 +42,7 @@ export default function Footer() {
       <div className="px-4 pt-4 sm:px-6 lg:px-8">
         <nav
           aria-label={intl.formatMessage({ id: 'footer.legal-nav', description: 'Name of the group of legal links in the footer', defaultMessage: 'Legal' })}
-          className="mb-1 flex flex-wrap items-center justify-center gap-x-5 border-b border-[var(--border-subtle)] sm:justify-start"
+          className="mb-4 flex flex-wrap items-center justify-center gap-x-5 border-b pb-4 border-[var(--border-subtle)] sm:justify-start"
         >
           {legalLinks.map(({ href, label }) => (
             <Link key={href} href={href} prefetch={false} className={linkClass}>
